@@ -1,0 +1,198 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Chart from '../../../components/charts/Chart.svelte';
+import SourceNote from '../../../components/shared/SourceNote.astro';
+import { articles, editions } from '../../../data/editorial';
+import { eventById } from '../../../data/history';
+import { marketById } from '../../../data/markets';
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { article: a.id }, props: { article: a } }));
+}
+const { article } = Astro.props;
+const event = eventById(article.event);
+const edition = editions.find((e) => e.id === article.edition)!;
+const related = articles.filter((a) => a.edition === article.edition && a.id !== article.id);
+---
+
+<Layout title={article.headline} section="Times" description={article.deck}>
+  <div class="breadcrumb">
+    <a href="/times">The OTRA Times</a>
+    <span>/</span>
+    <a href={'/times/' + edition.id}>{edition.name}</a>
+  </div>
+  <article class="reading-page">
+    <header>
+      <span class="eyebrow accent">{article.type} / OTRA Times</span>
+      <h1>{article.headline}</h1>
+      <p class="deck" data-hindsight>
+        {article.deck}
+      </p>
+      <div class="article-meta">
+        OTRA Research Desk · <time datetime={article.date}>{article.date}</time> · 6 min read
+      </div>
+      <p class="note">
+        Original OTRA analysis ·{' '}
+        {edition.id === 'current' ? 'Reference dataset' : 'Modern historical reconstruction, with hindsight'}
+      </p>
+    </header>
+    <div class="then-only empty-state">
+      This article is a modern reconstruction. Its retrospective content is hidden in Visible Then mode.
+    </div>
+    <div class="reading-body" data-hindsight>
+      <p class="first-paragraph">{article.paragraphs[0]}</p>
+      <p>{article.paragraphs[1]}</p>
+      <figure>
+        <Chart
+          retrospective
+          client:visible
+          unit="index"
+          height={300}
+          series={[
+            {
+              name: edition.id === 'current' ? 'Reference market path' : 'Illustrative reconstruction',
+              data:
+                edition.id === 'current'
+                  ? marketById(article.market)
+                      .series.points.slice(-36)
+                      .map((p) => [Date.parse(p.date), p.value])
+                  : event.frames.map((f) => [Date.parse(f.date), f.value]),
+              color: '#8b3147',
+            },
+          ]}
+          summary="A reference path supports the discussion of market transmission. Numerical readings are illustrative, not a live or vintage data feed."
+        />
+        <figcaption>
+          OTRA reference series / {edition.id === 'current' ? 'Monthly observations' : 'Event reconstruction'}{' '}
+          / Illustrative data
+        </figcaption>
+      </figure>
+      <h2>The mechanism beneath the headline</h2>
+      <p>{article.paragraphs[2]}</p>
+      <blockquote>The first move is rarely the whole story.</blockquote>
+      <p>{article.paragraphs[3]}</p>
+      {article.paragraphs.slice(4).map((p) => (
+        <p>{p}</p>
+      ))}
+      <h2>What to examine next</h2>
+      <p>
+        Follow the funding channel, the distribution of leverage and the policy response separately. The same
+        observed price move can have more than one underlying cause.
+      </p>
+      <div class="article-context">
+        <span class="eyebrow accent">The connected record</span>
+        <a href={'/history/' + article.event}>{event.title} →</a>
+        <a href={'/markets/' + article.market}>The related market →</a>
+        <a href={'/economies/' + article.economy}>The economy dossier →</a>
+      </div>
+      <SourceNote text="OTRA original analysis · Historical context: Federal Reserve History" />
+      <details>
+        <summary>Methodology & editorial limitations</summary>
+        <p>
+          These articles are authored reference material, not reports of current news. Historical narratives
+          are retrospective. Charts use a deterministic illustrative series and must not be substituted for
+          sourced observations in an investment decision.
+        </p>
+      </details>
+    </div>
+  </article>
+  <div class="continue">
+    <h3>Elsewhere in this edition</h3>
+    {related.map((a) => (
+      <a href={'/times/article/' + a.id}>{a.headline} ↗</a>
+    ))}
+  </div>
+</Layout>
+<style>
+  .reading-page {
+    max-width: 800px;
+    margin: 40px auto;
+  }
+  .reading-page header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  .reading-page h1 {
+    font-size: clamp(2.6rem, 5vw, 4.8rem);
+    margin: 22px 0;
+  }
+  .deck {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    line-height: 1.4;
+  }
+  .article-meta {
+    font-size: 0.8125rem;
+    margin-bottom: 12px;
+  }
+  .reading-body {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .reading-body > p {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    line-height: 1.7;
+  }
+  .reading-body .first-paragraph:first-letter {
+    float: left;
+    font-family: var(--serif);
+    font-size: 4.8rem;
+    line-height: 0.85;
+    padding: 9px 10px 0 0;
+    color: var(--accent);
+  }
+  figure {
+    margin: 30px -30px;
+    padding: 20px;
+    border-block: 1px solid var(--line);
+  }
+  figcaption {
+    font-size: 0.6875rem;
+    color: var(--muted);
+  }
+  .reading-body h2 {
+    margin-top: 32px;
+  }
+  .reading-body blockquote {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    line-height: 1.2;
+    color: var(--accent);
+    margin: 30px 0;
+    padding: 20px 0;
+    border-block: 1px solid var(--line);
+  }
+  .article-context {
+    background: #e9e6dc;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 30px 0;
+  }
+  .article-context a {
+    font-size: 0.875rem;
+  }
+  .reading-body .source-note {
+    margin-top: 25px;
+  }
+  @media (max-width: 720px) {
+    .reading-page {
+      margin: 28px auto;
+    }
+    .deck {
+      font-size: 1.35rem;
+    }
+    .reading-body > p {
+      font-size: 1.2rem;
+    }
+    figure {
+      margin: 25px 0;
+      padding: 15px 0;
+    }
+    .reading-body blockquote {
+      font-size: 1.9rem;
+    }
+  }
+</style>

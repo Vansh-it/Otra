@@ -1,0 +1,125 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CountryDNA from '../../components/economies/CountryDNA.svelte';
+import MacroTrends from '../../components/economies/MacroTrends.svelte';
+import SourceNote from '../../components/shared/SourceNote.astro';
+import ExplainThis from '../../components/explain/ExplainThis.svelte';
+import { economies } from '../../data/economies';
+import { marketById } from '../../data/markets';
+export function getStaticPaths() {
+  return economies.map((e) => ({ params: { economy: e.id }, props: { economy: e } }));
+}
+const { economy } = Astro.props;
+---
+
+<Layout title={`${economy.name} — Macro dossier`} section="Economies" description={economy.summary}>
+  <div class="breadcrumb">
+    <a href="/economies">Economies</a>
+    <span>/</span>
+    <span>{economy.name}</span>
+  </div>
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">
+        {economy.code} / {economy.region} / Economic dossier
+      </span>
+      <h1>{economy.name}</h1>
+      <p class="hero-subline current-only">{economy.regime}</p>
+      <p class="hero-subline historical-only">A dated view of growth, prices and financial conditions.</p>
+    </div>
+    <p class="heading-aside current-only">{economy.summary}</p>
+  </header>
+  <section class="section">
+    <div class="section-head">
+      <h2 style="margin-top:0">Country DNA</h2>
+      <ExplainThis id="economies.dna" client:load />
+    </div>
+    <CountryDNA {economy} compare={economies} client:load />
+    <SourceNote />
+  </section>
+  <div class="section-actions">
+    <ExplainThis id="economies.macro-groups" client:load />
+  </div>
+  <section class="section analysis-grid">
+    <MacroTrends {economy} client:visible />
+    <aside class="rule-left">
+      <span class="eyebrow accent">Policy transmission</span>
+      <h3 style="margin-top:16px">The price of credit</h3>
+      <p data-hindsight>{economy.policy}</p>
+      <p class="note" data-hindsight>
+        {economy.vulnerability}
+      </p>
+      <a class="text-link" href="/signals">
+        Related macro conditions →
+      </a>
+    </aside>
+  </section>
+  <section class="section two-col">
+    <MacroTrends
+      {economy}
+      keys={['credit', 'liquidity', 'housing']}
+      title="Credit, liquidity & housing"
+      unit="% YoY"
+      client:visible
+    />
+    <MacroTrends
+      {economy}
+      keys={['labour', 'trade', 'fiscal']}
+      title="Labour & external balance"
+      unit="% / % GDP"
+      client:visible
+    />
+  </section>
+  <section class="section analysis-grid">
+    <MacroTrends {economy} keys={['currency']} title="The currency channel" unit="index" client:visible />
+    <aside class="rule-left">
+      <span class="eyebrow accent">Financial markets</span>
+      <ul class="plain-list">
+        {economy.markets.map((id) => (
+          <li>
+            <a href={'/markets/' + id}>
+              <strong>{marketById(id).name} ↗</strong>
+              <p>{marketById(id).focus}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </section>
+  <section class="two-col section" data-hindsight>
+    <div>
+      <span class="eyebrow accent">Historical perspective</span>
+      <h2 style="margin-top:15px">Balance sheets carry memory.</h2>
+      <p>
+        A change in asset prices can alter collateral, lending and spending long after the initial shock. The
+        global financial crisis remains a useful framework for following these links.
+      </p>
+      <a class="text-link" href="/history/global-financial-crisis">
+        Read the crisis dossier →
+      </a>
+    </div>
+    <div class="rule-left">
+      <span class="eyebrow accent">Conditions to watch</span>
+      <ul class="plain-list">
+        <li>
+          <strong>Real financing conditions</strong>
+          <p>Does the inflation-adjusted policy rate ease as prices slow?</p>
+        </li>
+        <li>
+          <strong>Credit and collateral</strong>
+          <p>Do lending and house prices confirm the growth trend?</p>
+        </li>
+        <li>
+          <strong>External pressure</strong>
+          <p>Does a currency move offset or amplify domestic policy?</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <SourceNote />
+  <div class="continue">
+    <h3>Connect the evidence.</h3>
+    <a href="/times">Read OTRA Times ↗</a>
+    <a href="/research">Open a research report →</a>
+  </div>
+</Layout>

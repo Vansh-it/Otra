@@ -1,0 +1,65 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MarketBoard from '../../components/markets/MarketBoard.svelte';
+import ExplainThis from '../../components/explain/ExplainThis.svelte';
+import PlainEnglishSummary from '../../components/explain/PlainEnglishSummary.astro';
+import SourceNote from '../../components/shared/SourceNote.astro';
+import { markets } from '../../data/markets';
+---
+
+<Layout title="Cross-asset markets" section="Markets">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">Markets / 10 instruments · 5 asset classes</span>
+      <h1>The movement of capital.</h1>
+      <p class="hero-subline">Prices tell one story. Their relationships tell another.</p>
+    </div>
+    <p class="heading-aside">
+      Compare performance, risk and macro transmission on a common scale. Monthly reference observations
+      through June 2025.
+    </p>
+  </header>
+  <PlainEnglishSummary
+    text="This page compares major global assets so you can quickly see what is rising, falling, becoming more volatile, or behaving unusually."
+  />
+  <div class="section-actions">
+    <ExplainThis id="markets.board" client:load />
+  </div>
+  <MarketBoard instruments={markets} client:load />
+  <SourceNote />
+  <section class="three-col section">
+    <div>
+      <span class="eyebrow accent">The rates channel</span>
+      <h3 style="margin-top:15px">The discount rate travels.</h3>
+      <p class="note">
+        Changes in yields reprice long-duration cash flows, mortgages and credit. The same shock can produce
+        different asset responses.
+      </p>
+      <a class="text-link" href="/markets/us-10y">
+        US Treasury dossier →
+      </a>
+    </div>
+    <div>
+      <span class="eyebrow accent">The commodity channel</span>
+      <h3 style="margin-top:15px">A price can be a cost.</h3>
+      <p class="note">
+        For producers, an energy shock can support revenue. For importers and households, it erodes purchasing
+        power.
+      </p>
+      <a class="text-link" href="/history/oil-shock">
+        Revisit the oil shock →
+      </a>
+    </div>
+    <div>
+      <span class="eyebrow accent">The historical channel</span>
+      <h3 style="margin-top:15px">Same instrument. New regime.</h3>
+      <p class="note">
+        Correlation and volatility change across periods. A familiar asset label does not guarantee familiar
+        behaviour.
+      </p>
+      <a class="text-link" href="/compare">
+        Compare two periods →
+      </a>
+    </div>
+  </section>
+</Layout>

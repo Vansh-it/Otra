@@ -1,0 +1,190 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ViewportPreview from '../components/shared/ViewportPreview.svelte';
+import { markets } from '../data/markets';
+import { economies } from '../data/economies';
+import { events } from '../data/history';
+const surfaces = [
+  {
+    id: 'observatory',
+    name: 'The Observatory',
+    route: '/',
+    description: 'The connected home. Cross-asset state, macro conditions, active signals and historical lens in one first viewport.',
+  },
+  {
+    id: 'markets',
+    name: 'Markets overview',
+    route: '/markets',
+    description: 'Cross-asset intelligence across 10 instruments and 5 asset classes, with normalized trajectories and a professional market table.',
+  },
+  {
+    id: 'market-detail',
+    name: 'Market dossier',
+    route: '/markets/' + markets[0].id,
+    description: 'Per-instrument analysis: long-term chart, performance horizons, drawdown, volatility, correlations and policy links.',
+  },
+  {
+    id: 'economies',
+    name: 'Economies board',
+    route: '/economies',
+    description: 'Global macro regime board for six economies, with growth/inflation quadrant and Country DNA.',
+  },
+  {
+    id: 'economy-detail',
+    name: 'Economy dossier',
+    route: '/economies/' + economies[0].id,
+    description: 'Fourteen-section macro dossier: current state, fingerprint, indicators, policy transmission and conditions to watch.',
+  },
+  {
+    id: 'world',
+    name: 'Chronoscape',
+    route: '/world',
+    description: 'An interactive world map synchronized with a historical timeline, transmission overlay and event inspector.',
+  },
+  {
+    id: 'event',
+    name: 'Event dossier',
+    route: '/history/' + events[0].id,
+    description: 'Tier-classified crisis pages with trigger, transmission, policy response and a causal graph.',
+  },
+  {
+    id: 'times',
+    name: 'OTRA Times',
+    route: '/times',
+    description: 'An editorial layer that reads as a financial journal, with lead analysis, market and policy sections.',
+  },
+  {
+    id: 'compare',
+    name: 'Compare',
+    route: '/compare',
+    description: 'Head-to-head comparison of crises, markets, economies and regimes, with a descriptive similarity score.',
+  },
+  {
+    id: 'signals',
+    name: 'Signals',
+    route: '/signals',
+    description: 'A monitoring matrix of measurable conditions, each with state, direction, percentile and duration.',
+  },
+  {
+    id: 'labs',
+    name: 'Laboratory',
+    route: '/labs',
+    description: 'Six quantitative tools: Correlation, Condition Scanner, Drawdowns, Yield Curve, Regimes and Macro Relationships.',
+  },
+  {
+    id: 'research',
+    name: 'Research',
+    route: '/research',
+    description: 'A structured report bench producing institutional briefs — not chat — from authored historical evidence.',
+  },
+];
+---
+
+<Layout title="Product index" section="">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">The OTRA experience</span>
+      <h1>
+        A connected system,
+        <br />
+        at every scale.
+      </h1>
+    </div>
+    <p class="heading-aside">
+      Move from observation to evidence, from an event to its consequences, and
+      from a question to a structured report.
+    </p>
+  </header>
+
+  <section class="section">
+    <p class="note">
+      {surfaces.length} product surfaces, each designed and inspected at the
+      target breakpoints: 1440+, 1280, 1024, 768, 430, 390, 360.
+    </p>
+  </section>
+
+  <ViewportPreview client:load />
+
+  <section class="section">
+    <h2>Product at a glance</h2>
+    <p class="note">
+      OTRA combines six visual environments that share one coherent design system:
+      Neo-classical research institution, financial precision, editorial culture,
+      global observatory, quantitative workstation and historical archive.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Surface registry</h2>
+    <div class="surface-list">
+      {surfaces.map((s) => (
+        <details>
+          <summary>
+            <span class="index">{surfaces.indexOf(s) + 1}</span>
+            {s.name}
+          </summary>
+          <p class="surface-desc">{s.description}</p>
+          <a class="text-link" href={s.route}>Inspect surface ↗</a>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <div class="continue">
+    <h3>Start somewhere.</h3>
+    <a href="/">Enter the Observatory →</a>
+    <a href="/world">Open Chronoscape ↗</a>
+    <a href="/research">Open research →</a>
+  </div>
+</Layout>
+
+<style>
+  .surface-list details {
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0;
+  }
+  .surface-list summary {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 500;
+    cursor:pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .surface-list summary::-webkit-details-marker {
+    display: none;
+  }
+  .surface-list summary::before {
+    content: "+";
+    font-size: 1.6rem;
+    color: var(--accent);
+    transition: transform 0.2s;
+  }
+  .surface-list details[open] summary::before {
+    transform: rotate(45deg);
+  }
+  .index {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    color: var(--muted);
+    width: 36px;
+    height: 28px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .surface-desc {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  @media (max-width: 600px) {
+    .surface-list summary {
+      font-size: 1.2rem;
+    }
+  }
+</style>

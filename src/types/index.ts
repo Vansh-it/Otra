@@ -1,0 +1,124 @@
+export type Point = {
+  date: string;
+  value: number;
+  availableAt: string;
+  sourceId: string;
+  unit: string;
+  status: 'illustrative' | 'revised';
+};
+export type Series = {
+  id: string;
+  label: string;
+  unit: string;
+  frequency: 'monthly';
+  points: Point[];
+  sourceIds: string[];
+};
+export type Market = {
+  id: string;
+  name: string;
+  ticker: string;
+  assetClass: string;
+  region: string;
+  unit: string;
+  color: string;
+  series: Series;
+  economy: string;
+  focus: string;
+  note: string;
+};
+export type Economy = {
+  id: string;
+  name: string;
+  code: string;
+  region: string;
+  regime: string;
+  summary: string;
+  indicators: Record<string, Series>;
+  markets: string[];
+  policy: string;
+  vulnerability: string;
+};
+export type Crisis = {
+  id: string;
+  title: string;
+  start: string;
+  end: string;
+  region: string;
+  type: string;
+  severity: string;
+  tier: 1 | 2 | 3;
+  lat: number;
+  lon: number;
+  summary: string;
+  trigger: string;
+  channel: string;
+  impact: string;
+  policy: string;
+  consequence: string;
+  vulnerability: string;
+  markets: string[];
+  economies: string[];
+  frames: ReplayFrame[];
+  source: string;
+};
+export type ReplayFrame = {
+  date: string;
+  headline: string;
+  value: number;
+  growth: number;
+  rate: number;
+  policy: string;
+  region: string;
+};
+export type Signal = {
+  id: string;
+  name: string;
+  category: string;
+  definition: string;
+  indicator: string;
+  economy: string;
+  market: string;
+  threshold: number;
+  operator: 'above' | 'below';
+  unit: string;
+  caveat: string;
+};
+export type Article = {
+  id: string;
+  headline: string;
+  deck: string;
+  type: string;
+  edition: string;
+  date: string;
+  event: string;
+  economy: string;
+  market: string;
+  paragraphs: string[];
+};
+export type Edition = {
+  id: string;
+  name: string;
+  date: string;
+  lead: string;
+  subtitle: string;
+  event: string;
+};
+export type Source = {
+  id: string;
+  name: string;
+  publisher: string;
+  url: string;
+  coverage: string;
+  frequency: string;
+  units: string;
+  revisions: string;
+};
+export type TimeContext = { date: string; mode: 'then' | 'later'; active: boolean };
+export type ChartSeries = {
+  name: string;
+  data: (number | number[] | { x?: number; y?: number; name?: string; color?: string })[];
+  color?: string;
+  type?: string;
+  dashStyle?: string;
+};

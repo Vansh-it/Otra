@@ -1,0 +1,103 @@
+import type { Economy } from '../types/index';
+import { makeSeries } from './markets';
+export const dimensions = [
+  ['growth', 'Real GDP growth', '% YoY'],
+  ['inflation', 'Consumer inflation', '% YoY'],
+  ['policy', 'Policy rate', '%'],
+  ['labour', 'Unemployment', '%'],
+  ['credit', 'Private credit growth', '% YoY'],
+  ['liquidity', 'Money supply growth', '% YoY'],
+  ['housing', 'House-price growth', '% YoY'],
+  ['trade', 'Current account', '% GDP'],
+  ['fiscal', 'Fiscal balance', '% GDP'],
+  ['currency', 'Currency index', 'index'],
+] as const;
+const seeds: [string, string, string, string, string, number[], string, string, string[]][] = [
+  [
+    'united-states',
+    'United States',
+    'US',
+    'Americas',
+    'Late expansion',
+    [2.4, 2.7, 4.33, 4.1, 4.8, 4.2, 3.6, -3.8, -6.4, 96.88],
+    'Consumption remains resilient while the price of capital stays restrictive. Inflation and labour data send an incomplete signal.',
+    'Financing costs can reach households and smaller companies with a lag.',
+    ['sp-500', 'nasdaq-100', 'us-10y'],
+  ],
+  [
+    'india',
+    'India',
+    'IN',
+    'Asia',
+    'Domestic acceleration',
+    [6.5, 3.2, 5.5, 5.1, 10.2, 9.4, 4.7, -0.8, -5.1, 101.3],
+    'Domestic investment and service demand support a faster growth path. Imported energy remains a key external sensitivity.',
+    'Higher oil prices can widen the external deficit and reduce purchasing power.',
+    ['nifty-50', 'wti-crude'],
+  ],
+  [
+    'china',
+    'China',
+    'CN',
+    'Asia',
+    'Disinflationary repair',
+    [4.8, 0.1, 3.0, 5.0, 6.8, 7.1, -4.2, 2.1, -6.8, 98.2],
+    'Industrial capacity supports production while property-related balance-sheet repair restrains domestic demand.',
+    'Housing collateral and local-government finance remain linked.',
+    ['wti-crude', 'gold'],
+  ],
+  [
+    'japan',
+    'Japan',
+    'JP',
+    'Asia',
+    'Policy normalization',
+    [1.2, 3.3, 0.5, 2.5, 2.6, 1.2, 3.1, 4.3, -3.2, 92.5],
+    'Nominal growth and wages challenge a long period of low rates. The currency shapes imported prices and export earnings.',
+    'Rapid currency moves can transmit through imported inflation and hedging costs.',
+    ['nikkei-225', 'us-10y'],
+  ],
+  [
+    'eurozone',
+    'Eurozone',
+    'EU',
+    'Europe',
+    'Uneven recovery',
+    [1.1, 2.0, 2.0, 6.3, 2.8, 3.8, 2.7, 2.9, -3.1, 103.7],
+    'Services and easing inflation offer support while industry remains exposed to external demand and energy costs.',
+    'A single policy rate meets different national credit cycles.',
+    ['stoxx-600', 'gold'],
+  ],
+  [
+    'united-kingdom',
+    'United Kingdom',
+    'GB',
+    'Europe',
+    'Sticky disinflation',
+    [1.3, 3.4, 4.25, 4.6, 2.2, 3.0, 2.1, -2.6, -5.4, 102.2],
+    'Service-sector prices slow the return to stable inflation. Mortgage refinancing keeps policy transmission active.',
+    'Domestic price persistence limits the pace of policy easing.',
+    ['dxy', 'stoxx-600'],
+  ],
+];
+export const economies: Economy[] = seeds.map(
+  ([id, name, code, region, regime, v, summary, vulnerability, ms], k) => ({
+    id,
+    name,
+    code,
+    region,
+    regime,
+    summary,
+    vulnerability,
+    markets: ms,
+    policy:
+      'Monitor the gap between the policy rate and consumer inflation, then test the effect on credit and demand.',
+    indicators: Object.fromEntries(
+      dimensions.map(([key, label, unit], j) => [
+        key,
+        makeSeries(id + '-' + key, label, unit, v[j], k + j, key),
+      ]),
+    ),
+  }),
+);
+export const economyById = (id: string) => economies.find((e) => e.id === id)!;

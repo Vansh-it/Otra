@@ -1,0 +1,13 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Edition from '../../components/editorial/Edition.astro';
+import { editions } from '../../data/editorial';
+---
+
+<Layout
+  title="The OTRA Times"
+  section="Times"
+  description="The editorial and financial record of the global system."
+>
+  <Edition edition={editions[0]} />
+</Layout>

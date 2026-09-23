@@ -1,0 +1,467 @@
+---
+import { articles, editions } from '../../data/editorial';
+import { eventById } from '../../data/history';
+import { marketById } from '../../data/markets';
+import Chart from '../charts/Chart.svelte';
+import SourceNote from '../shared/SourceNote.astro';
+import MarketStrip from '../markets/MarketStrip.svelte';
+const { edition, page = 'front' } = Astro.props;
+const stories = articles.filter((a) => a.edition === edition.id);
+const lead = stories[0];
+const event = eventById(edition.event);
+const historical = edition.id !== 'current';
+const sectionTitle =
+  page === 'front'
+    ? lead.headline
+    : page === 'policy'
+      ? 'The policy response is part of the story'
+      : page === 'markets'
+        ? 'The market is a transmission mechanism.'
+        : page === 'macro'
+          ? 'From balance sheets to the real economy.'
+          : page === 'regions'
+            ? 'No economy is an island.'
+            : 'The archive remembers.';
+---
+
+<div class="times-issue">
+  <div class="issue-top">
+    <span>Independent analysis. Connected evidence.</span>
+    <span>
+      {historical ? 'Historical reconstruction' : 'Reference edition'} · {edition.date}
+    </span>
+  </div>
+  <div class="times-masthead">
+    <a href="/times">
+      The <span>OTRA</span> Times
+    </a>
+  </div>
+  <div class="issue-deck">
+    <span>THE FINANCIAL RECORD</span>
+    <p>{edition.subtitle}</p>
+    <span>VOL. I / {historical ? edition.date.slice(0, 4) : 'No. 001'}</span>
+  </div>
+  <nav class="edition-nav" aria-label="Edition sections">
+    {['front', 'markets', 'macro', 'policy', 'regions', 'archive'].map((p) => (
+      <a class:list={{ active: p === page }} href={'/times/' + edition.id + (p === 'front' ? '' : '/' + p)}>
+        {p === 'front' ? 'Front page' : p[0].toUpperCase() + p.slice(1)}
+      </a>
+    ))}
+    <details class="edition-picker">
+      <summary>Change edition</summary>
+      <div>
+        {editions.map((e) => (
+          <a href={'/times/' + e.id}>{e.name}</a>
+        ))}
+      </div>
+    </details>
+  </nav>
+  {!historical && (
+    <MarketStrip
+      instruments={['sp-500', 'nifty-50', 'gold', 'wti-crude', 'dxy', 'us-10y'].map(marketById)}
+      client:load
+    />
+  )}
+  <p class="edition-note">
+    {historical
+      ? 'An original modern reconstruction, not a newspaper published on this date. Charts are illustrative; retrospective interpretation is labeled.'
+      : 'A reference publication based on OTRA’s deterministic dataset. Not a live news feed.'}
+  </p>
+  <div class="then-only empty-state">
+    Visible Then is active. These editions are modern reconstructions, so their retrospective content is
+    hidden. Change to Known Later to read the analysis.
+  </div>
+  <div class="publication-grid" data-hindsight>
+    <article class="lead-story">
+      <span class="eyebrow accent">
+        {historical ? 'Crisis reconstruction' : 'The big picture'} /{' '}
+        {page === 'front' ? 'Lead analysis' : page}
+      </span>
+      <h1>
+        <a href={'/times/article/' + lead.id}>{sectionTitle}</a>
+      </h1>
+      <p class="lead-deck">
+        {page === 'front'
+          ? lead.deck
+          : page === 'policy'
+            ? event.policy
+            : page === 'markets'
+              ? event.channel
+              : page === 'macro'
+                ? event.impact
+                : event.summary}
+      </p>
+      <div class="byline">OTRA Research Desk · {edition.date} · 6 min read</div>
+      <div class="news-chart">
+        <Chart
+          retrospective
+          client:load
+          height={300}
+          unit="index, start = 100"
+          series={[
+            {
+              name: historical ? 'Reconstructed market path' : 'Reference equity path',
+              data: historical
+                ? event.frames.map((f) => [Date.parse(f.date), f.value])
+                : marketById('sp-500')
+                    .series.points.slice(-24)
+                    .map((p, _i, a) => [Date.parse(p.date), (p.value / a[0].value) * 100]),
+              color: '#8b3147',
+            },
+          ]}
+          summary={
+            historical
+              ? 'A schematic path through the selected event. This visual is a reconstruction, not historical market data.'
+              : 'Two years of the illustrative S&P 500 series, rebased to 100. Source: OTRA reference dataset.'
+          }
+        />
+      </div>
+      <p>{lead.paragraphs[0]}</p>
+      <a class="text-link" href={'/times/article/' + lead.id}>
+        Read the full analysis →
+      </a>
+    </article>
+    <aside class="secondary-stories">
+      <article>
+        <span class="eyebrow accent">The policy desk</span>
+        <h2>
+          <a href={'/times/article/' + stories[1].id}>{stories[1].headline}</a>
+        </h2>
+        <p>{stories[1].deck}</p>
+        <a class="text-link" href={'/times/article/' + stories[1].id}>
+          Read the policy note ↗
+        </a>
+      </article>
+      <article>
+        <span class="eyebrow accent">The data notebook</span>
+        <h2>
+          <a href={'/times/article/' + stories[2].id}>{stories[2].headline}</a>
+        </h2>
+        <p>{stories[2].deck}</p>
+        <a class="text-link" href={'/times/article/' + stories[2].id}>
+          Read the data brief ↗
+        </a>
+      </article>
+      <blockquote>
+        “A price move is an observation.
+        <br />
+        The mechanism is the story.”<cite>OTRA editorial principle</cite>
+      </blockquote>
+    </aside>
+    <aside class="briefs-column">
+      <h3 class="briefs-title">In brief</h3>
+      <article>
+        <span class="eyebrow">The chronology</span>
+        <h3>{event.start.slice(0, 4)}: a turning point</h3>
+        <p>{event.trigger}</p>
+        <a href={'/history/' + event.id}>Event dossier →</a>
+      </article>
+      <article>
+        <span class="eyebrow">Across borders</span>
+        <h3>Follow the transmission.</h3>
+        <p>{event.channel}</p>
+        <a href={'/world?event=' + event.id}>View in Chronoscape →</a>
+      </article>
+      <article>
+        <span class="eyebrow">The historical lens</span>
+        <h3>Resemblance is not a forecast.</h3>
+        <p>Compare mechanisms, policy constraints and the distribution of leverage.</p>
+        <a href="/compare">Open comparison →</a>
+      </article>
+    </aside>
+  </div>
+  <section class="edition-bottom" data-hindsight>
+    <div>
+      <span class="eyebrow accent">The regional dispatch</span>
+      <h2>
+        Global shocks.
+        <br />
+        Local consequences.
+      </h2>
+    </div>
+    <p>{event.impact} Different funding structures and policy capacity shape each economy’s response.</p>
+    <div>
+      <a class="button" href="/economies">
+        Read the country dossiers ↗
+      </a>
+    </div>
+  </section>
+  <SourceNote
+    text={
+      historical
+        ? 'OTRA historical reconstruction · Federal Reserve History: narrative reference'
+        : 'OTRA reference edition · Illustrative data · June 2025'
+    }
+  />
+</div>
+<style>
+  .issue-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.6875rem;
+    color: var(--muted);
+    padding: 25px 0 20px;
+  }
+  .times-masthead {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 7.6vw, 7rem);
+    font-weight: 500;
+    letter-spacing: -0.055em;
+    text-align: center;
+    line-height: 1.1;
+    padding: 8px 0 10px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 3px double var(--ink);
+  }
+  .times-masthead span {
+    font-weight: 650;
+  }
+  .issue-deck {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .issue-deck > span {
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .issue-deck p {
+    font-family: var(--serif);
+    font-size: 1rem;
+    margin: 0;
+    text-align: center;
+    font-style: italic;
+  }
+  .edition-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.75rem;
+    min-height: 48px;
+  }
+  .edition-nav > a {
+    padding: 16px 0 13px;
+    border-bottom: 2px solid transparent;
+  }
+  .edition-nav > a.active {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .edition-picker {
+    border: 0;
+    padding: 0;
+    margin-left: auto;
+  }
+  .edition-picker > div {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 12px;
+    gap: 12px;
+    min-width: 180px;
+  }
+  .edition-note {
+    font-size: 0.6875rem;
+    color: var(--muted);
+    margin: 14px 0 0;
+  }
+  .publication-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(220px, 1fr) minmax(170px, 0.7fr);
+    gap: 30px;
+    padding: 30px 0;
+  }
+  .lead-story h1 {
+    font-size: clamp(2.5rem, 3.9vw, 4.2rem);
+    margin-top: 18px;
+  }
+  .lead-deck {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    line-height: 1.35;
+  }
+  .byline {
+    font-size: 0.6875rem;
+    color: var(--muted);
+    padding: 10px 0;
+    border-block: 1px solid var(--line);
+  }
+  .news-chart {
+    padding-top: 20px;
+  }
+  .lead-story > p:last-of-type {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.55;
+  }
+  .secondary-stories,
+  .briefs-column {
+    border-left: 1px solid var(--line);
+    padding-left: 25px;
+  }
+  .secondary-stories article + article {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 25px;
+  }
+  .secondary-stories h2 {
+    font-size: 1.85rem;
+    margin-top: 15px;
+  }
+  .secondary-stories p {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+  .secondary-stories blockquote {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    line-height: 1.25;
+    border-block: 3px double var(--line);
+    padding: 25px 0;
+    margin: 28px 0 0;
+    color: var(--accent);
+  }
+  blockquote cite {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.625rem;
+    margin-top: 15px;
+    font-style: normal;
+    color: var(--muted);
+  }
+  .briefs-title {
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 13px;
+  }
+  .briefs-column article {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .briefs-column h3 {
+    font-size: 1.3rem;
+    margin-top: 12px;
+  }
+  .briefs-column p {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .briefs-column a {
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+  .briefs-column .eyebrow {
+    font-size: 0.625rem;
+  }
+  .edition-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 35px;
+    border-top: 3px double var(--ink);
+    padding: 30px 0;
+    align-items: center;
+  }
+  .edition-bottom h2 {
+    margin: 14px 0 0;
+  }
+  .edition-bottom p {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+  }
+  .edition-bottom .button {
+    float: right;
+  }
+  @media (max-width: 1100px) {
+    .publication-grid {
+      grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr);
+    }
+    .briefs-column {
+      grid-column: 1/-1;
+      border-left: 0;
+      padding-left: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .briefs-title {
+      grid-column: 1/-1;
+      margin: 0;
+    }
+    .issue-deck span {
+      display: none;
+    }
+  }
+  @media (max-width: 720px) {
+    .issue-top {
+      display: block;
+      line-height: 1.8;
+    }
+    .issue-top > span {
+      display: block;
+    }
+    .times-masthead {
+      font-size: 3.1rem;
+      padding: 20px 0;
+    }
+    .issue-deck {
+      justify-content: center;
+    }
+    .edition-nav {
+      gap: 17px;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      padding-bottom: 8px;
+    }
+    .edition-nav > a {
+      padding-bottom: 5px;
+    }
+    .edition-picker {
+      margin: 0;
+    }
+    .publication-grid {
+      display: block;
+    }
+    .secondary-stories,
+    .briefs-column {
+      border-left: 0;
+      padding-left: 0;
+      border-top: 2px solid var(--line);
+      margin-top: 28px;
+      padding-top: 25px;
+    }
+    .briefs-column {
+      display: block;
+    }
+    .briefs-title {
+      margin-bottom: 12px;
+    }
+    .lead-story h1 {
+      font-size: 2.7rem;
+    }
+    .lead-deck {
+      font-size: 1.3rem;
+    }
+    .edition-bottom {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .edition-bottom .button {
+      float: none;
+    }
+  }
+</style>

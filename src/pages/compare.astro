@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Compare from '../components/research/Compare.svelte';
+import ExplainThis from '../components/explain/ExplainThis.svelte';
+import PlainEnglishSummary from '../components/explain/PlainEnglishSummary.astro';
+import SourceNote from '../components/shared/SourceNote.astro';
+---
+
+<Layout title="Comparative intelligence" section="Compare">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">Compare / The historical lens</span>
+      <h1>
+        History rhymes.
+        <br />
+        <em>Measure the differences.</em>
+      </h1>
+    </div>
+    <p class="heading-aside">
+      Put two episodes, markets or economies on a shared scale. Examine the resemblance—and where it breaks
+      down.
+    </p>
+  </header>
+  <PlainEnglishSummary
+    text="This tool places two periods on the same scale so you can see what behaved similarly and where the comparison stops working."
+  />
+  <div class="section-actions">
+    <ExplainThis id="compare.normalization" client:load />
+    <ExplainThis id="compare.similarity" client:load />
+  </div>
+  <Compare client:load />
+  <SourceNote />
+  <div class="continue">
+    <h3>A relationship worth investigating?</h3>
+    <a href="/labs/correlation">Test it in the Correlation Lab →</a>
+    <a href="/research">Build the research context ↗</a>
+  </div>
+</Layout>

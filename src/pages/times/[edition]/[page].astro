@@ -1,0 +1,18 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Edition from '../../../components/editorial/Edition.astro';
+import { editions } from '../../../data/editorial';
+export function getStaticPaths() {
+  return editions.flatMap((e) =>
+    ['markets', 'macro', 'policy', 'regions', 'archive'].map((page) => ({
+      params: { edition: e.id, page },
+      props: { edition: e, page },
+    })),
+  );
+}
+const { edition, page } = Astro.props;
+---
+
+<Layout title={`${edition.name} — ${page} — OTRA Times`} section="Times">
+  <Edition {edition} {page} />
+</Layout>

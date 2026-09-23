@@ -1,0 +1,183 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MarketChart from '../components/markets/MarketChart.svelte';
+import MarketStrip from '../components/markets/MarketStrip.svelte';
+import MacroMatrix from '../components/economies/MacroMatrix.svelte';
+import Quadrant from '../components/economies/Quadrant.svelte';
+import Chart from '../components/charts/Chart.svelte';
+import SourceNote from '../components/shared/SourceNote.astro';
+import { markets, marketById } from '../data/markets';
+import { economies } from '../data/economies';
+import { events } from '../data/history';
+import { drawdowns, readContext } from '../calculations';
+import SignalPreview from '../components/signals/SignalPreview.svelte';
+import PlainEnglishSummary from '../components/explain/PlainEnglishSummary.astro';
+import ExplainThis from '../components/explain/ExplainThis.svelte';
+import { signals } from '../data/editorial';
+import { signalReading } from '../services/signals';
+const sp = marketById('sp-500').series.points;
+const dd = drawdowns(sp.map((p) => p.value));
+---
+
+<Layout title="The Global Observatory">
+  <MarketStrip
+    instruments={[markets[0], markets[2], markets[5], markets[6], markets[7], markets[9]]}
+    client:load
+  />
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">The Observatory / Reference edition No. 001</span>
+      <h1 class="current-only">
+        A resilient expansion.
+        <br />
+        <em>An uneven world.</em>
+      </h1>
+      <h1 class="historical-only">The world, in context.</h1>
+      <p class="hero-subline current-only">
+        Growth holds. Price pressures diverge. Follow the forces connecting them.
+      </p>
+      <p class="hero-subline historical-only">
+        Inspect the observations available in your selected time window.
+      </p>
+    </div>
+    <div class="heading-aside">
+      <span class="eyebrow">Reference: 30 June 2025</span>
+      <p>
+        Markets, economies and history,
+        <br />
+        read as one connected system.
+      </p>
+      <a class="text-link" href="/methodology" style="display:inline-block;margin-top:12px">
+        About this reference dataset ↗
+      </a>
+    </div>
+  </header>
+  <PlainEnglishSummary
+    text="OTRA reads markets, economies and history as one connected system. This page gives the current answer in one place, with links into the evidence."
+  />
+  <section class="section analysis-grid">
+    <div>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">01 / Cross-asset perspective</span>
+          <h2>The paths of global capital</h2>
+        </div>
+        <div class="section-actions">
+          <ExplainThis id="observatory.cross-asset" client:load />
+          <a href="/markets">All markets ↗</a>
+        </div>
+      </div>
+      <MarketChart instruments={[markets[0], markets[2], markets[5], markets[7]]} client:load height={325} />
+      <SourceNote unit="Rebased index" />
+    </div>
+    <MacroMatrix
+      economies={economies.map((e) => ({
+        ...e,
+        indicators: Object.fromEntries(['growth', 'inflation', 'policy'].map((k) => [k, e.indicators[k]])),
+      }))}
+      explainId="observatory.macro"
+      client:load
+    />
+  </section>
+  <SignalPreview
+    client:visible
+    entries={signals
+      .filter((s) => ['restrictive-rates', 'credit-expansion', 'housing-contraction'].includes(s.id))
+      .map((signal) => ({ signal, points: signalReading(signal, readContext()).points }))}
+  />
+  <div class="section-actions section">
+    <ExplainThis id="observatory.signals" client:load />
+  </div>
+  <section class="section two-col">
+    <div>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">02 / Economic divergence</span>
+          <h2>Growth is not the whole story</h2>
+        </div>
+        <a href="/economies">Dossiers ↗</a>
+      </div>
+      <Quadrant
+        economies={economies.map((e) => ({
+          ...e,
+          indicators: Object.fromEntries(['growth', 'inflation'].map((k) => [k, e.indicators[k]])),
+        }))}
+        client:visible
+      />
+      <SourceNote />
+    </div>
+    <div class="rule-left">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">03 / Beneath the index</span>
+          <h2>The distance from a peak</h2>
+        </div>
+        <a href="/labs/drawdowns">Drawdown Lab ↗</a>
+      </div>
+      <Chart
+        client:visible
+        type="area"
+        unit="%"
+        series={[
+          { name: 'S&P 500 drawdown', data: sp.map((p, i) => [Date.parse(p.date), dd[i]]), color: '#8b3147' },
+        ]}
+        summary="Monthly peak-to-trough distance in the illustrative S&P 500 path. Losses can persist even when the latest return is positive."
+        height={290}
+      />
+      <SourceNote />
+    </div>
+  </section>
+  <section class="section analysis-grid">
+    <div>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">04 / The historical lens</span>
+          <h2>Markets have a memory.</h2>
+        </div>
+        <a href="/world">Enter Chronoscape ↗</a>
+      </div>
+      <p class="muted" style="max-width:610px">
+        Different triggers. Familiar channels. Trace how a shock becomes a market move, an economic
+        consequence and a policy response.
+      </p>
+      <div class="timeline-mini">
+        {events
+          .filter((e) => ['global-financial-crisis', 'covid-crash', 'inflation-cycle'].includes(e.id))
+          .map((e) => (
+            <a href={`/history/${e.id}`} data-known-date={e.start}>
+              <span class="year">{e.start.slice(0, 4)}</span>
+              <strong>{e.title} ↗</strong>
+              <p data-hindsight>{e.summary}</p>
+            </a>
+          ))}
+      </div>
+      <p class="note" style="margin-top:22px">
+        Historical similarities organize questions. They do not predict outcomes.
+      </p>
+      <div class="section-actions">
+        <ExplainThis id="observatory.analogue" client:load />
+      </div>
+    </div>
+    <div class="rule-left" data-hindsight>
+      <div class="eyebrow accent">OTRA Times / The reference edition</div>
+      <article class="story-teaser" style="margin-top:16px">
+        <h3>
+          <a href="/times/article/the-price-of-resilience">
+            The price
+            <br />
+            of resilience.
+          </a>
+        </h3>
+        <p>Why the persistence of an expansion can obscure the changing distribution of risk.</p>
+        <a class="text-link" href="/times">
+          Read the edition →
+        </a>
+      </article>
+    </div>
+  </section>
+  <div class="continue">
+    <h3>What turns a shock into a crisis?</h3>
+    <a href="/research?topic=global-financial-crisis">Open the research report →</a>
+    <a href="/compare">Compare historical episodes ↗</a>
+  </div>
+</Layout>

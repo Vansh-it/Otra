@@ -1,0 +1,13 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Edition from '../../../components/editorial/Edition.astro';
+import { editions } from '../../../data/editorial';
+export function getStaticPaths() {
+  return editions.map((e) => ({ params: { edition: e.id }, props: { edition: e } }));
+}
+const { edition } = Astro.props;
+---
+
+<Layout title={`The OTRA Times — ${edition.name}`} section="Times">
+  <Edition {edition} />
+</Layout>

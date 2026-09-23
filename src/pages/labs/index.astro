@@ -1,0 +1,93 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PlainEnglishSummary from '../../components/explain/PlainEnglishSummary.astro';
+import { labs } from '../../data/editorial';
+---
+
+<Layout title="The laboratory" section="Labs" theme="lab-surface">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">OTRA Labs / Quantitative workbench</span>
+      <h1>Interrogate the evidence.</h1>
+      <p class="hero-subline">Six tools. Explicit assumptions. Reproducible results.</p>
+    </div>
+    <p class="heading-aside">
+      Move beyond a headline statistic. Change a window, test a condition, inspect a relationship.
+    </p>
+  </header>
+  <PlainEnglishSummary
+    text="These tools let you test financial relationships using historical data."
+  />
+  <div class="lab-index">
+    {labs.map((l) => (
+      <a href={'/labs/' + l[0]}>
+        <span class="lab-no">{l[3]}</span>
+        <div>
+          <h2>{l[1]}</h2>
+          <p>{l[2]}</p>
+        </div>
+        <span class="lab-arrow">↗</span>
+      </a>
+    ))}
+  </div>
+  <section class="two-col section">
+    <div>
+      <h2>Calculation is not prediction.</h2>
+      <p class="note">
+        Every result is computed locally from shared, deterministic reference series. The analytical functions
+        can be connected to validated source data without changing the interface.
+      </p>
+    </div>
+    <div>
+      <h2>Know what is measured.</h2>
+      <p class="note">
+        Windows, normalization, frequency and missing data affect every statistical relationship. Methodology
+        is available inside every tool.
+      </p>
+      <a class="text-link" href="/methodology">
+        Read the methods →
+      </a>
+    </div>
+  </section>
+</Layout>
+<style>
+  .lab-index > a {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .lab-no {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--accent);
+    width: 45px;
+  }
+  .lab-index h2 {
+    margin: 0 0 8px;
+  }
+  .lab-index p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin: 0;
+  }
+  .lab-arrow {
+    font-size: 1.8rem;
+    margin-left: auto;
+  }
+  .lab-index a:hover h2 {
+    color: var(--accent);
+  }
+  @media (max-width: 600px) {
+    .lab-index > a {
+      gap: 18px;
+    }
+    .lab-no {
+      width: 25px;
+    }
+    .lab-index h2 {
+      font-size: 1.6rem;
+    }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EconomyBoard from '../../components/economies/EconomyBoard.svelte';
+import ExplainThis from '../../components/explain/ExplainThis.svelte';
+import PlainEnglishSummary from '../../components/explain/PlainEnglishSummary.astro';
+import Quadrant from '../../components/economies/Quadrant.svelte';
+import SourceNote from '../../components/shared/SourceNote.astro';
+import { economies } from '../../data/economies';
+---
+
+<Layout title="Global macro regime board" section="Economies">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">Economies / The global macro board</span>
+      <h1>One world. Different cycles.</h1>
+      <p class="hero-subline">Growth, prices and policy rarely turn at the same moment.</p>
+    </div>
+    <p class="heading-aside">
+      Six economies. Ten macro dimensions. Read the level, direction and historical context together.
+    </p>
+  </header>
+  <PlainEnglishSummary
+    text="This page compares how major economies are growing, how quickly prices are changing, and how central banks are responding."
+  />
+  <div class="section-actions">
+    <ExplainThis id="economies.board" client:load />
+  </div>
+  <EconomyBoard {economies} client:load />
+  <section class="two-col section">
+    <div>
+      <span class="eyebrow accent">The growth–inflation plane</span>
+      <h2 style="margin-top:14px">Locate the divergence</h2>
+      <Quadrant {economies} client:visible />
+      <SourceNote />
+    </div>
+    <div class="rule-left">
+      <span class="eyebrow accent">Across the dossiers</span>
+      <h2 style="margin-top:14px">The mechanism matters.</h2>
+      <ul class="plain-list">
+        {economies.slice(0, 3).map((e) => (
+          <li>
+            <a href={'/economies/' + e.id}>
+              <strong>{e.name} ↗</strong>
+            </a>
+            <p data-hindsight>{e.summary}</p>
+            <p class="historical-only">Inspect the dated indicator history in this dossier.</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <div class="continue">
+    <h3>Follow policy into markets.</h3>
+    <a href="/labs/macro-relationships">Test a macro relationship →</a>
+    <a href="/compare?type=economy">Compare economies ↗</a>
+  </div>
+</Layout>

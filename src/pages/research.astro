@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ResearchWorkbench from '../components/research/ResearchWorkbench.svelte';
+import ExplainThis from '../components/explain/ExplainThis.svelte';
+import PlainEnglishSummary from '../components/explain/PlainEnglishSummary.astro';
+---
+
+<Layout title="Research workbench" section="Research">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">Research / From question to evidence</span>
+      <h1>Understand the mechanism.</h1>
+      <p class="hero-subline">Structured answers. Connected evidence. A clear line to the source.</p>
+    </div>
+    <p class="heading-aside">
+      An institutional research workbench, built around events, transmission and historical context.
+    </p>
+  </header>
+  <PlainEnglishSummary
+    text="Research turns a financial question into a structured explanation supported by evidence, charts, historical context and sources."
+  />
+  <div class="section-actions">
+    <ExplainThis id="research.method" client:load />
+  </div>
+  <ResearchWorkbench client:load />
+</Layout>

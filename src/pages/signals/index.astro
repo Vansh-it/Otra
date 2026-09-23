@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SignalMatrix from '../../components/signals/SignalMatrix.svelte';
+import ExplainThis from '../../components/explain/ExplainThis.svelte';
+import PlainEnglishSummary from '../../components/explain/PlainEnglishSummary.astro';
+import SourceNote from '../../components/shared/SourceNote.astro';
+import { signals } from '../../data/editorial';
+---
+
+<Layout title="The signal desk" section="Signals">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">Signals / Measurable conditions</span>
+      <h1>
+        Watch the conditions.
+        <br />
+        <em>Not the noise.</em>
+      </h1>
+    </div>
+    <p class="heading-aside">
+      An explicit threshold, an observable state and a historical context. No trade calls. No prediction
+      scores.
+    </p>
+  </header>
+  <PlainEnglishSummary
+    text="These are measurable economic conditions. They are not buy or sell recommendations."
+  />
+  <div class="section-actions">
+    <ExplainThis id="signals.reading" client:load />
+  </div>
+  <SignalMatrix {signals} client:load />
+  <SourceNote />
+  <div class="continue">
+    <h3>What happened under similar conditions?</h3>
+    <a href="/labs/condition-scanner">Open the historical scanner →</a>
+    <a href="/methodology#signals">Read the signal methodology ↗</a>
+  </div>
+</Layout>

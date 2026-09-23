@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Chronoscape from '../components/history/Chronoscape.svelte';
+import ExplainThis from '../components/explain/ExplainThis.svelte';
+import PlainEnglishSummary from '../components/explain/PlainEnglishSummary.astro';
+import { events } from '../data/history';
+---
+
+<Layout title="Chronoscape" section="World">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">World / Geography × Time × Transmission</span>
+      <h1>Chronoscape.</h1>
+      <p class="hero-subline">Where the world changed. How the shock travelled.</p>
+    </div>
+    <p class="heading-aside">
+      A connected atlas of 13 financial and economic episodes, from 1929 to the recent rate cycle.
+    </p>
+  </header>
+  <PlainEnglishSummary
+    text="This map shows where major economic and financial shocks began, when they happened, and how their effects spread."
+  />
+  <div class="section-actions">
+    <ExplainThis id="world.map" client:load />
+    <ExplainThis id="world.causal" client:load />
+  </div>
+  <Chronoscape {events} client:load />
+</Layout>

@@ -1,0 +1,11 @@
+---
+const { text = 'OTRA reference data · Monthly · Illustrative, not live', unit = '' } = Astro.props;
+---
+
+<div class="source-note">
+  <span>
+    {text}
+    {unit && ` · ${unit}`}
+  </span>
+  <a href="/sources">Source & method ↗</a>
+</div>

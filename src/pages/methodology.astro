@@ -1,0 +1,164 @@
+---
+import Layout from '../layouts/Layout.astro';
+const methods = [
+  [
+    'data',
+    'The dataset boundary',
+    'All displayed numerical series are deterministic, synthetic reference data. They demonstrate a connected frontend and calculation pipeline; they are not observations downloaded from the listed institutions. Market and economy series cover January 2015–June 2025 at monthly frequency. Crisis paths use separate illustrative frames. End values are illustrative anchors, not verified closes.',
+    'Canonical data → selectors → calculations → presentation',
+  ],
+  [
+    'returns',
+    'Returns and normalization',
+    'Relative change is the latest level divided by the previous level, minus one. Rebased paths divide every observation by the first observation and multiply by 100. A zero initial value cannot be rebased. Currency conversions, dividends, corporate actions, carry and transaction costs are excluded. Relative changes in yields are not bond total returns.',
+    'Return (%) = 100 × (Pₜ / Pₜ₋₁ − 1)',
+  ],
+  [
+    'drawdown',
+    'Drawdown and recovery',
+    'Each monthly level is compared with the maximum level observed so far in the selected window. Drawdown episodes start at the first breach of the chosen threshold and end at recovery or the latest observation. Monthly sampling may miss intramonth lows. Changing a window changes the initial peak.',
+    'Drawdown (%) = 100 × (Pₜ / max(P₀…Pₜ) − 1)',
+  ],
+  [
+    'volatility',
+    'Volatility',
+    'The standard deviation of monthly percentage returns is calculated using the sample denominator n − 1. The standard 12-month rolling estimate is annualized by multiplying by the square root of 12. The first 12 months do not contain a complete rolling window. This is historical dispersion, not implied or forecast volatility.',
+    'Annualized volatility = SD(monthly returns) × √12',
+  ],
+  [
+    'percentiles',
+    'Country DNA and percentiles',
+    'The empirical percentile is the share of available observations at or below the selected reading. Every economy is benchmarked against its own available history. A high percentile may mean high inflation or high growth; its economic interpretation depends on the variable. The DNA band’s centre marks the historical median, not a policy target.',
+    'Percentile = 100 × count(x ≤ current) / n',
+  ],
+  [
+    'correlation',
+    'Correlation and macro relationships',
+    'Pearson correlation measures linear association. The Correlation Lab uses market percentage returns; Macro Relationships uses indicator levels and explicitly shifts X ahead of Y by the selected lag. Trending levels can create spurious relationships. Neither tool estimates causality or predictive validity. No statistical significance or out-of-sample test is implied.',
+    'Correlation = covariance(X, Y) / (SD(X) × SD(Y))',
+  ],
+  [
+    'similarity',
+    'Comparative similarity',
+    'Selected paths are windowed, aligned and truncated to the shorter available length. Path-shape similarity uses z-scores and equally weighted root-mean-square distance. The bounded 0–100 score is a descriptive visual aid, not a probability. A single metric cannot capture the distribution of leverage, institutions, fiscal capacity or policy constraints. Missing values are not imputed.',
+    'Similarity = 100 × max(0, 1 − RMS(zA − zB) / 2)',
+  ],
+  [
+    'regimes',
+    'Regime classification',
+    'The Regime Lab divides growth and inflation around explicit user-selected boundaries. Its four regimes describe combinations of high and low readings relative to those thresholds. Thresholds are analytical choices, not statistically estimated breakpoints. Transition cells count adjacent observations; they are not forecast transition probabilities.',
+    'Two observable variables × two thresholds → four descriptive classes',
+  ],
+  [
+    'signals',
+    'Signal definitions and strength',
+    'Each condition has a transparent inequality over a canonical indicator. Active means the inequality is satisfied. Watch means the reading lies near its boundary. Strength is the empirical percentile in the direction of the condition, not a probability. Duration counts consecutive active monthly readings. Each signal covers one indicator in one economy; there is no fabricated breadth score.',
+    'Active = threshold satisfied · Strength = directional percentile',
+  ],
+  [
+    'time',
+    'Time Machine and information availability',
+    'URL parameters t=YYYY-MM-DD and mode=then|later persist across internal navigation. Market and macro selectors restrict observations to the chosen date. Visible Then also filters later events and hides retrospective analysis. The reference dataset does not contain actual publication lags or vintage revisions; availableAt is the observation date. It must not be used for point-in-time backtesting. Earlier than 2015, market and macro observations are honestly unavailable.',
+    'Visible Then = date filtering, not a reconstructed vintage database',
+  ],
+  [
+    'curves',
+    'Yield curves and crisis reconstructions',
+    'The Yield Curve Lab derives synthetic maturities from the policy-rate series plus a fixed tenor-offset rule. Replay uses authored phases and coherent numerical illustrations. Neither should be interpreted as observed bond prices, actual GDP releases or a complete documentary chronology. Geographic transmission lines are schematic relationships, not measured capital flows.',
+    'Illustrative construction ≠ sourced historical observation',
+  ],
+  [
+    'interpretation',
+    'Description, interpretation and prediction',
+    'A measurement describes a selected dataset. An interpretation proposes a mechanism and must preserve uncertainty. A prediction requires validation not offered by this frontend. Similarity does not imply equal outcomes. OTRA reference content is educational analytical material, not personalized investment advice.',
+    'Observe → contextualize → question · Never assume inevitability',
+  ],
+];
+---
+
+<Layout title="Methodology & interpretation" section="">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">Methodology / Version 1.0</span>
+      <h1>Make the assumptions visible.</h1>
+      <p class="hero-subline">What we measure. How we calculate it. What it cannot tell you.</p>
+    </div>
+    <p class="heading-aside">
+      The same calculation serves every screen. Data provenance and interpretation limits stay close to the
+      result.
+    </p>
+  </header>
+  <div class="method-layout">
+    <nav aria-label="Methodology sections">
+      {methods.map((m) => (
+        <a href={'#' + m[0]}>{m[1]}</a>
+      ))}
+    </nav>
+    <div>
+      {methods.map((m, i) => (
+        <section id={m[0]}>
+          <span class="eyebrow accent">{String(i + 1).padStart(2, '0')}</span>
+          <h2>{m[1]}</h2>
+          <p>{m[2]}</p>
+          <div class="formula">{m[3]}</div>
+        </section>
+      ))}
+    </div>
+  </div>
+  <div class="continue">
+    <h3>Trace a result to its source.</h3>
+    <a href="/sources">Open the source catalog →</a>
+  </div>
+</Layout>
+<style>
+  .method-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 70px;
+    padding: 35px 0;
+  }
+  .method-layout nav {
+    position: sticky;
+    top: 25px;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .method-layout section {
+    max-width: 820px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 28px;
+    margin-bottom: 30px;
+    scroll-margin-top: 25px;
+  }
+  .method-layout h2 {
+    margin-top: 13px;
+  }
+  .formula {
+    border-left: 2px solid var(--accent);
+    padding: 16px 20px;
+    background: #e9e6dc;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+  }
+  @media (max-width: 850px) {
+    .method-layout {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+    .method-layout nav {
+      position: static;
+      flex-direction: row;
+      overflow: auto;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+    .method-layout nav a {
+      white-space: nowrap;
+    }
+  }
+</style>

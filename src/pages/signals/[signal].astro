@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SignalDetail from '../../components/signals/SignalDetail.svelte';
+import SourceNote from '../../components/shared/SourceNote.astro';
+import { signals } from '../../data/editorial';
+import { economyById } from '../../data/economies';
+import { marketById } from '../../data/markets';
+export function getStaticPaths() {
+  return signals.map((s) => ({ params: { signal: s.id }, props: { signal: s } }));
+}
+const { signal } = Astro.props;
+---
+
+<Layout title={signal.name} section="Signals" description={signal.definition}>
+  <div class="breadcrumb">
+    <a href="/signals">Signals</a>
+    <span>/</span>
+    <span>{signal.category}</span>
+  </div>
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">Condition dossier / {signal.category}</span>
+      <h1>{signal.name}</h1>
+    </div>
+    <p class="heading-aside">{signal.definition}</p>
+  </header>
+  <SignalDetail {signal} client:load />
+  <section class="two-col section">
+    <div>
+      <h2>Why it matters</h2>
+      <p>
+        A persistent condition can change the sensitivity of the system to a new shock. Read the level
+        alongside its direction, duration and related balance sheets.
+      </p>
+      <p class="note">{signal.caveat}</p>
+    </div>
+    <div class="rule-left">
+      <h2>Historical evidence</h2>
+      <p class="note">
+        The rate reset and the global financial crisis illustrate different policy and funding channels.
+        Neither is a forecast of the present condition.
+      </p>
+      <a class="text-link" href="/history/inflation-cycle">
+        The inflation and rate reset →
+      </a>
+    </div>
+  </section>
+  <SourceNote />
+  <div class="continue">
+    <h3>Follow the connection.</h3>
+    <a href={'/economies/' + signal.economy}>{economyById(signal.economy).name} ↗</a>
+    <a href={'/markets/' + signal.market}>{marketById(signal.market).name} ↗</a>
+    <a href="/labs/condition-scanner">Find matching months →</a>
+  </div>
+</Layout>

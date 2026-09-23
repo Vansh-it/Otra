@@ -1,0 +1,197 @@
+---
+import '../styles/global.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource-variable/newsreader';
+import GlobalControls from '../components/navigation/GlobalControls.svelte';
+import DesktopRequiredGate from '../components/explain/DesktopRequiredGate.svelte';
+import ExplanationPanel from '../components/explain/ExplanationPanel.svelte';
+import { markets } from '../data/markets';
+import { economies } from '../data/economies';
+import { events } from '../data/history';
+import { articles, signals, labs, sources, editions } from '../data/editorial';
+const {
+  title = 'Global Observatory',
+  description = 'The memory and analytical map of the global financial system.',
+  section = 'Observatory',
+  theme = 'paper',
+} = Astro.props;
+const nav = [
+  'Observatory',
+  'Markets',
+  'Economies',
+  'World',
+  'Times',
+  'Compare',
+  'Signals',
+  'Research',
+  'Labs',
+];
+const searchIndex = [
+  ...markets.map((m) => ({ name: m.name, group: 'Markets', href: '/markets/' + m.id, meta: m.ticker })),
+  ...economies.map((e) => ({ name: e.name, group: 'Economies', href: '/economies/' + e.id, meta: e.region })),
+  ...events.map((e) => ({
+    name: e.title,
+    group: 'History',
+    href: '/history/' + e.id,
+    meta: e.start.slice(0, 4),
+    knownAt: e.start,
+  })),
+  ...articles.map((a) => ({
+    name: a.headline,
+    group: 'Times',
+    href: '/times/article/' + a.id,
+    meta: a.date,
+    knownAt: a.date,
+  })),
+  ...signals.map((s) => ({ name: s.name, group: 'Signals', href: '/signals/' + s.id, meta: s.category })),
+  ...labs.map((l) => ({ name: l[1], group: 'Labs', href: '/labs/' + l[0], meta: 'Quantitative tool' })),
+  ...editions.map((e) => ({
+    name: e.name,
+    group: 'Editions',
+    href: '/times/' + e.id,
+    meta: e.date,
+    knownAt: e.date,
+  })),
+  ...sources.map((s) => ({ name: s.name, group: 'Sources', href: '/sources#' + s.id, meta: s.publisher })),
+  { name: 'Research workbench', group: 'Research', href: '/research', meta: 'Structured reports' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — OTRA</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={`${title} — OTRA`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      try {
+        const q = new URLSearchParams(location.search);
+        document.documentElement.dataset.mode = q.get('mode') === 'then' ? 'then' : 'later';
+        document.documentElement.dataset.historical = String(q.has('t'));
+      } catch {
+        /* URL context is optional. */
+      }
+    </script>
+  </head>
+  <body class={theme}>
+    <a class="skip-link" href="#main">
+      Skip to analysis
+    </a>
+    <header class="site-header">
+      <div class="identity-row wrap">
+        <a class="wordmark" href="/" aria-label="OTRA Observatory">
+          <svg
+            width="30"
+            height="30"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <circle cx="20" cy="20" r="16" stroke-width="1.5" />
+            <ellipse cx="20" cy="20" rx="7" ry="16" />
+            <path d="M4 20h32M20 4v32M7 11h26M7 29h26" />
+          </svg>
+          <span>OTRA</span>
+        </a>
+        <div class="brand-caption">
+          GLOBAL ECONOMIC
+          <br />
+          INTELLIGENCE
+        </div>
+        <div class="controls-island">
+          <GlobalControls {searchIndex} client:load />
+        </div>
+        <button
+          class="menu-trigger"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav id="primary-nav" class="nav-row wrap" aria-label="Primary navigation">
+        {nav.map((n) => (
+          <a
+            href={n === 'Observatory' ? '/' : '/' + n.toLowerCase()}
+            class:list={{ active: section === n }}
+            aria-current={section === n ? 'page' : undefined}
+          >
+            {n}
+          </a>
+        ))}
+        <a class="nav-secondary" href="/sources">
+          Sources ↗
+        </a>
+      </nav>
+    </header>
+    <DesktopRequiredGate client:load />
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <ExplanationPanel client:load />
+    <footer class="site-footer wrap">
+      <a class="footer-mark" href="/">
+        OTRA
+      </a>
+      <span>The memory of the global financial system.</span>
+      <div>
+        <a href="/sources">Sources</a>
+        <a href="/methodology">Methodology</a>
+        <a href="/showcase">Product index</a>
+      </div>
+      <small>Reference dataset · 30 Jun 2025 · Illustrative, not live</small>
+    </footer>
+    <script>
+      import { readContext } from '../calculations';
+      const menu = document.querySelector<HTMLButtonElement>('.menu-trigger');
+      const nav = document.querySelector('#primary-nav');
+      menu?.addEventListener('click', () => {
+        const open = menu.getAttribute('aria-expanded') !== 'true';
+        menu.setAttribute('aria-expanded', String(open));
+        menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        nav?.classList.toggle('open', open);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
+          menu.setAttribute('aria-expanded', 'false');
+          menu.setAttribute('aria-label', 'Open navigation');
+          nav?.classList.remove('open');
+          menu.focus();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        // Route change: stop any spoken explanation before navigation.
+        try {
+          (window as unknown as { __otraStopSpeech?: () => void }).__otraStopSpeech?.();
+        } catch {
+          /* speech is optional */
+        }
+        const a = (e.target as Element).closest('a');
+        if (!a || !a.getAttribute('href')?.startsWith('/') || a.hasAttribute('data-reset-time')) return;
+        const ctx = readContext(location.search);
+        if (ctx.active) {
+          const u = new URL(a.href);
+          if (!u.searchParams.has('t')) {
+            u.searchParams.set('t', ctx.date);
+            u.searchParams.set('mode', ctx.mode);
+          }
+          a.href = u.href;
+        }
+      });
+      const ctx = readContext(location.search);
+      document.querySelectorAll<HTMLElement>('[data-known-date]').forEach((el) => {
+        if (ctx.active && ctx.mode === 'then' && (el.dataset.knownDate || '') > ctx.date) el.hidden = true;
+      });
+    </script>
+  </body>
+</html>

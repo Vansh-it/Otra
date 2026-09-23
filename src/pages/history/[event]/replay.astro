@@ -1,0 +1,37 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Replay from '../../../components/history/Replay.svelte';
+import ExplainThis from '../../../components/explain/ExplainThis.svelte';
+import { events } from '../../../data/history';
+export function getStaticPaths() {
+  return events.filter((e) => e.tier === 1).map((e) => ({ params: { event: e.id }, props: { event: e } }));
+}
+const { event } = Astro.props;
+---
+
+<Layout title={`${event.title} — Crisis replay`} section="World">
+  <div class="breadcrumb">
+    <a href="/world">Chronoscape</a>
+    <span>/</span>
+    <a href={'/history/' + event.id}>{event.title}</a>
+    <span>/ Replay</span>
+  </div>
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">Crisis replay / An unfolding reconstruction</span>
+      <h1>{event.title}</h1>
+    </div>
+    <p class="heading-aside">
+      Move through the event. Market state, macro conditions and policy context advance together.
+    </p>
+  </header>
+  <div class="section-actions">
+    <ExplainThis id="history.replay" client:load />
+  </div>
+  <Replay {event} client:load />
+  <div class="continue">
+    <h3>What made this crisis different?</h3>
+    <a href={'/history/' + event.id}>Read the causal dossier ↗</a>
+    <a href="/compare">Compare episodes →</a>
+  </div>
+</Layout>

@@ -1,0 +1,52 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ExplainThis from '../../components/explain/ExplainThis.svelte';
+import { labs } from '../../data/editorial';
+import CorrelationLab from '../../components/labs/CorrelationLab.svelte';
+import Scanner from '../../components/labs/Scanner.svelte';
+import DrawdownLab from '../../components/labs/DrawdownLab.svelte';
+import YieldCurve from '../../components/labs/YieldCurve.svelte';
+import RegimeLab from '../../components/labs/RegimeLab.svelte';
+import MacroRelationships from '../../components/labs/MacroRelationships.svelte';
+import SourceNote from '../../components/shared/SourceNote.astro';
+export function getStaticPaths() {
+  return labs.map((l) => ({ params: { lab: l[0] }, props: { lab: l } }));
+}
+const { lab } = Astro.props;
+---
+
+<Layout title={lab[1]} section="Labs" theme="lab-surface">
+  <div class="breadcrumb">
+    <a href="/labs">Laboratory</a>
+    <span>/</span>
+    <span>Experiment {lab[3]}</span>
+  </div>
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">OTRA Labs / {lab[3]}</span>
+      <h1>{lab[1]}</h1>
+      <p class="hero-subline">{lab[2]}</p>
+    </div>
+    <p class="heading-aside">Change the inputs. Inspect the result. Keep the assumptions in view.</p>
+  </header>
+  <div class="section-actions">
+    {lab[0] === 'correlation' && <ExplainThis id="labs.correlation" client:load />}
+    {lab[0] === 'condition-scanner' && <ExplainThis id="labs.scanner" client:load />}
+    {lab[0] === 'drawdowns' && <ExplainThis id="labs.drawdown" client:load />}
+    {lab[0] === 'yield-curve' && <ExplainThis id="labs.yield" client:load />}
+    {lab[0] === 'regimes' && <ExplainThis id="labs.regime" client:load />}
+    {lab[0] === 'macro-relationships' && <ExplainThis id="labs.macro" client:load />}
+  </div>
+  {lab[0] === 'correlation' && <CorrelationLab client:load />}
+  {lab[0] === 'condition-scanner' && <Scanner client:load />}
+  {lab[0] === 'drawdowns' && <DrawdownLab client:load />}
+  {lab[0] === 'yield-curve' && <YieldCurve client:load />}
+  {lab[0] === 'regimes' && <RegimeLab client:load />}
+  {lab[0] === 'macro-relationships' && <MacroRelationships client:load />}
+  <SourceNote />
+  <div class="continue">
+    <h3>Keep investigating.</h3>
+    <a href="/labs">All six laboratories ↗</a>
+    <a href="/compare">Compare contexts →</a>
+  </div>
+</Layout>

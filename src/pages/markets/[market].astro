@@ -1,0 +1,89 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MarketChart from '../../components/markets/MarketChart.svelte';
+import MarketQuote from '../../components/markets/MarketQuote.svelte';
+import MarketAnalysis from '../../components/markets/MarketAnalysis.svelte';
+import SourceNote from '../../components/shared/SourceNote.astro';
+import ExplainThis from '../../components/explain/ExplainThis.svelte';
+import { markets, marketById } from '../../data/markets';
+import { economyById } from '../../data/economies';
+export function getStaticPaths() {
+  return markets.map((m) => ({ params: { market: m.id }, props: { market: m } }));
+}
+const { market } = Astro.props;
+const related = marketById(market.id === 'us-10y' ? 'gold' : 'us-10y');
+const economy = economyById(market.economy);
+---
+
+<Layout title={market.name} section="Markets" description={market.note}>
+  <div class="breadcrumb">
+    <a href="/markets">Markets</a>
+    <span>/</span>
+    <span>{market.name}</span>
+  </div>
+  <header class="instrument-heading">
+    <div>
+      <span class="eyebrow accent">
+        {market.ticker} / {market.assetClass} / {market.region}
+      </span>
+      <h1 style="margin-top:16px">{market.name}</h1>
+      <span class="tag">{market.focus}</span>
+    </div>
+    <MarketQuote {market} client:load />
+  </header>
+  <section class="section">
+    <div class="section-head">
+      <h2 style="margin-top:0">Price history</h2>
+      <ExplainThis id="market.chart" client:load />
+    </div>
+    <MarketChart
+      instruments={[market]}
+      stock={true}
+      initialMode="absolute"
+      initialPeriod={60}
+      height={400}
+      client:load
+    />
+    <SourceNote unit={market.unit} />
+  </section>
+  <div class="section-actions">
+    <ExplainThis id="market.analysis" client:load />
+  </div>
+  <MarketAnalysis {market} {related} client:visible />
+  <section class="analysis-grid section">
+    <div>
+      <span class="eyebrow accent">The macro relationship</span>
+      <h2 style="margin-top:15px">{market.focus}</h2>
+      <p>{market.note}</p>
+      <p class="note">
+        Reference data measure monthly levels. Returns exclude distributions and transaction costs; Treasury
+        yield changes are not bond investment returns.
+      </p>
+      <a class="text-link" href={'/economies/' + economy.id}>
+        {economy.name} macro dossier →
+      </a>
+    </div>
+    <div class="rule-left">
+      <span class="eyebrow accent">Historical context</span>
+      <h3 style="margin-top:15px">When liquidity became the question</h3>
+      <p class="note">
+        The global financial crisis demonstrates how collateral losses and funding pressure can reinforce each
+        other.
+      </p>
+      <div class="button-row">
+        <a class="button" href="/history/global-financial-crisis">
+          Crisis dossier ↗
+        </a>
+        <a class="button" href="/history/global-financial-crisis/replay">
+          Replay →
+        </a>
+      </div>
+    </div>
+  </section>
+  <div class="continue">
+    <h3>Continue the analysis</h3>
+    <a href="/signals">Monitor conditions ↗</a>
+    <a href="/times/article/the-price-of-resilience">Read the context ↗</a>
+    <a href="/research">Open research →</a>
+  </div>
+</Layout>

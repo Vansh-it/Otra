@@ -1,0 +1,150 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Chart from '../../../components/charts/Chart.svelte';
+import CausalGraph from '../../../components/history/CausalGraph.svelte';
+import ExplainThis from '../../../components/explain/ExplainThis.svelte';
+import SourceNote from '../../../components/shared/SourceNote.astro';
+import { events } from '../../../data/history';
+import { dateLabel } from '../../../calculations';
+import { editions } from '../../../data/editorial';
+export function getStaticPaths() {
+  return events.map((e) => ({ params: { event: e.id }, props: { event: e } }));
+}
+const { event } = Astro.props;
+const edition = editions.find((e) => e.event === event.id);
+---
+
+<Layout title={event.title} section="World" description={event.summary}>
+  <div class="breadcrumb">
+    <a href="/world">Chronoscape</a>
+    <span>/</span>
+    <span>{event.start.slice(0, 4)}</span>
+  </div>
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow">
+        Historical dossier / {event.region} / {event.type}
+      </span>
+      <h1>{event.title}</h1>
+      <p class="hero-subline" data-hindsight>
+        {dateLabel(event.start)} — {dateLabel(event.end)}
+      </p>
+    </div>
+    <div class="heading-aside">
+      <span class="tag">
+        {event.severity} · Tier {event.tier}
+      </span>
+      <p style="margin-top:12px" data-hindsight>
+        {event.summary}
+      </p>
+    </div>
+  </header>
+  <div class="section-actions">
+    <ExplainThis id="history.dossier" client:load />
+  </div>
+  <section class="section analysis-grid">
+    <div>
+      <div class="section-head">
+        <h2>The anatomy of a shock</h2>
+        {event.tier === 1 && <a href={`/history/${event.id}/replay`}>Play the reconstruction →</a>}
+      </div>
+      <Chart
+        retrospective
+        client:load
+        type="area"
+        unit="index"
+        height={330}
+        series={[
+          {
+            name: 'Illustrative market path',
+            data: event.frames.map((f) => [Date.parse(f.date), f.value]),
+            color: '#8b3147',
+          },
+        ]}
+        summary="Illustrative crisis trajectory, rebased to 100 at the first frame. These are constructed values, not historical market observations."
+      />
+      <SourceNote text="OTRA event reconstruction · Illustrative path · Not actual price history" />
+    </div>
+    <aside class="rule-left" data-hindsight>
+      <span class="eyebrow accent">The initial break</span>
+      <h3 style="margin-top:18px">Trigger & transmission</h3>
+      <p>{event.trigger}</p>
+      <p class="note">{event.channel}</p>
+      {event.tier === 1 && (
+        <a class="button primary" href={`/history/${event.id}/replay`}>
+          Enter crisis replay →
+        </a>
+      )}
+    </aside>
+  </section>
+  <section class="two-col section" data-hindsight>
+    <div>
+      <span class="eyebrow accent">01 / Before the break</span>
+      <h2 style="margin-top:15px">Preconditions & vulnerabilities</h2>
+      <p>{event.vulnerability}</p>
+      <p class="note">
+        The important distinction is between the immediate trigger and the balance-sheet structure that
+        allowed the shock to propagate.
+      </p>
+    </div>
+    <div class="rule-left">
+      <span class="eyebrow accent">02 / Real-economy impact</span>
+      <h2 style="margin-top:15px">The shock leaves the market.</h2>
+      <p>{event.impact}</p>
+      <Chart
+        retrospective
+        client:visible
+        height={230}
+        unit="%"
+        series={[
+          {
+            name: 'Illustrative growth',
+            data: event.frames.map((f) => [Date.parse(f.date), f.growth]),
+            color: '#4d727c',
+          },
+        ]}
+        summary="Constructed growth readings illustrate transmission from financial stress into activity; not official GDP releases."
+      />
+    </div>
+  </section>
+  <section class="section" data-hindsight>
+    <div class="section-head">
+      <h2>A chain, not a single cause.</h2>
+      <a href={'/world?event=' + event.id}>Geographic context ↗</a>
+    </div>
+    <CausalGraph {event} client:visible />
+  </section>
+  <section class="section analysis-grid" data-hindsight>
+    <div>
+      <span class="eyebrow accent">03 / Policy & recovery</span>
+      <h2 style="margin-top:15px">The response changes the system.</h2>
+      <p>{event.policy}</p>
+      <p>{event.consequence}</p>
+      <h3>What this episode can teach</h3>
+      <p class="note">
+        Trace leverage, funding and confidence separately. A similar market path can arise from a different
+        mechanism; the policy toolkit and distribution of losses are essential differences.
+      </p>
+    </div>
+    <aside class="rule-left">
+      <span class="eyebrow accent">Event chronology</span>
+      <ul class="plain-list">
+        {event.frames
+          .filter((_, i) => i % 2 === 0)
+          .map((f) => (
+            <li data-known-date={f.date}>
+              <small class="muted">{dateLabel(f.date)} · Reconstruction</small>
+              <strong style="margin-top:7px">{f.headline}</strong>
+            </li>
+          ))}
+      </ul>
+    </aside>
+  </section>
+  <div class="continue">
+    <h3>Place this episode in context.</h3>
+    <a href="/compare">Compare another crisis ↗</a>
+    {edition && <a href={'/times/' + edition.id}>Read the Times edition ↗</a>}
+    <a href={'/research?topic=' + event.id}>Open research →</a>
+  </div>
+  <SourceNote text="Historical interpretation: Federal Reserve History · Original OTRA reconstruction" />
+</Layout>
