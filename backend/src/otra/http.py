@@ -1,0 +1,284 @@
+"""Hardened outbound HTTP client.
+
+Every provider request in OTRA goes through :class:`Fetcher`. That single choke
+point enforces the transport policy so no adapter can accidentally weaken it:
+
+* **TLS is always verified** against the ``certifi`` CA bundle. There is no
+  parameter to disable it.
+* **Every URL is validated** (HTTPS, no credentials, no private/loopback/
+  link-local/CGNAT/metadata addresses, optional host allowlist) with DNS
+  re-resolution to defeat rebinding.
+* **Responses are size-capped** and time-bounded, so a hostile or broken
+  endpoint cannot exhaust memory or hang a scheduled run.
+* **Retries are bounded and jittered**, and only for transient conditions.
+* **Secrets never reach the network in the clear or in logs**: API keys are
+  attached as query parameters because the providers require it, but every
+  logged/redacted URL strips them, and errors are sanitized before raising.
+
+Testability: the client accepts an ``httpx.MockTransport`` so adapters can be
+tested against recorded fixtures without any network access.
+"""
+
+from __future__ import annotations
+
+import random
+import ssl
+import time
+from dataclasses import dataclass
+from typing import Callable, Mapping
+
+import certifi
+import httpx
+
+from otra.config import Settings, get_settings
+from otra.logging_setup import mask_secrets
+from otra.security.urls import UrlViolation, validate_outbound_url
+
+# Query-parameter names that must never appear in a log or error message.
+_SECRET_PARAM_NAMES = (
+    "api_key",
+    "apikey",
+    "key",
+    "token",
+    "access_token",
+    "auth",
+    "userid",
+    "user_id",
+    "subscription-key",
+    "client_id",
+    "client_secret",
+)
+
+
+class FetchError(RuntimeError):
+    """A fetch failed after validation, retries, or response checks.
+
+    The message is pre-sanitized: it never contains a credential.
+    """
+
+
+class FetchRejected(FetchError):
+    """The request was refused before reaching the network (SSRF/allowlist)."""
+
+
+class ResponseTooLarge(FetchError):
+    """The response exceeded the configured byte cap."""
+
+
+@dataclass(frozen=True)
+class FetchResult:
+    """A successful, validated fetch."""
+
+    url: str
+    status_code: int
+    content: bytes
+    content_type: str
+
+    def text(self, encoding: str = "utf-8") -> str:
+        return self.content.decode(encoding, errors="replace")
+
+    @property
+    def sha256(self) -> str:
+        from otra.security.hashing import checksum_bytes
+
+        return checksum_bytes(self.content)
+
+
+def strip_secret_params(url: str, names: tuple[str, ...] = _SECRET_PARAM_NAMES) -> str:
+    """Remove credential-bearing query parameters so a URL is safe to log."""
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
+    parts = urlsplit(url)
+    kept = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True) if k.lower() not in names]
+    redacted = [(k, "[REDACTED]") for k, _ in _iter_secret_params(parts.query, names)]
+    return urlunsplit(
+        (parts.scheme, parts.netloc, parts.path, urlencode(kept + redacted), parts.fragment)
+    )
+
+
+def _iter_secret_params(query: str, names: tuple[str, ...]):
+    from urllib.parse import parse_qsl
+
+    for key, value in parse_qsl(query, keep_blank_values=True):
+        if key.lower() in names and value:
+            yield key, value
+
+
+def _is_transient(status_code: int) -> bool:
+    """429 and 5xx are worth retrying; 4xx are not."""
+    return status_code == 429 or status_code >= 500
+
+
+class Fetcher:
+    """Thread-safe-ish, policy-enforcing HTTP client for provider fetches."""
+
+    def __init__(
+        self,
+        settings: Settings | None = None,
+        *,
+        transport: httpx.BaseTransport | None = None,
+        allowed_hosts: set[str] | frozenset[str] | None = None,
+        sleep: Callable[[float], None] = time.sleep,
+        rng: Callable[[], float] = random.random,
+    ) -> None:
+        self.settings = settings or get_settings()
+        self._allowed_hosts = set(allowed_hosts) if allowed_hosts is not None else None
+        self._sleep = sleep
+        self._rng = rng
+
+        # certifi is mandatory: the system store failed to verify some provider
+        # certs in this environment (see BACKEND_00). Building the context
+        # explicitly (rather than passing verify=<path>) keeps the CA bundle
+        # inspectable and avoids httpx's deprecated string form.
+        self.ssl_context = ssl.create_default_context(cafile=certifi.where())
+        self._client = httpx.Client(
+            transport=transport,
+            timeout=httpx.Timeout(self.settings.http_timeout_seconds),
+            follow_redirects=False,  # redirects can bypass host allowlists
+            verify=self.ssl_context,
+            headers={"User-Agent": self.settings.http_user_agent},
+        )
+
+    def __enter__(self) -> Fetcher:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.close()
+
+    def close(self) -> None:
+        self._client.close()
+
+    # -- public API -----------------------------------------------------
+
+    def get(
+        self,
+        url: str,
+        *,
+        params: Mapping[str, str | int] | None = None,
+        headers: Mapping[str, str] | None = None,
+    ) -> FetchResult:
+        """Fetch ``url`` and return the validated body.
+
+        Raises :class:`FetchRejected` if the destination is not permitted,
+        :class:`FetchError` for transport/status failures, and
+        :class:`ResponseTooLarge` if the body exceeds the configured cap.
+        """
+        from urllib.parse import urlencode, urlsplit, urlunsplit
+
+        # Attach params before validation so the validated URL is the real one.
+        if params:
+            parts = urlsplit(url)
+            query = urlencode(sorted((str(k), str(v)) for k, v in params.items()))
+            existing = parts.query
+            url = urlunsplit(
+                (parts.scheme, parts.netloc, parts.path, f"{existing}&{query}" if existing else query, parts.fragment)
+            )
+
+        safe_url = strip_secret_params(url)
+        allow_insecure = self.settings.allow_insecure_urls
+
+        try:
+            validate_outbound_url(
+                url,
+                allowed_hosts=self._allowed_hosts,
+                allow_insecure=allow_insecure,
+            )
+        except UrlViolation as exc:
+            # The exception may quote the URL; sanitize before propagating.
+            raise FetchRejected(f"request refused: {mask_secrets(str(exc))}") from None
+
+        max_bytes = self.settings.http_max_bytes
+        attempts = self.settings.http_retries + 1
+        last_error = "unknown error"
+
+        for attempt in range(attempts):
+            try:
+                response = self._request(url, headers=headers)
+            except httpx.TimeoutException:
+                last_error = "request timed out"
+            except httpx.TransportError as exc:
+                last_error = f"transport error: {type(exc).__name__}"
+
+                if attempt < attempts - 1:
+                    self._backoff(attempt)
+                    continue
+                break
+            else:
+                if _is_transient(response.status_code):
+                    last_error = f"HTTP {response.status_code}"
+                    if attempt < attempts - 1:
+                        self._backoff(attempt, retry_after=response.headers.get("Retry-After"))
+                        continue
+                    # Final attempt: fall through to the exhausted-attempts
+                    # error so the caller can tell a retried source failure
+                    # apart from a single rejected request.
+                    break
+
+                if response.status_code >= 400:
+                    raise FetchError(
+                        f"HTTP {response.status_code} from {safe_url}"
+                    )
+
+                # Redirects are not followed (they can bypass a host allowlist),
+                # so a 3xx can never be satisfied. Treat it as a hard failure
+                # rather than returning an empty body an adapter might mistake
+                # for a valid, if empty, dataset.
+                if 300 <= response.status_code < 400:
+                    location = response.headers.get("location", "")
+                    raise FetchError(
+                        f"HTTP {response.status_code} redirect from {safe_url} "
+                        f"to {strip_secret_params(location) if location else '<missing location>'} "
+                        "is not followed"
+                    )
+
+                content = response.content
+                if len(content) > max_bytes:
+                    raise ResponseTooLarge(
+                        f"response from {safe_url} is {len(content)} bytes, "
+                        f"exceeding the {max_bytes} byte cap"
+                    )
+
+                return FetchResult(
+                    url=safe_url,
+                    status_code=response.status_code,
+                    content=content,
+                    content_type=response.headers.get("content-type", ""),
+                )
+
+        raise FetchError(f"fetch failed for {safe_url} after {attempts} attempts: {last_error}")
+
+    # -- internals ------------------------------------------------------
+
+    def _request(self, url: str, *, headers: Mapping[str, str] | None) -> httpx.Response:
+        # Stream so the size cap can be enforced without buffering a huge body
+        # in memory first.
+        with self._client.stream("GET", url, headers=dict(headers or {})) as response:
+            max_bytes = self.settings.http_max_bytes
+            chunks: list[bytes] = []
+            total = 0
+            for chunk in response.iter_bytes():
+                total += len(chunk)
+                if total > max_bytes:
+                    raise ResponseTooLarge(
+                        f"response exceeds the {max_bytes} byte cap"
+                    )
+                chunks.append(chunk)
+            response.read()
+            return httpx.Response(
+                status_code=response.status_code,
+                headers=dict(response.headers),
+                content=b"".join(chunks),
+                request=response.request,
+            )
+
+    def _backoff(self, attempt: int, *, retry_after: str | None = None) -> None:
+        base = self.settings.http_backoff_seconds
+        if retry_after:
+            try:
+                delay = min(float(retry_after), 60.0)
+                self._sleep(delay)
+                return
+            except ValueError:
+                pass
+        delay = base * (2**attempt) * (0.5 + self._rng())
+        self._sleep(min(delay, 60.0))
