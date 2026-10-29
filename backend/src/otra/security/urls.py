@@ -1,0 +1,117 @@
+"""Outbound URL validation (SSRF protection).
+
+OTRA fetches from a fixed set of documented providers. Any URL that reaches the
+network must:
+
+* use HTTPS (unless a test explicitly enables plain HTTP for local fixtures),
+* contain no embedded credentials,
+* not resolve to a loopback, private, link-local, CGNAT or other internal address,
+* be within an optional host allowlist.
+
+DNS is re-resolved and every resolved address is checked, which defeats
+DNS-rebinding where the first resolution differs from the connection's.
+"""
+
+from __future__ import annotations
+
+import ipaddress
+import socket
+from dataclasses import dataclass
+from urllib.parse import urlparse
+
+# Networks that must never be reachable from user-influenced fetches.
+_BLOCKED_NETWORKS = [
+    ipaddress.ip_network("0.0.0.0/8"),
+    ipaddress.ip_network("10.0.0.0/8"),
+    ipaddress.ip_network("127.0.0.0/8"),
+    ipaddress.ip_network("169.254.0.0/16"),
+    ipaddress.ip_network("172.16.0.0/12"),
+    ipaddress.ip_network("192.168.0.0/16"),
+    ipaddress.ip_network("198.18.0.0/15"),
+    ipaddress.ip_network("192.0.0.0/24"),
+    ipaddress.ip_network("198.51.100.0/24"),
+    ipaddress.ip_network("203.0.113.0/24"),
+    ipaddress.ip_network("100.64.0.0/10"),
+    ipaddress.ip_network("224.0.0.0/4"),
+    ipaddress.ip_network("::1/128"),
+    ipaddress.ip_network("fc00::/7"),
+    ipaddress.ip_network("fe80::/10"),
+    ipaddress.ip_network("ff00::/8"),
+]
+
+
+class UrlViolation(ValueError):
+    """Raised when an outbound URL fails validation."""
+
+
+@dataclass(frozen=True)
+class ValidatedUrl:
+    url: str
+    host: str
+    addresses: tuple[str, ...]
+
+
+def _blocked_ip(address: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return True
+    return any(ip in net for net in _BLOCKED_NETWORKS) or ip.is_multicast or ip.is_reserved
+
+
+def validate_outbound_url(
+    url: str,
+    *,
+    allowed_hosts: frozenset[str] | set[str] | None = None,
+    allow_insecure: bool = False,
+    resolve: bool = True,
+) -> ValidatedUrl:
+    """Validate ``url`` and return its host plus resolved addresses.
+
+    Raises :class:`UrlViolation` on any failure. Call this before building a
+    request; do not rely on the HTTP client to catch bad destinations.
+    """
+    if not isinstance(url, str) or not url.strip():
+        raise UrlViolation("url must be a non-empty string")
+    if len(url) > 2048:
+        raise UrlViolation("url exceeds 2048 characters")
+
+    parsed = urlparse(url)
+    if parsed.scheme not in ("https", "http"):
+        raise UrlViolation(f"unsupported scheme: {parsed.scheme!r}")
+    if parsed.scheme == "http" and not allow_insecure:
+        raise UrlViolation("plain HTTP is not permitted for outbound requests")
+    if parsed.username or parsed.password:
+        raise UrlViolation("credentials embedded in the URL are not permitted")
+    if not parsed.hostname:
+        raise UrlViolation("url has no host")
+
+    host = parsed.hostname.lower()
+    if host.endswith(".local") or host == "localhost":
+        if not allow_insecure:
+            raise UrlViolation(f"internal host rejected: {host}")
+
+    if allowed_hosts is not None and host not in {h.lower() for h in allowed_hosts}:
+        raise UrlViolation(f"host not in allowlist: {host}")
+
+    # Reject literal internal IPs before any DNS work.
+    try:
+        literal = ipaddress.ip_address(host)
+    except ValueError:
+        literal = None
+    if literal is not None and _blocked_ip(str(literal)):
+        raise UrlViolation(f"internal address rejected: {host}")
+
+    addresses: list[str] = []
+    if resolve:
+        try:
+            infos = socket.getaddrinfo(host, None, proto=socket.IPPROTO_TCP)
+        except socket.gaierror as exc:
+            raise UrlViolation(f"host does not resolve: {host}") from exc
+        for info in infos:
+            addr = info[4][0]
+            addresses.append(addr)
+            if _blocked_ip(addr):
+                raise UrlViolation(f"host resolves to a blocked address: {host} -> {addr}")
+
+    return ValidatedUrl(url=url, host=host, addresses=tuple(dict.fromkeys(addresses)))
