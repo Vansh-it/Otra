@@ -35,7 +35,7 @@ const { economy } = Astro.props;
       <ExplainThis id="economies.dna" client:load />
     </div>
     <CountryDNA {economy} compare={economies} client:load />
-    <SourceNote />
+    <SourceNote series={Object.values(economy.indicators)} />
   </section>
   <div class="section-actions">
     <ExplainThis id="economies.macro-groups" client:load />
@@ -116,7 +116,7 @@ const { economy } = Astro.props;
       </ul>
     </div>
   </section>
-  <SourceNote />
+  <SourceNote series={Object.values(economy.indicators)} />
   <div class="continue">
     <h3>Connect the evidence.</h3>
     <a href="/times">Read OTRA Times ↗</a>

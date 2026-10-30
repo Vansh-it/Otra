@@ -193,6 +193,31 @@ def test_build_series_only_takes_matching_series() -> None:
     assert all(p["value"] == 3.5 for p in payload["points"])
 
 
+def test_build_series_withholds_incomplete_month() -> None:
+    """A daily print in an unfinished month must not be dated in the future.
+
+    Aligning 29 October to 31 October would publish a point dated after the day
+    it was observed, so the month is withheld until it ends.
+    """
+    obs = [
+        _obs("btc", date(2026, 9, 30), 60_000.0, frequency=Frequency.DAILY),
+        _obs("btc", date(2026, 10, 29), 61_000.0, frequency=Frequency.DAILY),
+    ]
+    payload = build_series(
+        "btc", obs, label="Bitcoin", unit="USD", publish_through=date(2026, 10, 30)
+    )
+    assert [p["date"] for p in payload["points"]] == ["2026-09-30"]
+    assert all(p["date"] <= "2026-10-30" for p in payload["points"])
+
+
+def test_build_series_publishes_month_on_its_last_day() -> None:
+    obs = [_obs("btc", date(2026, 10, 30), 61_000.0, frequency=Frequency.DAILY)]
+    payload = build_series(
+        "btc", obs, label="Bitcoin", unit="USD", publish_through=date(2026, 10, 31)
+    )
+    assert [p["date"] for p in payload["points"]] == ["2026-10-31"]
+
+
 # -- end-to-end through a real store --------------------------------------
 
 

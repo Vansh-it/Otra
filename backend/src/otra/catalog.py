@@ -6,27 +6,33 @@ request builders and adapters shipped in :mod:`otra.adapters`. Identifiers
 the adapters and the ``data_sources.json`` registry - nothing here invents an
 endpoint or a field.
 
-Design notes:
-
-* **No FRED / BEA jobs yet** - both require an API key that is not present in
-  this environment, so no live call can be verified. Rather than emit a job that
-  would always fail, they are held in :func:`keyed_jobs`, which is only included
-  when the caller passes a settings object carrying the key. A missing key is a
-  loud, explicit skip - never a silent gap.
-* **CoinGecko** works keyless (lower rate limit), so its job is always included;
-  an optional key, if present, is attached by the fetcher layer, not here.
-* **World Bank** jobs carry real country + indicator pairs whose series IDs were
-  verified against the provider during the blueprint stage.
+Design notes
+------------
+* **Units are declared per job, not per adapter.** ``FS.AST.PRVT.GD.ZS`` is a
+  *level* (% of GDP), so it is stored as ``<prefix>.credit_to_gdp`` with unit
+  "% of GDP" - it is deliberately **not** mapped onto the frontend's
+  "Private credit growth (% YoY)" dimension, because that would mislabel a
+  level as a growth rate. The credit dimension therefore stays illustrative
+  until a genuine credit-growth series is sourced.
+* **Keyed sources are opt-in.** FRED jobs are only emitted when the caller
+  passes settings containing ``FRED_API_KEY``. A missing key produces no job -
+  never a job that silently skips and looks successful. BEA and GDELT have
+  registry entries but no ingestion job yet (documented gaps, see
+  ``BACKEND_01``): BEA needs a UserID and no frontend surface consumes it, and
+  GDELT is news, which the numeric observation schema does not model.
+* **CoinGecko** works keyless (lower rate limit), so its job is always included.
 """
 
 from __future__ import annotations
 
 from datetime import date
+from typing import Any, Mapping
 
 from otra.adapters.bls import BlsApiAdapter, build_request_url as bls_url
 from otra.adapters.coingecko import CoinGeckoMarketChartAdapter, build_market_chart_url
 from otra.adapters.ecb import EcbSdmxAdapter, build_reference_rate_url
 from otra.adapters.eurostat import EurostatJsonStatAdapter, build_hicp_url
+from otra.adapters.fred import FredObservationsAdapter, build_observations_url as fred_url
 from otra.adapters.treasury import TreasuryYieldCurveAdapter
 from otra.adapters.world_bank import WorldBankAdapter, build_request_url as wb_url
 from otra.jobs import JobSpec
@@ -50,18 +56,31 @@ def _treasury_jobs() -> list[JobSpec]:
 
 
 def _world_bank_jobs() -> list[JobSpec]:
-    # (wb country code, indicator, canonical series_id, human indicator name).
-    # Every indicator code below was verified live against the World Bank API on
-    # 2026-10-30 before being added. The four core macro indicators cover all
-    # six economies; labour/credit/trade/fiscal are the signal inputs that the
-    # registry marks 'verified', so signals can be computed from real data.
-    core = [
-        ("FP.CPI.TOTL.ZG", "inflation", "Inflation, consumer prices (annual %)"),
-        ("NY.GDP.MKTP.KD.ZG", "gdp_growth", "GDP growth (annual %)"),
-        ("SL.UEM.TOTL.ZS", "unemployment", "Unemployment, total (% of labour force)"),
-        ("FS.AST.PRVT.GD.ZS", "domestic_credit", "Domestic credit to private sector (% of GDP)"),
-        ("BN.CAB.XOKA.GD.ZS", "current_account", "Current account balance (% of GDP)"),
-        ("GC.NLD.TOTL.GD.ZS", "fiscal_balance", "Net lending / net borrowing (% of GDP)"),
+    # (indicator code, series slug, human name, unit).
+    # Every indicator code below was verified live against the World Bank API
+    # (2026-10-30) before being added. Units match the provider's own metadata.
+    core: list[tuple[str, str, str, str]] = [
+        ("FP.CPI.TOTL.ZG", "inflation", "Inflation, consumer prices (annual %)", "%"),
+        ("NY.GDP.MKTP.KD.ZG", "gdp_growth", "GDP growth (annual %)", "% YoY"),
+        ("SL.UEM.TOTL.ZS", "unemployment", "Unemployment, total (% of labour force)", "%"),
+        (
+            "FS.AST.PRVT.GD.ZS",
+            "credit_to_gdp",
+            "Domestic credit to private sector (% of GDP)",
+            "% of GDP",
+        ),
+        (
+            "BN.CAB.XOKA.GD.ZS",
+            "current_account",
+            "Current account balance (% of GDP)",
+            "% of GDP",
+        ),
+        (
+            "GC.NLD.TOTL.GD.ZS",
+            "fiscal_balance",
+            "Net lending / net borrowing (% of GDP)",
+            "% of GDP",
+        ),
     ]
     economies = [
         ("US", "us"),
@@ -72,9 +91,9 @@ def _world_bank_jobs() -> list[JobSpec]:
         ("IN", "in"),
     ]
     pairs = [
-        (country, indicator, f"{prefix}.{slug}", name)
+        (country, indicator, f"{prefix}.{slug}", name, unit)
         for country, prefix in economies
-        for indicator, slug, name in core
+        for indicator, slug, name, unit in core
     ]
     return [
         JobSpec(
@@ -86,9 +105,10 @@ def _world_bank_jobs() -> list[JobSpec]:
                 "entity": country,
                 "series_id": series_id,
                 "indicator_name": name,
+                "unit": unit,
             },
         )
-        for country, indicator, series_id, name in pairs
+        for country, indicator, series_id, name, unit in pairs
     ]
 
 
@@ -173,8 +193,53 @@ def _coingecko_jobs() -> list[JobSpec]:
     ]
 
 
-def default_jobs() -> list[JobSpec]:
-    """Every job that can run without a mandatory API key."""
+#: FRED series the frontend can consume, with the contract each one satisfies.
+#: ``series_id`` is OTRA's canonical id, ``code`` the provider's.
+_FRED_SERIES: list[tuple[str, str, str, str, str]] = [
+    # (code, canonical id, human name, unit, frequency)
+    ("DFF", "us.policy_rate", "Effective federal funds rate", "%", "daily"),
+    ("DCOILWTICO", "mkt.wti", "Crude Oil Prices: West Texas Intermediate (WTI)", "USD/bbl", "daily"),
+    ("GOLDAMGBD228NLBM", "mkt.gold", "Gold Fixing Price, London Bullion Market", "USD/troy oz", "daily"),
+    ("DTWEXBGS", "mkt.dxy", "Nominal Broad U.S. Dollar Index", "index", "daily"),
+    ("M2SL", "us.m2_level", "M2 money stock (seasonally adjusted)", "USD billions", "monthly"),
+]
+
+
+def keyed_jobs(settings: Mapping[str, Any] | None = None) -> list[JobSpec]:
+    """Jobs that require a provider key, included only when the key is present."""
+    env = dict(settings or {})
+    key = str(env.get("fred_api_key") or "")
+    if not key:
+        return []
+    jobs: list[JobSpec] = []
+    for code, series_id, name, unit, frequency in _FRED_SERIES:
+        jobs.append(
+            JobSpec(
+                job_id=f"fred_{code.lower()}",
+                source_id="fred",
+                url=fred_url(code, api_key=key),
+                adapter_factory=FredObservationsAdapter,
+                auth_env_var="FRED_API_KEY",
+                parse_kwargs={
+                    "entity": "US",
+                    "series_id": series_id,
+                    "indicator": code,
+                    "unit": unit,
+                    "frequency": frequency,
+                },
+                note=f"{name} ({unit}, {frequency})",
+            )
+        )
+    return jobs
+
+
+def default_jobs(settings: Mapping[str, Any] | None = None) -> list[JobSpec]:
+    """Every job that can run in this environment.
+
+    Keyless jobs always run. Keyed jobs are appended when their credential is
+    configured; an absent key omits the job entirely rather than queueing a
+    failure, and the registry records the affected metrics as key-gated.
+    """
     return (
         _treasury_jobs()
         + _world_bank_jobs()
@@ -182,4 +247,5 @@ def default_jobs() -> list[JobSpec]:
         + _ecb_jobs()
         + _eurostat_jobs()
         + _coingecko_jobs()
+        + keyed_jobs(settings)
     )

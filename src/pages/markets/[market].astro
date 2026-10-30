@@ -44,7 +44,7 @@ const economy = economyById(market.economy);
       height={400}
       client:load
     />
-    <SourceNote unit={market.unit} />
+    <SourceNote unit={market.unit} series={market.series} />
   </section>
   <div class="section-actions">
     <ExplainThis id="market.analysis" client:load />

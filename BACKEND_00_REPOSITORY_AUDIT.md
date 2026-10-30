@@ -34,7 +34,7 @@ Every result below states how it was obtained. Anything not executed in this env
 | `npm run build` | **107 pages built** in ~4–7 s | VERIFIED |
 | `npm run typecheck` | **0 errors, 0 warnings**, 1 pre-existing ESLint config deprecation *hint* | VERIFIED |
 | `npm run lint` | **clean** (no output) | VERIFIED |
-| Backend `pytest` | **71 passed** (after Stage 1) | VERIFIED |
+| Backend `pytest` | **401 passed** | VERIFIED |
 | `npm audit` | **4 → 3 vulnerabilities** after remediation | VERIFIED |
 | Committed secrets | **none found** | VERIFIED |
 | `dist/` secret patterns | **none found** | VERIFIED |
@@ -217,18 +217,18 @@ Executed in this run; the plan is reproduced for traceability.
 | Stage | Scope | Status |
 |---|---|---|
 | 0 | Audit, baseline, secret scan, source reachability | ✅ this document |
-| 1 | Backend foundation: config, logging, **security module**, `.env.example`, ignore rules | ✅ 71 tests |
-| 2 | Canonical model, DuckDB/Parquet storage, integrity hashes, atomic snapshot publish | ⏳ |
-| 3 | Core adapters: **World Bank, US Treasury, ECB, BLS, CoinGecko** (no-key) + FRED (key-gated) | ⏳ |
-| 4 | Extended macro adapters justified by BACKEND_01 | ⏳ |
-| 5 | Market-data layer + honest gaps for unsupported instruments | ⏳ |
-| 6 | Deterministic analytics engine | ⏳ |
-| 7 | Frontend integration + CSP/security headers | ⏳ |
-| 8 | Historical intelligence | ⏳ |
-| 9 | Research + optional AI layer | ⏳ |
-| 10 | Automation, checksums, publication path | ⏳ |
-| 11 | Security audit & hardening verification | ⏳ |
-| 12 | Final integration audit + report | ⏳ |
+| 1 | Backend foundation: config, logging, **security module**, `.env.example`, ignore rules | ✅ |
+| 2 | Canonical model, DuckDB storage, integrity hashes, atomic snapshot publish | ✅ |
+| 3 | Core adapters: World Bank, US Treasury, ECB, BLS, Eurostat, CoinGecko, FRED | ✅ (FRED fixture-tested; needs a key live) |
+| 4 | Extended macro adapters justified by BACKEND_01 | 🟡 six economies × six indicators; no Eurozone-wide growth/labour/credit |
+| 5 | Market-data layer + honest gaps | 🟡 Bitcoin + US 10Y sourced; five indices documented unsupported; gold/WTI/DXY key-gated |
+| 6 | Deterministic analytics engine | 🟡 returns, drawdowns, volatility, correlation, percentile, similarity, signals, yield spreads, freshness |
+| 7 | Frontend integration + CSP | ✅ snapshot loader, market/economy/signal/curve wiring, provenance page, CSP, sanitisation |
+| 8 | Historical intelligence | 🟡 authored dossiers and replays preserved and disclosed; no data-driven replay paths |
+| 9 | Research + optional AI layer | ❌ authored research only; no LLM layer (intentionally optional) |
+| 10 | Automation, checksums, publication path | 🟡 CLI + lock + manifest + workflow; deploy step needs hosting credentials |
+| 11 | Security audit & hardening verification | ✅ SECURITY.md, audits, secret scan, CSP verification |
+| 12 | Final integration audit + report | ✅ `VALIDATION.md` |
 
 ---
 

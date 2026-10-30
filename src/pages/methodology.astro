@@ -4,8 +4,8 @@ const methods = [
   [
     'data',
     'The dataset boundary',
-    'All displayed numerical series are deterministic, synthetic reference data. They demonstrate a connected frontend and calculation pipeline; they are not observations downloaded from the listed institutions. Market and economy series cover January 2015–June 2025 at monthly frequency. Crisis paths use separate illustrative frames. End values are illustrative anchors, not verified closes.',
-    'Canonical data → selectors → calculations → presentation',
+    'Two kinds of number appear here. Published observations are fetched from official providers by the OTRA pipeline, stored with their provenance, and shipped in a checksummed snapshot; they are marked with a provider on the Sources page. Everything else is a deterministic illustrative reference series covering January 2015–June 2025 at month-ends, and is labelled illustrative wherever it appears. Crisis paths use separate authored frames. An end value is not a verified close unless its series is listed as published.',
+    'Official provider → canonical store → selectors → calculations → presentation',
   ],
   [
     'returns',
@@ -64,7 +64,7 @@ const methods = [
   [
     'curves',
     'Yield curves and crisis reconstructions',
-    'The Yield Curve Lab derives synthetic maturities from the policy-rate series plus a fixed tenor-offset rule. Replay uses authored phases and coherent numerical illustrations. Neither should be interpreted as observed bond prices, actual GDP releases or a complete documentary chronology. Geographic transmission lines are schematic relationships, not measured capital flows.',
+    'The Yield Curve Lab shows observed US Treasury constant-maturity par yields when the pipeline has published them, with spreads computed from that curve; its interactive curve for the selected economy remains a synthetic construction from the policy-rate series plus a fixed tenor-offset rule. Replay uses authored phases and coherent numerical illustrations. Neither the constructed curves nor the replay frames should be interpreted as observed bond prices, actual GDP releases or a complete documentary chronology. Geographic transmission lines are schematic relationships, not measured capital flows.',
     'Illustrative construction ≠ sourced historical observation',
   ],
   [

@@ -6,6 +6,13 @@
   import Chart from '../charts/Chart.svelte';
   export let signal: Signal;
   $: reading = signalReading(signal, $context);
+  // Attribute the actual inputs: a sourced series must not be described as the
+  // illustrative reference dataset, and vice versa.
+  $: sourceIds = [...new Set(reading.points.map((p) => p.sourceId))];
+  $: attribution = sourceIds.includes('otra-reference')
+    ? 'OTRA illustrative reference dataset'
+    : 'published observations (' + sourceIds.join(', ') + ')';
+  $: isIllustrative = sourceIds.includes('otra-reference');
   $: min = reading.values.length ? Math.floor(Math.min(...reading.values)) : 0;
   $: max = reading.values.length ? Math.ceil(Math.max(...reading.values)) : 0;
   $: step = (max - min) / 8 || 1;
@@ -63,7 +70,8 @@
   <summary>Definition, trigger & methodology</summary>
   <p>
     {signal.definition} Current state is computed from the canonical series, not assigned manually. Strength uses
-    the directional empirical percentile over available history. Source: OTRA illustrative dataset, through {$context.date}.
+    the directional empirical percentile over available history. Source: {attribution}, through {$context.date}.
+    {#if isIllustrative}That series is illustrative reference data, not a provider observation.{/if}
   </p>
 </details>
 <details>

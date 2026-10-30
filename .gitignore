@@ -27,6 +27,7 @@ pip-wheel-metadata/
 # Raw provider responses and the analytical database are cache artifacts.
 # They are rebuilt by the pipeline and are not committed.
 backend/data/raw/
+backend/.smoke/
 backend/data/*.duckdb
 backend/data/*.duckdb.wal
 backend/data/*.parquet

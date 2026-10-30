@@ -11,6 +11,7 @@ import { markets } from '../data/markets';
 import { economies } from '../data/economies';
 import { events } from '../data/history';
 import { articles, signals, labs, sources, editions } from '../data/editorial';
+import { snapshotMeta } from '../data/snapshot';
 const {
   title = 'Global Observatory',
   description = 'The memory and analytical map of the global financial system.',
@@ -64,21 +65,14 @@ const searchIndex = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title} — OTRA</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={`${title} — OTRA`} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script is:inline>
-      try {
-        const q = new URLSearchParams(location.search);
-        document.documentElement.dataset.mode = q.get('mode') === 'then' ? 'then' : 'later';
-        document.documentElement.dataset.historical = String(q.has('t'));
-      } catch {
-        /* URL context is optional. */
-      }
-    </script>
+    <script is:inline src="/theme-boot.js"></script>
   </head>
   <body class={theme}>
     <a class="skip-link" href="#main">
@@ -149,7 +143,11 @@ const searchIndex = [
         <a href="/methodology">Methodology</a>
         <a href="/showcase">Product index</a>
       </div>
-      <small>Reference dataset · 30 Jun 2025 · Illustrative, not live</small>
+      <small>
+        {snapshotMeta.available
+          ? `Published snapshot · ${snapshotMeta.asOf ?? snapshotMeta.generatedAt} · ${snapshotMeta.seriesCount} sourced series · Unmapped metrics illustrative`
+          : 'Reference dataset · 30 Jun 2025 · Illustrative, not live'}
+      </small>
     </footer>
     <script>
       import { readContext } from '../calculations';

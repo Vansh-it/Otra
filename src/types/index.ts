@@ -4,7 +4,8 @@ export type Point = {
   availableAt: string;
   sourceId: string;
   unit: string;
-  status: 'illustrative' | 'revised';
+  /** 'observed' = published provider observation; 'revised' also observed. */
+  status: 'observed' | 'revised' | 'illustrative';
 };
 export type Series = {
   id: string;
@@ -13,6 +14,10 @@ export type Series = {
   frequency: 'monthly';
   points: Point[];
   sourceIds: string[];
+  /** The provider's own cadence; points are published at month-ends. */
+  nativeFrequency?: string | string[];
+  /** 'unavailable' means no real observation exists yet — never zero-filled. */
+  status?: 'available' | 'unavailable';
 };
 export type Market = {
   id: string;

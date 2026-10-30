@@ -31,7 +31,8 @@
     {unit}
     height={290}
     summary={keys.map((k) => economy.indicators[k].label).join(', ') +
-      '. Monthly illustrative observations. Legends select or hide a series.'}
+      '. Provider observations aligned to month-ends; illustrative series are labelled on the Sources page. ' +
+      'Legends select or hide a series.'}
   />
 </div>
 

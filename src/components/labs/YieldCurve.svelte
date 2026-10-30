@@ -1,5 +1,6 @@
 <script lang="ts">
   import { economies } from '../../data/economies';
+  import { yieldCurve } from '../../data/snapshot';
   import { context } from '../../services/context';
   import { available, fmt } from '../../calculations';
   import Chart from '../charts/Chart.svelte';
@@ -21,6 +22,45 @@
   $: spread = policy.map((p) => ({ date: p.date, value: curve(p.value)[5] - curve(p.value)[0] }));
   $: inverted = spread.filter((p) => p.date <= date && p.value < 0).length;
 </script>
+
+<!--
+  Observed curve. Rendered only when the pipeline has published real US
+  Treasury par yields; otherwise nothing is shown and the constructed reference
+  curve below keeps its explicit illustrative disclosure.
+-->
+{#if yieldCurve?.available && yieldCurve.tenors.some((t) => t.value !== null)}
+  {@const observed = yieldCurve.tenors.filter((t) => t.value !== null)}
+  <section class="section" aria-label="Published US Treasury yield curve">
+    <span class="eyebrow accent">Published observation · U.S. Department of the Treasury</span>
+    <div class="stat-row">
+      <div><small>Curve date</small><strong>{yieldCurve.asOf}</strong></div>
+      <div>
+        <small>10Y–2Y spread</small><strong
+          >{yieldCurve.spread10y2y === null ? '—' : fmt(yieldCurve.spread10y2y)} pp</strong
+        >
+      </div>
+      <div>
+        <small>10Y–3M spread</small><strong
+          >{yieldCurve.spread10y3m === null ? '—' : fmt(yieldCurve.spread10y3m)} pp</strong
+        >
+      </div>
+      <div><small>Classification</small><strong>{yieldCurve.classification}</strong></div>
+    </div>
+    <Chart
+      dark
+      datetime={false}
+      categories={observed.map((t) => t.label)}
+      unit="% yield"
+      height={280}
+      series={[{ name: 'Observed par yield', data: observed.map((t) => t.value!), color: '#cfab74' }]}
+      summary="Observed US Treasury constant-maturity par yields for the most recent published date with at least three tenors. Missing tenors are omitted, never interpolated."
+    />
+    <p class="note">
+      Daily par yields published by the U.S. Treasury. A tenor the provider leaves blank on this date is
+      omitted rather than filled. The interactive lab below remains a constructed reference curve.
+    </p>
+  </section>
+{/if}
 
 <div class="filters">
   <label

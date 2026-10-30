@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 0.0.0.0 --port 4173",
+    "data:sync": "node scripts/sync-snapshot.mjs",
+    "prebuild": "node scripts/sync-snapshot.mjs",
     "build": "astro build",
     "preview": "astro preview --host 0.0.0.0 --port 4173",
     "typecheck": "astro check && svelte-check --tsconfig ./tsconfig.json",
@@ -14,16 +16,16 @@
     "format": "prettier --write src tests *.mjs *.json"
   },
   "dependencies": {
-    "@astrojs/svelte": "^7.1.0",
+    "@astrojs/svelte": "^9.1.2",
     "@fontsource-variable/newsreader": "^5.2.0",
     "@fontsource/ibm-plex-sans": "^5.2.0",
     "@highcharts/map-collection": "^2.3.0",
-    "astro": "^5.13.0",
+    "astro": "^7.4.4",
     "highcharts": "^12.4.0",
     "svelte": "^5.38.0"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
+    "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.2",
     "eslint": "^9.34.0",
     "eslint-plugin-astro": "^1.3.1",

@@ -71,7 +71,9 @@ TENOR_LABELS: dict[str, str] = {
     "30y": "30-year",
 }
 
-# Tenor -> frontend market series id (only where the frontend has a metric).
+# Tenor -> additional frontend market series id. The 10-year is published as
+# BOTH its market id (consumed by the market dossier) and its curve id (consumed
+# by the Yield Curve Lab / derived curve), so the curve always has a long end.
 MARKET_SERIES_IDS: dict[str, str] = {"10y": "mkt.us10y"}
 
 
@@ -148,33 +150,34 @@ class TreasuryYieldCurveAdapter:
                 except AdapterError as exc:
                     raise AdapterError(f"row {row_number}, tenor {tenor}: {exc}") from exc
 
-                observations.append(
-                    build_observation(
-                        series_id=series_id_for(tenor),
-                        entity="US",
-                        indicator="treasury_yield",
-                        metric="level",
-                        period_start=day,
-                        period_end=day,
-                        value=value,
-                        unit="%",
-                        frequency=Frequency.DAILY,
-                        # Published the same day the rate applies to.
-                        available_at=day,
-                        retrieved_at=retrieved_at,
-                        source_id=SOURCE_ID,
-                        source_series_id=_column_for(tenor),
-                        provenance_url=provenance_url,
-                        raw_checksum=raw_checksum,
+                for emitted_id in _series_ids_for(tenor):
+                    observations.append(
+                        build_observation(
+                            series_id=emitted_id,
+                            entity="US",
+                            indicator="treasury_yield",
+                            metric="level",
+                            period_start=day,
+                            period_end=day,
+                            value=value,
+                            unit="%",
+                            frequency=Frequency.DAILY,
+                            # Published the same day the rate applies to.
+                            available_at=day,
+                            retrieved_at=retrieved_at,
+                            source_id=SOURCE_ID,
+                            source_series_id=_column_for(tenor),
+                            provenance_url=provenance_url,
+                            raw_checksum=raw_checksum,
+                        )
                     )
-                )
 
         if rows_parsed == 0:
             raise AdapterError("Treasury CSV contained a header but no data rows")
 
         descriptors = [
             standard_descriptor(
-                series_id=series_id_for(tenor),
+                series_id=emitted_id,
                 name=f"US Treasury {TENOR_LABELS[tenor]} par yield",
                 entity="US",
                 indicator="treasury_yield",
@@ -186,12 +189,26 @@ class TreasuryYieldCurveAdapter:
                 docs_url=DOCS_URL,
             )
             for _, tenor in present
+            for emitted_id in _series_ids_for(tenor)
         ]
 
         return AdapterResult(
             observations=observations,
             descriptors=iter_descriptors(descriptors),
         )
+
+
+def _series_ids_for(tenor: str) -> list[str]:
+    """Every canonical series id a tenor feeds.
+
+    The 10-year feeds both the market dossier and the curve; other tenors feed
+    the curve only.
+    """
+    ids = [f"yc.us.{tenor}"]
+    market = MARKET_SERIES_IDS.get(tenor)
+    if market and market not in ids:
+        ids.insert(0, market)
+    return ids
 
 
 def _column_for(tenor: str) -> str:

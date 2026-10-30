@@ -50,6 +50,7 @@ class WorldBankAdapter:
         entity: str,
         series_id: str,
         indicator_name: str,
+        unit: str = "%",
     ) -> AdapterResult:
         try:
             document = json.loads(payload.decode("utf-8"))
@@ -102,7 +103,7 @@ class WorldBankAdapter:
                     period_start=start,
                     period_end=end,
                     value=value,
-                    unit="% YoY",
+                    unit=unit,
                     frequency=Frequency.ANNUAL,
                     # Annual data is not knowable until the year has ended; the
                     # adapter does not attempt to model a release lag.
@@ -130,7 +131,7 @@ class WorldBankAdapter:
                     name=indicator_name,
                     entity=entity,
                     indicator=indicator_name,
-                    unit="% YoY",
+                    unit=unit,
                     frequency=Frequency.ANNUAL,
                     source_id=SOURCE_ID,
                     source_series_id=code,

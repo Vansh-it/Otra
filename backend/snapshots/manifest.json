@@ -1,0 +1,9 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "snapshot.json": "8d5f46778ba4d196f487b9523af46e4a80b36618f94465f46c4b52c788e06654"
+  },
+  "meta": {
+    "schema_version": "1"
+  }
+}

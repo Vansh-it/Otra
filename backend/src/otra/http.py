@@ -263,10 +263,25 @@ class Fetcher:
                         f"response exceeds the {max_bytes} byte cap"
                     )
                 chunks.append(chunk)
-            response.read()
+            # NB: the body is already fully buffered in ``chunks`` by
+            # ``iter_bytes`` above. Calling ``response.read()`` here would try
+            # to re-read a consumed stream and raise ``StreamConsumed`` - a bug
+            # only a real (non-mocked) request exposes.
+            # ``iter_bytes`` above transparently decodes the transfer content
+            # coding (gzip/deflate/br), so ``chunks`` holds *decompressed* bytes.
+            # The synthetic Response we build must not advertise the original
+            # ``content-encoding``, or a later ``.content``/``.read`` would try
+            # to decompress already-decoded bytes and fail with "incorrect
+            # header check". We therefore drop the coding and length headers and
+            # let httpx recompute the length from the real bytes.
+            headers = {
+                k: v
+                for k, v in response.headers.items()
+                if k.lower() not in {"content-encoding", "content-length", "transfer-encoding"}
+            }
             return httpx.Response(
                 status_code=response.status_code,
-                headers=dict(response.headers),
+                headers=headers,
                 content=b"".join(chunks),
                 request=response.request,
             )

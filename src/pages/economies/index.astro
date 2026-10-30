@@ -31,7 +31,7 @@ import { economies } from '../../data/economies';
       <span class="eyebrow accent">The growth–inflation plane</span>
       <h2 style="margin-top:14px">Locate the divergence</h2>
       <Quadrant {economies} client:visible />
-      <SourceNote />
+      <SourceNote series={economies.flatMap((e) => Object.values(e.indicators))} />
     </div>
     <div class="rule-left">
       <span class="eyebrow accent">Across the dossiers</span>

@@ -1,15 +1,28 @@
-import type { Signal, TimeContext } from '../types/index';
+import type { Point, Signal, TimeContext } from '../types/index';
 import { economyById } from '../data/economies';
 import { available, classify, percentile } from '../calculations';
+
+/**
+ * Point-wise real rate, aligned **by date** rather than by array index.
+ *
+ * Real and illustrative series can have different lengths (annual World Bank
+ * observations vs. a 126-point illustrative reference), so index-based
+ * subtraction would pair unrelated periods or throw. A period present in only
+ * one of the two series is skipped rather than filled.
+ */
+function realRate(policy: Point[], inflation: Point[]): Point[] {
+  const byDate = new Map(inflation.map((p) => [p.date, p]));
+  return policy.flatMap((p) => {
+    const other = byDate.get(p.date);
+    return other ? [{ ...p, value: p.value - other.value, unit: 'pp' }] : [];
+  });
+}
+
 export function signalReading(signal: Signal, ctx: TimeContext) {
   const economy = economyById(signal.economy);
   const raw =
     signal.indicator === 'real'
-      ? economy.indicators.policy.points.map((p, i) => ({
-          ...p,
-          value: p.value - economy.indicators.inflation.points[i].value,
-          unit: 'pp',
-        }))
+      ? realRate(economy.indicators.policy.points, economy.indicators.inflation.points)
       : economy.indicators[signal.indicator].points;
   const points = available(raw, ctx);
   const values = points.map((p) => p.value);

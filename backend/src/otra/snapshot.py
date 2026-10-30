@@ -108,6 +108,7 @@ def build_series(
     label: str,
     unit: str,
     source_ids: Sequence[str] | None = None,
+    publish_through: date | None = None,
 ) -> dict[str, Any]:
     """Build one frontend ``Series`` from canonical observations.
 
@@ -126,8 +127,16 @@ def build_series(
     pairs = [(o.period_end, o.value) for o in rows]
     aligned = align_to_month_ends(pairs)
 
+    # An unfinished calendar month has no month-end observation yet. Anchoring
+    # its daily values forward would publish a point dated in the future (e.g.
+    # a 30 October Bitcoin print labelled 31 October), so the incomplete month
+    # is withheld until it ends.
+    through = publish_through or datetime.now(timezone.utc).date()
+
     points: list[dict[str, Any]] = []
     for anchor, value in aligned:
+        if anchor > through:
+            continue
         if value is None:
             # Genuine gap: never published as 0, never forward-filled.
             continue
@@ -136,7 +145,11 @@ def build_series(
             (o for o in rows if month_end(o.period_end) == anchor and o.value is not None),
             None,
         )
-        available_at = source_row.available_at if source_row else anchor
+        # Conservative visibility: a month-end anchor is treated as knowable at
+        # the later of its own month-end and the source's publication date, so
+        # collapsing a daily observation onto a month-end never produces a point
+        # that claims to be available before the date it is labelled with.
+        available_at = max(source_row.available_at, anchor) if source_row else anchor
         status = (
             point_status(status=source_row.status.value, validation=source_row.validation.value)
             if source_row
@@ -170,6 +183,7 @@ def build_snapshot(
     *,
     labels: Mapping[str, str] | None = None,
     units: Mapping[str, str] | None = None,
+    registry: Any | None = None,
 ) -> dict[str, Any]:
     """Assemble the full frontend snapshot from an observation store.
 
@@ -194,12 +208,26 @@ def build_snapshot(
         series_payloads.append(payload)
 
     series_payloads.sort(key=lambda s: s["id"])
+
+    # Computed layer. Imported lazily so ``snapshot`` stays importable from
+    # ``derived`` (which is the other direction of a small, deliberate cycle)
+    # and so the trust-critical publisher does not depend on analytics at
+    # import time.
+    from otra.derived import build_freshness, build_signals, build_yield_curve
+
+    signals_payload = build_signals(store, registry)
+    curve_payload = build_yield_curve(store)
+    freshness_payload = build_freshness(store)
+
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": now,
         "frequency": PUBLISHED_FREQUENCY,
         "series": series_payloads,
+        "signals": signals_payload,
+        "yieldCurve": curve_payload,
+        "freshness": freshness_payload,
     }
 
 

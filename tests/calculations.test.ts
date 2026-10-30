@@ -96,14 +96,33 @@ test('formatting is explicit', () => {
 test('ten canonical markets with decade histories', () => {
   assert.equal(markets.length, 10);
   for (const m of markets) {
-    assert.equal(m.series.points.length, 126);
-    assert.equal(m.series.points.at(-1)!.date, '2025-06-30');
-    assert.ok(m.series.points.every((p) => Number.isFinite(p.value)));
+    const sourced = !m.series.sourceIds.includes('otra-reference');
+    if (sourced) {
+      // A published series: real points only, ordered, finite, correctly dated.
+      assert.ok(m.series.points.length > 1, m.id);
+      assert.ok(m.series.points.every((p) => Number.isFinite(p.value)), m.id);
+      assert.ok(m.series.points.every((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.date)), m.id);
+      assert.ok(m.series.points.every((p) => p.status !== 'illustrative'), m.id);
+      const dates = m.series.points.map((p) => p.date);
+      assert.deepEqual(dates, [...dates].sort(), m.id);
+    } else {
+      assert.equal(m.series.points.length, 126, m.id);
+      assert.equal(m.series.points.at(-1)!.date, '2025-06-30', m.id);
+      assert.ok(m.series.points.every((p) => Number.isFinite(p.value)), m.id);
+      assert.ok(m.series.points.every((p) => p.status === 'illustrative'), m.id);
+    }
   }
 });
 test('six economies have every required macro dimension', () => {
   assert.equal(economies.length, 6);
-  for (const e of economies) for (const [d] of dimensions) assert.equal(e.indicators[d].points.length, 126);
+  for (const e of economies)
+    for (const [d] of dimensions) {
+      const series = e.indicators[d];
+      assert.ok(series, `${e.id}.${d} is missing`);
+      assert.ok(series.points.length > 0, `${e.id}.${d} has no observations`);
+      assert.ok(series.points.every((p) => Number.isFinite(p.value)), `${e.id}.${d}`);
+      assert.ok(series.unit.length > 0, `${e.id}.${d} must declare a unit`);
+    }
 });
 test('historical entities have meaningful causal fields', () => {
   assert.equal(events.length, 13);
@@ -122,12 +141,22 @@ test('editorial references resolve', () => {
   for (const e of editions) assert.ok(articles.some((a) => a.id === e.lead));
 });
 test('signal values derive from canonical data', () => {
+  let computable = 0;
   for (const s of signals) {
     const r = signalReading(s, readContext(''));
-    assert.ok(Number.isFinite(r.value));
-    assert.ok(r.strength >= 0 && r.strength <= 100);
-    assert.ok(r.duration >= 0);
+    // An input with no observation in range yields 'Unavailable' — never a
+    // fabricated number. A computable reading must be finite and bounded.
+    if (r.value !== undefined) {
+      computable++;
+      assert.ok(Number.isFinite(r.value), s.id);
+      assert.equal(r.status === 'Unavailable', false, s.id);
+    } else {
+      assert.equal(r.status, 'Unavailable', s.id);
+    }
+    assert.ok(r.strength >= 0 && r.strength <= 100, s.id);
+    assert.ok(r.duration >= 0, s.id);
   }
+  assert.ok(computable > 0, 'at least one signal must be computable from reference data');
 });
 test('earlier than 2015 has no fabricated signals', () => {
   for (const s of signals)

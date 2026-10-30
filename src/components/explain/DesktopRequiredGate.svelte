@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { snapshotMeta } from '../../data/snapshot';
   let gated = false;
   function check() {
     gated = window.matchMedia('(max-width: 1023.5px)').matches;
@@ -26,7 +27,11 @@
         OTRA is an analytical workstation designed for larger displays. Open OTRA on a desktop or laptop to
         explore global markets, economies, crises, history and quantitative tools.
       </p>
-      <p class="note">Reference dataset · 30 Jun 2025 · Illustrative, not live</p>
+      <p class="note">
+        {snapshotMeta.available
+          ? `Published snapshot · ${snapshotMeta.asOf ?? snapshotMeta.generatedAt} · ${snapshotMeta.seriesCount} sourced series · Unmapped metrics illustrative`
+          : 'Reference dataset · 30 Jun 2025 · Illustrative, not live'}
+      </p>
     </div>
   </div>
 {/if}

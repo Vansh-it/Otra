@@ -1,0 +1,304 @@
+"""CLI tests: subcommand wiring, exit codes, locking, and offline publish.
+
+No network access. ``ingest`` is exercised against the real recorded provider
+fixtures via ``httpx.MockTransport``; ``publish``/``verify`` operate on a store
+seeded directly, proving they never touch the network.
+"""
+
+from __future__ import annotations
+
+import json
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import httpx
+import pytest
+
+from otra.cli import (
+    EXIT_LOCKED,
+    EXIT_OK,
+    EXIT_PARTIAL,
+    EXIT_USAGE,
+    build_parser,
+    main,
+)
+from otra.config import Settings
+from otra.http import Fetcher
+from otra.observations import (
+    Frequency,
+    Observation,
+    ObservationStatus,
+    SeriesDescriptor,
+    ValidationStatus,
+)
+from otra.scheduling import FileLock, LockHeld
+from otra.store import ObservationStore
+
+FIXTURES = Path(__file__).parent / "fixtures"
+NOW = datetime(2026, 10, 30, tzinfo=timezone.utc)
+
+
+def make_settings(tmp_path: Path) -> Settings:
+    return Settings(
+        otra_env="test",
+        otra_data_dir=tmp_path / "data",
+        otra_snapshot_dir=tmp_path / "snapshots",
+        otra_raw_dir=tmp_path / "data" / "raw",
+        otra_log_dir=tmp_path / "logs",
+        http_timeout_seconds=5.0,
+        http_retries=0,
+        http_backoff_seconds=0.0,
+        http_max_bytes=1_000_000,
+        allow_insecure_urls=True,
+    )
+
+
+def _db_path(settings: Settings) -> Path:
+    return Path(settings.otra_data_dir) / "otra.duckdb"
+
+
+def serve_fixture(name: str):
+    body = (FIXTURES / name).read_bytes()
+    content_type = "application/json" if name.endswith(".json") else "text/csv"
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=body, headers={"content-type": content_type})
+
+    return handler
+
+
+# --------------------------------------------------------------------------
+# Parser
+# --------------------------------------------------------------------------
+
+
+def test_parser_exposes_every_subcommand() -> None:
+    parser = build_parser()
+    actions = next(a for a in parser._actions if a.dest == "command")
+    assert set(actions.choices) == {"list-jobs", "ingest", "publish", "run", "verify"}
+
+
+def test_unknown_command_is_usage_error() -> None:
+    with pytest.raises(SystemExit) as exc:
+        build_parser().parse_args(["frobnicate"])
+    assert exc.value.code == EXIT_USAGE
+
+
+# --------------------------------------------------------------------------
+# list-jobs (no network)
+# --------------------------------------------------------------------------
+
+
+def test_list_jobs_exits_ok_and_names_jobs(capsys, tmp_path: Path) -> None:
+    rc = main(["list-jobs"])
+    out = capsys.readouterr().out
+    assert rc == EXIT_OK
+    assert "us_treasury_yield_curve" in out
+    assert "world_bank_us.inflation" in out
+
+
+# --------------------------------------------------------------------------
+# publish + verify (offline, seeded store)
+# --------------------------------------------------------------------------
+
+
+def _seed_store(settings: Settings) -> None:
+    descriptor = SeriesDescriptor(
+        series_id="us.inflation",
+        name="Inflation, consumer prices (annual %)",
+        entity="US",
+        indicator="inflation",
+        unit="%",
+        frequency=Frequency.ANNUAL,
+        source_id="world_bank",
+        source_series_id="FP.CPI.TOTL.ZG",
+    )
+    obs = Observation(
+        series_id="us.inflation",
+        entity="US",
+        indicator="inflation",
+        metric="level",
+        period_start=date(2024, 6, 30),
+        period_end=date(2024, 6, 30),
+        value=3.2,
+        unit="%",
+        frequency=Frequency.ANNUAL,
+        status=ObservationStatus.FINAL,
+        validation=ValidationStatus.VALIDATED,
+        available_at=date(2024, 6, 30),
+        retrieved_at=NOW,
+        source_id="world_bank",
+        source_series_id="FP.CPI.TOTL.ZG",
+        provenance_url="https://api.worldbank.org/",
+        raw_checksum="0" * 64,
+    )
+    with ObservationStore(_db_path(settings)) as store:
+        store.upsert_series([descriptor])
+        store.upsert([obs])
+
+
+def test_publish_writes_verifiable_snapshot(tmp_path: Path, capsys, monkeypatch) -> None:
+    settings = make_settings(tmp_path)
+    _seed_store(settings)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+
+    rc = main(["publish"])
+    assert rc == EXIT_OK
+
+    snapshot_dir = Path(settings.otra_snapshot_dir)
+    snapshot_path = snapshot_dir / "snapshot.json"
+    assert snapshot_path.is_file()
+
+    payload = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    series = {s["id"]: s for s in payload["series"]}
+    assert series["us.inflation"]["points"][0]["value"] == 3.2
+    # Annual source, month-end aligned, never re-labelled as its source cadence.
+    assert series["us.inflation"]["nativeFrequency"] == "annual"
+    assert series["us.inflation"]["frequency"] == "monthly"
+
+    rc2 = main(["verify"])
+    assert rc2 == EXIT_OK
+    assert "verified" in capsys.readouterr().out
+
+
+def test_verify_detects_tampering(tmp_path: Path, monkeypatch) -> None:
+    settings = make_settings(tmp_path)
+    _seed_store(settings)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+    assert main(["publish"]) == EXIT_OK
+
+    snapshot_path = Path(settings.otra_snapshot_dir) / "snapshot.json"
+    payload = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    payload["series"][0]["points"][0]["value"] = 999.0  # tamper
+    snapshot_path.write_text(json.dumps(payload), encoding="utf-8")
+
+    assert main(["verify"]) == EXIT_PARTIAL
+
+
+def test_publish_without_ingest_is_allowed(tmp_path: Path, monkeypatch, capsys) -> None:
+    # An empty store still produces a verifiable snapshot (empty series list).
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+    rc = main(["publish"])
+    assert rc == EXIT_OK
+
+
+# --------------------------------------------------------------------------
+# ingest (mocked network)
+# --------------------------------------------------------------------------
+
+
+def test_ingest_only_selects_named_jobs(tmp_path: Path, monkeypatch, capsys) -> None:
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+
+    from otra.pipeline import Pipeline
+
+    # Patch the pipeline's Fetcher to serve a real World Bank fixture.
+    def fake_ingest(sel_settings, only):
+        from otra.catalog import default_jobs
+        from otra.raw import RawStore
+
+        jobs = default_jobs()
+        if only:
+            jobs = [j for j in jobs if j.job_id in set(only)]
+        store_conn = ObservationStore(_db_path(sel_settings))
+        store_conn.__enter__()
+        pipeline = Pipeline(
+            fetcher=Fetcher(
+                settings,
+                transport=httpx.MockTransport(serve_fixture("worldbank_us_inflation.json")),
+            ),
+            raw_store=RawStore(Path(sel_settings.otra_raw_dir)),
+            store=store_conn,
+        )
+        report = pipeline.run(jobs)
+        return EXIT_OK if report.ok else EXIT_PARTIAL
+
+    monkeypatch.setattr("otra.cli._ingest", fake_ingest)
+    rc = main(["ingest", "--only", "world_bank_us.inflation"])
+    assert rc == EXIT_OK
+
+
+def test_ingest_unknown_job_is_error(tmp_path: Path, monkeypatch) -> None:
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+    with pytest.raises(SystemExit):
+        main(["ingest", "--only", "does_not_exist"])
+
+
+# --------------------------------------------------------------------------
+# run: locking
+# --------------------------------------------------------------------------
+
+
+def test_run_skips_when_lock_held(tmp_path: Path, monkeypatch) -> None:
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+    Path(settings.otra_data_dir).mkdir(parents=True, exist_ok=True)
+    lock_path = Path(settings.otra_data_dir) / "otra.lock"
+
+    # Hold the lock in-process; FileLock is fd-based so this genuinely excludes.
+    holder = FileLock(lock_path).acquire()
+    try:
+        rc = main(["run"])
+        assert rc == EXIT_LOCKED
+    finally:
+        holder.release()
+
+
+def test_run_publishes_after_ingest(tmp_path: Path, monkeypatch) -> None:
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+
+    def fake_ingest(sel_settings, only):
+        _seed_store(sel_settings)
+        return EXIT_OK
+
+    monkeypatch.setattr("otra.cli._ingest", fake_ingest)
+    rc = main(["run"])
+    assert rc == EXIT_OK
+    assert (Path(settings.otra_snapshot_dir) / "snapshot.json").is_file()
+
+
+def test_run_lock_released_after_run(tmp_path: Path, monkeypatch) -> None:
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+    monkeypatch.setattr("otra.cli._ingest", lambda s, o: EXIT_OK)
+
+    assert main(["run"]) == EXIT_OK
+    lock_path = Path(settings.otra_data_dir) / "otra.lock"
+    # The lock file is removed on release, so a later run can acquire it.
+    assert not lock_path.exists()
+    assert main(["run"]) == EXIT_OK
+
+
+# --------------------------------------------------------------------------
+# FileLock unit behaviour
+# --------------------------------------------------------------------------
+
+
+def test_filelock_acquire_release(tmp_path: Path) -> None:
+    path = tmp_path / "test.lock"
+    with FileLock(path) as lock:
+        assert lock.held
+        assert path.exists()
+    assert not lock.held
+    assert not path.exists()
+
+
+def test_filelock_second_acquire_raises(tmp_path: Path) -> None:
+    path = tmp_path / "test.lock"
+    first = FileLock(path).acquire()
+    try:
+        with pytest.raises(LockHeld):
+            FileLock(path).acquire()
+    finally:
+        first.release()
+
+
+def test_filelock_double_release_is_safe(tmp_path: Path) -> None:
+    lock = FileLock(tmp_path / "test.lock").acquire()
+    lock.release()
+    lock.release()  # no-op, must not raise
+    assert not lock.held

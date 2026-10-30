@@ -68,7 +68,7 @@ const dd = drawdowns(sp.map((p) => p.value));
         </div>
       </div>
       <MarketChart instruments={[markets[0], markets[2], markets[5], markets[7]]} client:load height={325} />
-      <SourceNote unit="Rebased index" />
+      <SourceNote unit="Rebased index" series={[markets[0], markets[2], markets[5], markets[7]].map((m) => m.series)} />
     </div>
     <MacroMatrix
       economies={economies.map((e) => ({
@@ -104,7 +104,9 @@ const dd = drawdowns(sp.map((p) => p.value));
         }))}
         client:visible
       />
-      <SourceNote />
+      <SourceNote
+        series={economies.flatMap((e) => [e.indicators.growth, e.indicators.inflation])}
+      />
     </div>
     <div class="rule-left">
       <div class="section-head">

@@ -1,0 +1,74 @@
+name: refresh
+
+# Scheduled data refresh -> validation -> static build.
+#
+# This workflow never deploys: publication requires hosting credentials that
+# are not available in the repository (see SECURITY.md and backend/README.md).
+# It produces `dist/` as a downloadable artifact and fails closed: a snapshot
+# that does not verify stops the build, so the last known-good site is never
+# replaced by a half-updated one.
+
+on:
+  schedule:
+    - cron: '15 5 * * *' # daily, 05:15 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: otra-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Install backend
+        run: pip install -e "backend[dev]"
+
+      - name: Backend tests (no credentials required)
+        run: python -m pytest backend/tests -q
+
+      - name: Refresh published data
+        env:
+          # Optional. Without it the FRED jobs are omitted entirely; every
+          # keyless source still refreshes.
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        # --log-level is a global flag and must precede the subcommand.
+        run: otra-pipeline --log-level INFO run
+
+      - name: Verify snapshot checksum
+        run: otra-pipeline verify
+
+      - name: Build static site (verifies checksum again, then syncs)
+        run: npm run build
+
+      - name: Check the build for leaked credentials
+        run: |
+          if grep -rIlE "(api_key|apikey|bearer [a-z0-9._-]{20,}|secret_key)" dist --include="*.html" --include="*.js" --include="*.json"; then
+            echo "Credential-like pattern found in dist/"; exit 1
+          fi
+          echo "no credential patterns in dist/"
+
+      - name: Upload built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: otra-dist
+          path: dist
+          retention-days: 7

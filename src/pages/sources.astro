@@ -1,6 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { sources } from '../data/editorial';
+import { freshness, liveSeriesList, snapshotMeta } from '../data/snapshot';
+const published = [...freshness].sort((a, b) => a.id.localeCompare(b.id));
+const publishedAvailable = published.filter((entry) => entry.status === 'available');
+const publishedUnavailable = published.filter((entry) => entry.status !== 'available');
 ---
 
 <Layout title="Sources & data provenance" section="">
@@ -11,10 +15,66 @@ import { sources } from '../data/editorial';
       <p class="hero-subline">An analytical claim is only as clear as its source and its limits.</p>
     </div>
     <p class="heading-aside">
-      This frontend uses deterministic illustrative numbers. External institutions below are narrative or
-      methodological references—not connected live feeds.
+      The table below is the complete list of series backed by an official provider. Every other numerical
+      series is deterministic illustrative reference data, labelled as such where it appears. Institutions
+      listed further down are methodological and narrative references, not live feeds.
     </p>
   </header>
+  <section class="section" aria-label="Published observations">
+    <span class="eyebrow accent">Published data / observation-level provenance</span>
+    <h2>What is actually sourced.</h2>
+    {snapshotMeta.available ? (
+      <>
+      <p class="note">
+        Snapshot generated {snapshotMeta.generatedAt ?? 'unknown'} · {snapshotMeta.seriesCount} series
+        with real observations · latest observation {snapshotMeta.asOf}. Every other numerical series
+        remains explicitly illustrative reference data. There are no release vintages: an observation's
+        <code>availableAt</code> equals its period end, so the Time Machine's “Visible Then” view cannot
+        claim point-in-time truth.
+      </p>
+      <table class="provenance-table">
+        <thead>
+          <tr>
+            <th scope="col">Series</th>
+            <th scope="col">Provider</th>
+            <th scope="col">Native frequency</th>
+            <th scope="col">Latest period</th>
+            <th scope="col">Unit</th>
+            <th scope="col">Observations</th>
+          </tr>
+        </thead>
+        <tbody>
+          {publishedAvailable.map((entry) => (
+            <tr>
+              <td>{entry.label}</td>
+              <td>{entry.sources.join(', ') || 'unknown'}</td>
+              <td>{entry.nativeFrequency}</td>
+              <td>{entry.latestPeriod ?? '—'}</td>
+              <td>{entry.unit}</td>
+              <td>{entry.observations}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {publishedUnavailable.length > 0 && (
+        <p class="note">
+          {publishedUnavailable.length} configured series returned no observable value and are shown as
+          unavailable rather than zero-filled.
+        </p>
+      )}
+      </>
+    ) : (
+      <p class="empty-state">
+        No published snapshot is bundled with this build. Every numerical series on the site is the
+        deterministic illustrative reference dataset, frozen to 30 June 2025. Run the backend pipeline and
+        <code>npm run data:sync</code> to publish sourced observations.
+      </p>
+    )}
+    <p class="note">
+      {liveSeriesList.length} of {published.length || 'the configured'} series currently carry sourced
+      observations.
+    </p>
+  </section>
   <section class="section">
     <label style="max-width:500px">
       Find a source
@@ -109,6 +169,25 @@ import { sources } from '../data/editorial';
   }
   .source-entry dt {
     color: var(--muted);
+  }
+  .provenance-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.8125rem;
+    display: block;
+    overflow-x: auto;
+  }
+  .provenance-table th,
+  .provenance-table td {
+    text-align: left;
+    padding: 8px 14px 8px 0;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .provenance-table th {
+    color: var(--muted);
+    font-weight: 500;
   }
   .source-entry dd {
     margin: 0;

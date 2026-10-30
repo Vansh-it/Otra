@@ -149,6 +149,13 @@ class Pipeline:
         if parsed.descriptors:
             self._store.upsert_series(parsed.descriptors)
         written = self._store.upsert(parsed.observations)
+        log.info(
+            "job %s stored %d observations (%d gaps, raw sha256 %s)",
+            job.job_id,
+            written,
+            parsed.gaps,
+            capture.sha256[:12],
+        )
 
         return JobOutcome(
             job_id=job.job_id,
@@ -189,6 +196,13 @@ class Pipeline:
                     on_error(job, exc)
             report.outcomes.append(outcome)
         report.finished_at = datetime.now(timezone.utc)
+        log.info(
+            "run finished: %d/%d jobs ok, %d observations, %d failures",
+            sum(1 for o in report.outcomes if o.ok),
+            len(report.outcomes),
+            report.total_observations,
+            len(report.failures),
+        )
         return report
 
     def run_ids(self, jobs: Sequence[JobSpec], job_ids: Sequence[str]) -> RunReport:

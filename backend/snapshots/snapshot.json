@@ -1,0 +1,6361 @@
+{
+  "frequency": "monthly",
+  "freshness": {
+    "available": true,
+    "series": [
+      {
+        "id": "cn.credit_to_gdp",
+        "label": "Domestic credit to private sector (% of GDP)",
+        "latestPeriod": "2024-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:18.569071+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "cn.current_account",
+        "label": "Current account balance (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:18.744250+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "cn.gdp_growth",
+        "label": "GDP growth (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:18.344668+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "cn.inflation",
+        "label": "Inflation, consumer prices (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:18.252690+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "cn.unemployment",
+        "label": "Unemployment, total (% of labour force)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:18.452791+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "crypto.bitcoin",
+        "label": "Bitcoin (USD)",
+        "latestPeriod": "2026-10-30",
+        "nativeFrequency": "daily",
+        "observations": 365,
+        "retrievedAt": "2026-10-30T07:28:46.115081+00:00",
+        "sources": [
+          "coingecko"
+        ],
+        "status": "available",
+        "unit": "USD"
+      },
+      {
+        "id": "de.credit_to_gdp",
+        "label": "Domestic credit to private sector (% of GDP)",
+        "latestPeriod": "2023-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:19.261883+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "de.current_account",
+        "label": "Current account balance (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:19.355989+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "de.fiscal_balance",
+        "label": "Net lending / net borrowing (% of GDP)",
+        "latestPeriod": "2024-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:19.465487+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "de.gdp_growth",
+        "label": "GDP growth (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:19.060458+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "de.inflation",
+        "label": "Inflation, consumer prices (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:18.949432+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "de.unemployment",
+        "label": "Unemployment, total (% of labour force)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:19.154207+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "ea.usd_per_eur",
+        "label": "USD per EUR reference rate",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 7125,
+        "retrievedAt": "2026-10-30T07:26:25.380255+00:00",
+        "sources": [
+          "ecb"
+        ],
+        "status": "available",
+        "unit": "USD_per_EUR"
+      },
+      {
+        "id": "ea20.hicp_inflation",
+        "label": "HICP inflation, all items (annual rate of change)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "monthly",
+        "observations": 24,
+        "retrievedAt": "2026-10-30T07:28:05.151311+00:00",
+        "sources": [
+          "eurostat"
+        ],
+        "status": "available",
+        "unit": "percent"
+      },
+      {
+        "id": "gb.credit_to_gdp",
+        "label": "Domestic credit to private sector (% of GDP)",
+        "latestPeriod": "2024-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:16.652242+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "gb.current_account",
+        "label": "Current account balance (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:16.812706+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "gb.fiscal_balance",
+        "label": "Net lending / net borrowing (% of GDP)",
+        "latestPeriod": "2024-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:17.003578+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "gb.gdp_growth",
+        "label": "GDP growth (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:16.286359+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "gb.inflation",
+        "label": "Inflation, consumer prices (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:16.119100+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "gb.unemployment",
+        "label": "Unemployment, total (% of labour force)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:16.491194+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "in.credit_to_gdp",
+        "label": "Domestic credit to private sector (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:19.973874+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "in.current_account",
+        "label": "Current account balance (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:20.085144+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "in.fiscal_balance",
+        "label": "Net lending / net borrowing (% of GDP)",
+        "latestPeriod": "2022-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:20.224913+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "in.gdp_growth",
+        "label": "GDP growth (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:19.716132+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "in.inflation",
+        "label": "Inflation, consumer prices (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:19.587105+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "in.unemployment",
+        "label": "Unemployment, total (% of labour force)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:19.855881+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "jp.credit_to_gdp",
+        "label": "Domestic credit to private sector (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:17.720102+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "jp.current_account",
+        "label": "Current account balance (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:17.924814+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "jp.gdp_growth",
+        "label": "GDP growth (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:17.413893+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "jp.inflation",
+        "label": "Inflation, consumer prices (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:17.208086+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "jp.unemployment",
+        "label": "Unemployment, total (% of labour force)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:17.589105+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "mkt.us10y",
+        "label": "US Treasury 10-year par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "us.credit_to_gdp",
+        "label": "Domestic credit to private sector (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:15.636889+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "us.current_account",
+        "label": "Current account balance (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:15.774483+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "us.fiscal_balance",
+        "label": "Net lending / net borrowing (% of GDP)",
+        "latestPeriod": "2024-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:15.978897+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "us.gdp_growth",
+        "label": "GDP growth (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:15.359473+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "us.inflation",
+        "label": "Inflation, consumer prices (annual %)",
+        "latestPeriod": "2024-12-31",
+        "nativeFrequency": "annual",
+        "observations": 1,
+        "retrievedAt": "2026-10-30T07:25:15.160530+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "us.unemployment",
+        "label": "Unemployment rate",
+        "latestPeriod": "2026-09-30",
+        "nativeFrequency": "monthly",
+        "observations": 57,
+        "retrievedAt": "2026-10-30T07:26:01.725456+00:00",
+        "sources": [
+          "bls",
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "percent"
+      },
+      {
+        "id": "yc.us.10y",
+        "label": "US Treasury 10-year par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.1_5m",
+        "label": "US Treasury 1.5-month par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.1m",
+        "label": "US Treasury 1-month par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.1y",
+        "label": "US Treasury 1-year par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.20y",
+        "label": "US Treasury 20-year par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.2m",
+        "label": "US Treasury 2-month par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.2y",
+        "label": "US Treasury 2-year par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.30y",
+        "label": "US Treasury 30-year par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.3m",
+        "label": "US Treasury 3-month par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.3y",
+        "label": "US Treasury 3-year par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.4m",
+        "label": "US Treasury 4-month par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.5y",
+        "label": "US Treasury 5-year par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.6m",
+        "label": "US Treasury 6-month par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.7y",
+        "label": "US Treasury 7-year par yield",
+        "latestPeriod": "2026-10-29",
+        "nativeFrequency": "daily",
+        "observations": 208,
+        "retrievedAt": "2026-10-30T07:24:09.022430+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      }
+    ]
+  },
+  "generated_at": "2026-10-30T07:35:17+00:00",
+  "schema_version": "1",
+  "series": [
+    {
+      "frequency": "monthly",
+      "id": "cn.credit_to_gdp",
+      "label": "Domestic credit to private sector (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2024-12-31",
+          "date": "2024-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": 194.312528264561
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "cn.current_account",
+      "label": "Current account balance (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": 3.76972243689338
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "cn.gdp_growth",
+      "label": "GDP growth (annual %)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% YoY",
+          "value": 4.95994886240992
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% YoY"
+    },
+    {
+      "frequency": "monthly",
+      "id": "cn.inflation",
+      "label": "Inflation, consumer prices (annual %)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "%",
+          "value": 0.0595646916565402
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "cn.unemployment",
+      "label": "Unemployment, total (% of labour force)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.615
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "crypto.bitcoin",
+      "label": "Bitcoin (USD)",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2025-10-31",
+          "date": "2025-10-31",
+          "sourceId": "coingecko",
+          "status": "revised",
+          "unit": "USD",
+          "value": 108409.379924928
+        },
+        {
+          "availableAt": "2025-11-30",
+          "date": "2025-11-30",
+          "sourceId": "coingecko",
+          "status": "revised",
+          "unit": "USD",
+          "value": 90832.18685385384
+        },
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "coingecko",
+          "status": "revised",
+          "unit": "USD",
+          "value": 88363.72223633934
+        },
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "coingecko",
+          "status": "revised",
+          "unit": "USD",
+          "value": 84091.63017682909
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "coingecko",
+          "status": "revised",
+          "unit": "USD",
+          "value": 65891.22197698704
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "coingecko",
+          "status": "revised",
+          "unit": "USD",
+          "value": 66691.27147786925
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "coingecko",
+          "status": "revised",
+          "unit": "USD",
+          "value": 75784.95743624517
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "coingecko",
+          "status": "revised",
+          "unit": "USD",
+          "value": 73820.30385315015
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "coingecko",
+          "status": "revised",
+          "unit": "USD",
+          "value": 60152.35872063589
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "coingecko",
+          "status": "revised",
+          "unit": "USD",
+          "value": 64743.33714554026
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "coingecko",
+          "status": "revised",
+          "unit": "USD",
+          "value": 77658.23133225394
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "coingecko",
+          "status": "revised",
+          "unit": "USD",
+          "value": 83640.10160067653
+        }
+      ],
+      "sourceIds": [
+        "coingecko"
+      ],
+      "status": "available",
+      "unit": "USD"
+    },
+    {
+      "frequency": "monthly",
+      "id": "de.credit_to_gdp",
+      "label": "Domestic credit to private sector (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2023-12-31",
+          "date": "2023-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": 77.253484574492
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "de.current_account",
+      "label": "Current account balance (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": 4.44736378284623
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "de.fiscal_balance",
+      "label": "Net lending / net borrowing (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2024-12-31",
+          "date": "2024-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": -1.68030732483709
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "de.gdp_growth",
+      "label": "GDP growth (annual %)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% YoY",
+          "value": 0.239578342117881
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% YoY"
+    },
+    {
+      "frequency": "monthly",
+      "id": "de.inflation",
+      "label": "Inflation, consumer prices (annual %)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "%",
+          "value": 2.17178770949721
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "de.unemployment",
+      "label": "Unemployment, total (% of labour force)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.711
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "ea.usd_per_eur",
+      "label": "USD per EUR reference rate",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "1999-01-31",
+          "date": "1999-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1384
+        },
+        {
+          "availableAt": "1999-02-28",
+          "date": "1999-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1018
+        },
+        {
+          "availableAt": "1999-03-31",
+          "date": "1999-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0742
+        },
+        {
+          "availableAt": "1999-04-30",
+          "date": "1999-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0597
+        },
+        {
+          "availableAt": "1999-05-31",
+          "date": "1999-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0456
+        },
+        {
+          "availableAt": "1999-06-30",
+          "date": "1999-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0328
+        },
+        {
+          "availableAt": "1999-07-31",
+          "date": "1999-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0694
+        },
+        {
+          "availableAt": "1999-08-31",
+          "date": "1999-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0573
+        },
+        {
+          "availableAt": "1999-09-30",
+          "date": "1999-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0665
+        },
+        {
+          "availableAt": "1999-10-31",
+          "date": "1999-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0453
+        },
+        {
+          "availableAt": "1999-11-30",
+          "date": "1999-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0097
+        },
+        {
+          "availableAt": "1999-12-31",
+          "date": "1999-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0046
+        },
+        {
+          "availableAt": "2000-01-31",
+          "date": "2000-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9791
+        },
+        {
+          "availableAt": "2000-02-29",
+          "date": "2000-02-29",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9714
+        },
+        {
+          "availableAt": "2000-03-31",
+          "date": "2000-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9553
+        },
+        {
+          "availableAt": "2000-04-30",
+          "date": "2000-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9085
+        },
+        {
+          "availableAt": "2000-05-31",
+          "date": "2000-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9303
+        },
+        {
+          "availableAt": "2000-06-30",
+          "date": "2000-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9556
+        },
+        {
+          "availableAt": "2000-07-31",
+          "date": "2000-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9243
+        },
+        {
+          "availableAt": "2000-08-31",
+          "date": "2000-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.8906
+        },
+        {
+          "availableAt": "2000-09-30",
+          "date": "2000-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.8765
+        },
+        {
+          "availableAt": "2000-10-31",
+          "date": "2000-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.8417
+        },
+        {
+          "availableAt": "2000-11-30",
+          "date": "2000-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.8684
+        },
+        {
+          "availableAt": "2000-12-31",
+          "date": "2000-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9305
+        },
+        {
+          "availableAt": "2001-01-31",
+          "date": "2001-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9293
+        },
+        {
+          "availableAt": "2001-02-28",
+          "date": "2001-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9248
+        },
+        {
+          "availableAt": "2001-03-31",
+          "date": "2001-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.8832
+        },
+        {
+          "availableAt": "2001-04-30",
+          "date": "2001-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.8876
+        },
+        {
+          "availableAt": "2001-05-31",
+          "date": "2001-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.848
+        },
+        {
+          "availableAt": "2001-06-30",
+          "date": "2001-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.848
+        },
+        {
+          "availableAt": "2001-07-31",
+          "date": "2001-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.8755
+        },
+        {
+          "availableAt": "2001-08-31",
+          "date": "2001-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9158
+        },
+        {
+          "availableAt": "2001-09-30",
+          "date": "2001-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9131
+        },
+        {
+          "availableAt": "2001-10-31",
+          "date": "2001-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9042
+        },
+        {
+          "availableAt": "2001-11-30",
+          "date": "2001-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.8898
+        },
+        {
+          "availableAt": "2001-12-31",
+          "date": "2001-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.8813
+        },
+        {
+          "availableAt": "2002-01-31",
+          "date": "2002-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.8637
+        },
+        {
+          "availableAt": "2002-02-28",
+          "date": "2002-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.8651
+        },
+        {
+          "availableAt": "2002-03-31",
+          "date": "2002-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.8724
+        },
+        {
+          "availableAt": "2002-04-30",
+          "date": "2002-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9008
+        },
+        {
+          "availableAt": "2002-05-31",
+          "date": "2002-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9387
+        },
+        {
+          "availableAt": "2002-06-30",
+          "date": "2002-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9975
+        },
+        {
+          "availableAt": "2002-07-31",
+          "date": "2002-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9783
+        },
+        {
+          "availableAt": "2002-08-31",
+          "date": "2002-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9833
+        },
+        {
+          "availableAt": "2002-09-30",
+          "date": "2002-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.986
+        },
+        {
+          "availableAt": "2002-10-31",
+          "date": "2002-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9864
+        },
+        {
+          "availableAt": "2002-11-30",
+          "date": "2002-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9927
+        },
+        {
+          "availableAt": "2002-12-31",
+          "date": "2002-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0487
+        },
+        {
+          "availableAt": "2003-01-31",
+          "date": "2003-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0816
+        },
+        {
+          "availableAt": "2003-02-28",
+          "date": "2003-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0782
+        },
+        {
+          "availableAt": "2003-03-31",
+          "date": "2003-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0895
+        },
+        {
+          "availableAt": "2003-04-30",
+          "date": "2003-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1131
+        },
+        {
+          "availableAt": "2003-05-31",
+          "date": "2003-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1822
+        },
+        {
+          "availableAt": "2003-06-30",
+          "date": "2003-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1427
+        },
+        {
+          "availableAt": "2003-07-31",
+          "date": "2003-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1318
+        },
+        {
+          "availableAt": "2003-08-31",
+          "date": "2003-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0927
+        },
+        {
+          "availableAt": "2003-09-30",
+          "date": "2003-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1652
+        },
+        {
+          "availableAt": "2003-10-31",
+          "date": "2003-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1622
+        },
+        {
+          "availableAt": "2003-11-30",
+          "date": "2003-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1994
+        },
+        {
+          "availableAt": "2003-12-31",
+          "date": "2003-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.263
+        },
+        {
+          "availableAt": "2004-01-31",
+          "date": "2004-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2384
+        },
+        {
+          "availableAt": "2004-02-29",
+          "date": "2004-02-29",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2418
+        },
+        {
+          "availableAt": "2004-03-31",
+          "date": "2004-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2224
+        },
+        {
+          "availableAt": "2004-04-30",
+          "date": "2004-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1947
+        },
+        {
+          "availableAt": "2004-05-31",
+          "date": "2004-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2198
+        },
+        {
+          "availableAt": "2004-06-30",
+          "date": "2004-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2155
+        },
+        {
+          "availableAt": "2004-07-31",
+          "date": "2004-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2039
+        },
+        {
+          "availableAt": "2004-08-31",
+          "date": "2004-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2111
+        },
+        {
+          "availableAt": "2004-09-30",
+          "date": "2004-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2409
+        },
+        {
+          "availableAt": "2004-10-31",
+          "date": "2004-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2737
+        },
+        {
+          "availableAt": "2004-11-30",
+          "date": "2004-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3295
+        },
+        {
+          "availableAt": "2004-12-31",
+          "date": "2004-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3621
+        },
+        {
+          "availableAt": "2005-01-31",
+          "date": "2005-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3035
+        },
+        {
+          "availableAt": "2005-02-28",
+          "date": "2005-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3257
+        },
+        {
+          "availableAt": "2005-03-31",
+          "date": "2005-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2964
+        },
+        {
+          "availableAt": "2005-04-30",
+          "date": "2005-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2957
+        },
+        {
+          "availableAt": "2005-05-31",
+          "date": "2005-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2331
+        },
+        {
+          "availableAt": "2005-06-30",
+          "date": "2005-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2092
+        },
+        {
+          "availableAt": "2005-07-31",
+          "date": "2005-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2093
+        },
+        {
+          "availableAt": "2005-08-31",
+          "date": "2005-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2198
+        },
+        {
+          "availableAt": "2005-09-30",
+          "date": "2005-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2042
+        },
+        {
+          "availableAt": "2005-10-31",
+          "date": "2005-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2023
+        },
+        {
+          "availableAt": "2005-11-30",
+          "date": "2005-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1769
+        },
+        {
+          "availableAt": "2005-12-31",
+          "date": "2005-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1797
+        },
+        {
+          "availableAt": "2006-01-31",
+          "date": "2006-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2118
+        },
+        {
+          "availableAt": "2006-02-28",
+          "date": "2006-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1875
+        },
+        {
+          "availableAt": "2006-03-31",
+          "date": "2006-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2104
+        },
+        {
+          "availableAt": "2006-04-30",
+          "date": "2006-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2537
+        },
+        {
+          "availableAt": "2006-05-31",
+          "date": "2006-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2868
+        },
+        {
+          "availableAt": "2006-06-30",
+          "date": "2006-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2713
+        },
+        {
+          "availableAt": "2006-07-31",
+          "date": "2006-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2767
+        },
+        {
+          "availableAt": "2006-08-31",
+          "date": "2006-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2851
+        },
+        {
+          "availableAt": "2006-09-30",
+          "date": "2006-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.266
+        },
+        {
+          "availableAt": "2006-10-31",
+          "date": "2006-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2696
+        },
+        {
+          "availableAt": "2006-11-30",
+          "date": "2006-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.32
+        },
+        {
+          "availableAt": "2006-12-31",
+          "date": "2006-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.317
+        },
+        {
+          "availableAt": "2007-01-31",
+          "date": "2007-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2954
+        },
+        {
+          "availableAt": "2007-02-28",
+          "date": "2007-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3211
+        },
+        {
+          "availableAt": "2007-03-31",
+          "date": "2007-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3318
+        },
+        {
+          "availableAt": "2007-04-30",
+          "date": "2007-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3605
+        },
+        {
+          "availableAt": "2007-05-31",
+          "date": "2007-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3453
+        },
+        {
+          "availableAt": "2007-06-30",
+          "date": "2007-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3505
+        },
+        {
+          "availableAt": "2007-07-31",
+          "date": "2007-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3707
+        },
+        {
+          "availableAt": "2007-08-31",
+          "date": "2007-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3705
+        },
+        {
+          "availableAt": "2007-09-30",
+          "date": "2007-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4179
+        },
+        {
+          "availableAt": "2007-10-31",
+          "date": "2007-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4447
+        },
+        {
+          "availableAt": "2007-11-30",
+          "date": "2007-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4761
+        },
+        {
+          "availableAt": "2007-12-31",
+          "date": "2007-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4721
+        },
+        {
+          "availableAt": "2008-01-31",
+          "date": "2008-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.487
+        },
+        {
+          "availableAt": "2008-02-29",
+          "date": "2008-02-29",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.5167
+        },
+        {
+          "availableAt": "2008-03-31",
+          "date": "2008-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.5812
+        },
+        {
+          "availableAt": "2008-04-30",
+          "date": "2008-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.554
+        },
+        {
+          "availableAt": "2008-05-31",
+          "date": "2008-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.5508
+        },
+        {
+          "availableAt": "2008-06-30",
+          "date": "2008-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.5764
+        },
+        {
+          "availableAt": "2008-07-31",
+          "date": "2008-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.5611
+        },
+        {
+          "availableAt": "2008-08-31",
+          "date": "2008-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4735
+        },
+        {
+          "availableAt": "2008-09-30",
+          "date": "2008-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4303
+        },
+        {
+          "availableAt": "2008-10-31",
+          "date": "2008-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2757
+        },
+        {
+          "availableAt": "2008-11-30",
+          "date": "2008-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2727
+        },
+        {
+          "availableAt": "2008-12-31",
+          "date": "2008-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3917
+        },
+        {
+          "availableAt": "2009-01-31",
+          "date": "2009-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2816
+        },
+        {
+          "availableAt": "2009-02-28",
+          "date": "2009-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2644
+        },
+        {
+          "availableAt": "2009-03-31",
+          "date": "2009-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3308
+        },
+        {
+          "availableAt": "2009-04-30",
+          "date": "2009-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3275
+        },
+        {
+          "availableAt": "2009-05-31",
+          "date": "2009-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4098
+        },
+        {
+          "availableAt": "2009-06-30",
+          "date": "2009-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4134
+        },
+        {
+          "availableAt": "2009-07-31",
+          "date": "2009-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4138
+        },
+        {
+          "availableAt": "2009-08-31",
+          "date": "2009-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4272
+        },
+        {
+          "availableAt": "2009-09-30",
+          "date": "2009-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4643
+        },
+        {
+          "availableAt": "2009-10-31",
+          "date": "2009-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.48
+        },
+        {
+          "availableAt": "2009-11-30",
+          "date": "2009-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.5023
+        },
+        {
+          "availableAt": "2009-12-31",
+          "date": "2009-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4406
+        },
+        {
+          "availableAt": "2010-01-31",
+          "date": "2010-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3966
+        },
+        {
+          "availableAt": "2010-02-28",
+          "date": "2010-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.357
+        },
+        {
+          "availableAt": "2010-03-31",
+          "date": "2010-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3479
+        },
+        {
+          "availableAt": "2010-04-30",
+          "date": "2010-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3315
+        },
+        {
+          "availableAt": "2010-05-31",
+          "date": "2010-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2307
+        },
+        {
+          "availableAt": "2010-06-30",
+          "date": "2010-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2271
+        },
+        {
+          "availableAt": "2010-07-31",
+          "date": "2010-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3028
+        },
+        {
+          "availableAt": "2010-08-31",
+          "date": "2010-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.268
+        },
+        {
+          "availableAt": "2010-09-30",
+          "date": "2010-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3648
+        },
+        {
+          "availableAt": "2010-10-31",
+          "date": "2010-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3857
+        },
+        {
+          "availableAt": "2010-11-30",
+          "date": "2010-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2998
+        },
+        {
+          "availableAt": "2010-12-31",
+          "date": "2010-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3362
+        },
+        {
+          "availableAt": "2011-01-31",
+          "date": "2011-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3692
+        },
+        {
+          "availableAt": "2011-02-28",
+          "date": "2011-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3834
+        },
+        {
+          "availableAt": "2011-03-31",
+          "date": "2011-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4207
+        },
+        {
+          "availableAt": "2011-04-30",
+          "date": "2011-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.486
+        },
+        {
+          "availableAt": "2011-05-31",
+          "date": "2011-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4385
+        },
+        {
+          "availableAt": "2011-06-30",
+          "date": "2011-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4453
+        },
+        {
+          "availableAt": "2011-07-31",
+          "date": "2011-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.426
+        },
+        {
+          "availableAt": "2011-08-31",
+          "date": "2011-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.445
+        },
+        {
+          "availableAt": "2011-09-30",
+          "date": "2011-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3503
+        },
+        {
+          "availableAt": "2011-10-31",
+          "date": "2011-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.4001
+        },
+        {
+          "availableAt": "2011-11-30",
+          "date": "2011-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3418
+        },
+        {
+          "availableAt": "2011-12-31",
+          "date": "2011-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2939
+        },
+        {
+          "availableAt": "2012-01-31",
+          "date": "2012-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3176
+        },
+        {
+          "availableAt": "2012-02-29",
+          "date": "2012-02-29",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3443
+        },
+        {
+          "availableAt": "2012-03-31",
+          "date": "2012-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3356
+        },
+        {
+          "availableAt": "2012-04-30",
+          "date": "2012-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3214
+        },
+        {
+          "availableAt": "2012-05-31",
+          "date": "2012-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2403
+        },
+        {
+          "availableAt": "2012-06-30",
+          "date": "2012-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.259
+        },
+        {
+          "availableAt": "2012-07-31",
+          "date": "2012-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2284
+        },
+        {
+          "availableAt": "2012-08-31",
+          "date": "2012-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2611
+        },
+        {
+          "availableAt": "2012-09-30",
+          "date": "2012-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.293
+        },
+        {
+          "availableAt": "2012-10-31",
+          "date": "2012-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2993
+        },
+        {
+          "availableAt": "2012-11-30",
+          "date": "2012-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2986
+        },
+        {
+          "availableAt": "2012-12-31",
+          "date": "2012-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3194
+        },
+        {
+          "availableAt": "2013-01-31",
+          "date": "2013-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.355
+        },
+        {
+          "availableAt": "2013-02-28",
+          "date": "2013-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3129
+        },
+        {
+          "availableAt": "2013-03-31",
+          "date": "2013-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2805
+        },
+        {
+          "availableAt": "2013-04-30",
+          "date": "2013-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3072
+        },
+        {
+          "availableAt": "2013-05-31",
+          "date": "2013-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3006
+        },
+        {
+          "availableAt": "2013-06-30",
+          "date": "2013-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.308
+        },
+        {
+          "availableAt": "2013-07-31",
+          "date": "2013-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3275
+        },
+        {
+          "availableAt": "2013-08-31",
+          "date": "2013-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3235
+        },
+        {
+          "availableAt": "2013-09-30",
+          "date": "2013-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3505
+        },
+        {
+          "availableAt": "2013-10-31",
+          "date": "2013-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3641
+        },
+        {
+          "availableAt": "2013-11-30",
+          "date": "2013-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3611
+        },
+        {
+          "availableAt": "2013-12-31",
+          "date": "2013-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3791
+        },
+        {
+          "availableAt": "2014-01-31",
+          "date": "2014-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3516
+        },
+        {
+          "availableAt": "2014-02-28",
+          "date": "2014-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3813
+        },
+        {
+          "availableAt": "2014-03-31",
+          "date": "2014-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3788
+        },
+        {
+          "availableAt": "2014-04-30",
+          "date": "2014-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.385
+        },
+        {
+          "availableAt": "2014-05-31",
+          "date": "2014-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3607
+        },
+        {
+          "availableAt": "2014-06-30",
+          "date": "2014-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3658
+        },
+        {
+          "availableAt": "2014-07-31",
+          "date": "2014-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3379
+        },
+        {
+          "availableAt": "2014-08-31",
+          "date": "2014-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.3188
+        },
+        {
+          "availableAt": "2014-09-30",
+          "date": "2014-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2583
+        },
+        {
+          "availableAt": "2014-10-31",
+          "date": "2014-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2524
+        },
+        {
+          "availableAt": "2014-11-30",
+          "date": "2014-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2483
+        },
+        {
+          "availableAt": "2014-12-31",
+          "date": "2014-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2141
+        },
+        {
+          "availableAt": "2015-01-31",
+          "date": "2015-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1305
+        },
+        {
+          "availableAt": "2015-02-28",
+          "date": "2015-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.124
+        },
+        {
+          "availableAt": "2015-03-31",
+          "date": "2015-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0759
+        },
+        {
+          "availableAt": "2015-04-30",
+          "date": "2015-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1215
+        },
+        {
+          "availableAt": "2015-05-31",
+          "date": "2015-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.097
+        },
+        {
+          "availableAt": "2015-06-30",
+          "date": "2015-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1189
+        },
+        {
+          "availableAt": "2015-07-31",
+          "date": "2015-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0967
+        },
+        {
+          "availableAt": "2015-08-31",
+          "date": "2015-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1215
+        },
+        {
+          "availableAt": "2015-09-30",
+          "date": "2015-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1203
+        },
+        {
+          "availableAt": "2015-10-31",
+          "date": "2015-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1017
+        },
+        {
+          "availableAt": "2015-11-30",
+          "date": "2015-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0579
+        },
+        {
+          "availableAt": "2015-12-31",
+          "date": "2015-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0887
+        },
+        {
+          "availableAt": "2016-01-31",
+          "date": "2016-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.092
+        },
+        {
+          "availableAt": "2016-02-29",
+          "date": "2016-02-29",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0888
+        },
+        {
+          "availableAt": "2016-03-31",
+          "date": "2016-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1385
+        },
+        {
+          "availableAt": "2016-04-30",
+          "date": "2016-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1403
+        },
+        {
+          "availableAt": "2016-05-31",
+          "date": "2016-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1154
+        },
+        {
+          "availableAt": "2016-06-30",
+          "date": "2016-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1102
+        },
+        {
+          "availableAt": "2016-07-31",
+          "date": "2016-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1113
+        },
+        {
+          "availableAt": "2016-08-31",
+          "date": "2016-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1132
+        },
+        {
+          "availableAt": "2016-09-30",
+          "date": "2016-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1161
+        },
+        {
+          "availableAt": "2016-10-31",
+          "date": "2016-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0946
+        },
+        {
+          "availableAt": "2016-11-30",
+          "date": "2016-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0635
+        },
+        {
+          "availableAt": "2016-12-31",
+          "date": "2016-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0541
+        },
+        {
+          "availableAt": "2017-01-31",
+          "date": "2017-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0755
+        },
+        {
+          "availableAt": "2017-02-28",
+          "date": "2017-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0597
+        },
+        {
+          "availableAt": "2017-03-31",
+          "date": "2017-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0691
+        },
+        {
+          "availableAt": "2017-04-30",
+          "date": "2017-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.093
+        },
+        {
+          "availableAt": "2017-05-31",
+          "date": "2017-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1221
+        },
+        {
+          "availableAt": "2017-06-30",
+          "date": "2017-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1412
+        },
+        {
+          "availableAt": "2017-07-31",
+          "date": "2017-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1727
+        },
+        {
+          "availableAt": "2017-08-31",
+          "date": "2017-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1825
+        },
+        {
+          "availableAt": "2017-09-30",
+          "date": "2017-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1806
+        },
+        {
+          "availableAt": "2017-10-31",
+          "date": "2017-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1638
+        },
+        {
+          "availableAt": "2017-11-30",
+          "date": "2017-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1849
+        },
+        {
+          "availableAt": "2017-12-31",
+          "date": "2017-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1993
+        },
+        {
+          "availableAt": "2018-01-31",
+          "date": "2018-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2457
+        },
+        {
+          "availableAt": "2018-02-28",
+          "date": "2018-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2214
+        },
+        {
+          "availableAt": "2018-03-31",
+          "date": "2018-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2321
+        },
+        {
+          "availableAt": "2018-04-30",
+          "date": "2018-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2079
+        },
+        {
+          "availableAt": "2018-05-31",
+          "date": "2018-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1699
+        },
+        {
+          "availableAt": "2018-06-30",
+          "date": "2018-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1658
+        },
+        {
+          "availableAt": "2018-07-31",
+          "date": "2018-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1736
+        },
+        {
+          "availableAt": "2018-08-31",
+          "date": "2018-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1651
+        },
+        {
+          "availableAt": "2018-09-30",
+          "date": "2018-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1576
+        },
+        {
+          "availableAt": "2018-10-31",
+          "date": "2018-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1318
+        },
+        {
+          "availableAt": "2018-11-30",
+          "date": "2018-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1359
+        },
+        {
+          "availableAt": "2018-12-31",
+          "date": "2018-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.145
+        },
+        {
+          "availableAt": "2019-01-31",
+          "date": "2019-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1488
+        },
+        {
+          "availableAt": "2019-02-28",
+          "date": "2019-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1416
+        },
+        {
+          "availableAt": "2019-03-31",
+          "date": "2019-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1235
+        },
+        {
+          "availableAt": "2019-04-30",
+          "date": "2019-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1218
+        },
+        {
+          "availableAt": "2019-05-31",
+          "date": "2019-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1151
+        },
+        {
+          "availableAt": "2019-06-30",
+          "date": "2019-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.138
+        },
+        {
+          "availableAt": "2019-07-31",
+          "date": "2019-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1151
+        },
+        {
+          "availableAt": "2019-08-31",
+          "date": "2019-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1036
+        },
+        {
+          "availableAt": "2019-09-30",
+          "date": "2019-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0889
+        },
+        {
+          "availableAt": "2019-10-31",
+          "date": "2019-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1154
+        },
+        {
+          "availableAt": "2019-11-30",
+          "date": "2019-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0982
+        },
+        {
+          "availableAt": "2019-12-31",
+          "date": "2019-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1234
+        },
+        {
+          "availableAt": "2020-01-31",
+          "date": "2020-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1052
+        },
+        {
+          "availableAt": "2020-02-29",
+          "date": "2020-02-29",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0977
+        },
+        {
+          "availableAt": "2020-03-31",
+          "date": "2020-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0956
+        },
+        {
+          "availableAt": "2020-04-30",
+          "date": "2020-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0876
+        },
+        {
+          "availableAt": "2020-05-31",
+          "date": "2020-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1136
+        },
+        {
+          "availableAt": "2020-06-30",
+          "date": "2020-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1198
+        },
+        {
+          "availableAt": "2020-07-31",
+          "date": "2020-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1848
+        },
+        {
+          "availableAt": "2020-08-31",
+          "date": "2020-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.194
+        },
+        {
+          "availableAt": "2020-09-30",
+          "date": "2020-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1708
+        },
+        {
+          "availableAt": "2020-10-31",
+          "date": "2020-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1698
+        },
+        {
+          "availableAt": "2020-11-30",
+          "date": "2020-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.198
+        },
+        {
+          "availableAt": "2020-12-31",
+          "date": "2020-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2271
+        },
+        {
+          "availableAt": "2021-01-31",
+          "date": "2021-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2136
+        },
+        {
+          "availableAt": "2021-02-28",
+          "date": "2021-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2121
+        },
+        {
+          "availableAt": "2021-03-31",
+          "date": "2021-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1725
+        },
+        {
+          "availableAt": "2021-04-30",
+          "date": "2021-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2082
+        },
+        {
+          "availableAt": "2021-05-31",
+          "date": "2021-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.2201
+        },
+        {
+          "availableAt": "2021-06-30",
+          "date": "2021-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1884
+        },
+        {
+          "availableAt": "2021-07-31",
+          "date": "2021-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1891
+        },
+        {
+          "availableAt": "2021-08-31",
+          "date": "2021-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1834
+        },
+        {
+          "availableAt": "2021-09-30",
+          "date": "2021-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1579
+        },
+        {
+          "availableAt": "2021-10-31",
+          "date": "2021-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1645
+        },
+        {
+          "availableAt": "2021-11-30",
+          "date": "2021-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1363
+        },
+        {
+          "availableAt": "2021-12-31",
+          "date": "2021-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1326
+        },
+        {
+          "availableAt": "2022-01-31",
+          "date": "2022-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1156
+        },
+        {
+          "availableAt": "2022-02-28",
+          "date": "2022-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1199
+        },
+        {
+          "availableAt": "2022-03-31",
+          "date": "2022-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1101
+        },
+        {
+          "availableAt": "2022-04-30",
+          "date": "2022-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.054
+        },
+        {
+          "availableAt": "2022-05-31",
+          "date": "2022-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0713
+        },
+        {
+          "availableAt": "2022-06-30",
+          "date": "2022-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0387
+        },
+        {
+          "availableAt": "2022-07-31",
+          "date": "2022-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0198
+        },
+        {
+          "availableAt": "2022-08-31",
+          "date": "2022-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0
+        },
+        {
+          "availableAt": "2022-09-30",
+          "date": "2022-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9748
+        },
+        {
+          "availableAt": "2022-10-31",
+          "date": "2022-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 0.9914
+        },
+        {
+          "availableAt": "2022-11-30",
+          "date": "2022-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0376
+        },
+        {
+          "availableAt": "2022-12-31",
+          "date": "2022-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0666
+        },
+        {
+          "availableAt": "2023-01-31",
+          "date": "2023-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0833
+        },
+        {
+          "availableAt": "2023-02-28",
+          "date": "2023-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0619
+        },
+        {
+          "availableAt": "2023-03-31",
+          "date": "2023-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0875
+        },
+        {
+          "availableAt": "2023-04-30",
+          "date": "2023-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0981
+        },
+        {
+          "availableAt": "2023-05-31",
+          "date": "2023-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0683
+        },
+        {
+          "availableAt": "2023-06-30",
+          "date": "2023-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0866
+        },
+        {
+          "availableAt": "2023-07-31",
+          "date": "2023-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1023
+        },
+        {
+          "availableAt": "2023-08-31",
+          "date": "2023-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0868
+        },
+        {
+          "availableAt": "2023-09-30",
+          "date": "2023-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0594
+        },
+        {
+          "availableAt": "2023-10-31",
+          "date": "2023-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0619
+        },
+        {
+          "availableAt": "2023-11-30",
+          "date": "2023-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0931
+        },
+        {
+          "availableAt": "2023-12-31",
+          "date": "2023-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.105
+        },
+        {
+          "availableAt": "2024-01-31",
+          "date": "2024-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0837
+        },
+        {
+          "availableAt": "2024-02-29",
+          "date": "2024-02-29",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0826
+        },
+        {
+          "availableAt": "2024-03-31",
+          "date": "2024-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0811
+        },
+        {
+          "availableAt": "2024-04-30",
+          "date": "2024-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0718
+        },
+        {
+          "availableAt": "2024-05-31",
+          "date": "2024-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0852
+        },
+        {
+          "availableAt": "2024-06-30",
+          "date": "2024-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0705
+        },
+        {
+          "availableAt": "2024-07-31",
+          "date": "2024-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0828
+        },
+        {
+          "availableAt": "2024-08-31",
+          "date": "2024-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1087
+        },
+        {
+          "availableAt": "2024-09-30",
+          "date": "2024-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1196
+        },
+        {
+          "availableAt": "2024-10-31",
+          "date": "2024-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0882
+        },
+        {
+          "availableAt": "2024-11-30",
+          "date": "2024-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0562
+        },
+        {
+          "availableAt": "2024-12-31",
+          "date": "2024-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0389
+        },
+        {
+          "availableAt": "2025-01-31",
+          "date": "2025-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0393
+        },
+        {
+          "availableAt": "2025-02-28",
+          "date": "2025-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0411
+        },
+        {
+          "availableAt": "2025-03-31",
+          "date": "2025-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.0815
+        },
+        {
+          "availableAt": "2025-04-30",
+          "date": "2025-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1373
+        },
+        {
+          "availableAt": "2025-05-31",
+          "date": "2025-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1339
+        },
+        {
+          "availableAt": "2025-06-30",
+          "date": "2025-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.172
+        },
+        {
+          "availableAt": "2025-07-31",
+          "date": "2025-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1446
+        },
+        {
+          "availableAt": "2025-08-31",
+          "date": "2025-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1658
+        },
+        {
+          "availableAt": "2025-09-30",
+          "date": "2025-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1741
+        },
+        {
+          "availableAt": "2025-10-31",
+          "date": "2025-10-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1554
+        },
+        {
+          "availableAt": "2025-11-30",
+          "date": "2025-11-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1566
+        },
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.175
+        },
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1919
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1805
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1498
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1702
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1644
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1394
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1485
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1596
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "ecb",
+          "status": "revised",
+          "unit": "USD_per_EUR",
+          "value": 1.1355
+        }
+      ],
+      "sourceIds": [
+        "ecb"
+      ],
+      "status": "available",
+      "unit": "USD_per_EUR"
+    },
+    {
+      "frequency": "monthly",
+      "id": "ea20.hicp_inflation",
+      "label": "HICP inflation, all items (annual rate of change)",
+      "nativeFrequency": "monthly",
+      "points": [
+        {
+          "availableAt": "2024-01-31",
+          "date": "2024-01-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.8
+        },
+        {
+          "availableAt": "2024-02-29",
+          "date": "2024-02-29",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.6
+        },
+        {
+          "availableAt": "2024-03-31",
+          "date": "2024-03-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.4
+        },
+        {
+          "availableAt": "2024-04-30",
+          "date": "2024-04-30",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.4
+        },
+        {
+          "availableAt": "2024-05-31",
+          "date": "2024-05-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.6
+        },
+        {
+          "availableAt": "2024-06-30",
+          "date": "2024-06-30",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.5
+        },
+        {
+          "availableAt": "2024-07-31",
+          "date": "2024-07-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.6
+        },
+        {
+          "availableAt": "2024-08-31",
+          "date": "2024-08-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.2
+        },
+        {
+          "availableAt": "2024-09-30",
+          "date": "2024-09-30",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 1.7
+        },
+        {
+          "availableAt": "2024-10-31",
+          "date": "2024-10-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.0
+        },
+        {
+          "availableAt": "2024-11-30",
+          "date": "2024-11-30",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.2
+        },
+        {
+          "availableAt": "2024-12-31",
+          "date": "2024-12-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.4
+        },
+        {
+          "availableAt": "2025-01-31",
+          "date": "2025-01-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.5
+        },
+        {
+          "availableAt": "2025-02-28",
+          "date": "2025-02-28",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.3
+        },
+        {
+          "availableAt": "2025-03-31",
+          "date": "2025-03-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.2
+        },
+        {
+          "availableAt": "2025-04-30",
+          "date": "2025-04-30",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.2
+        },
+        {
+          "availableAt": "2025-05-31",
+          "date": "2025-05-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 1.9
+        },
+        {
+          "availableAt": "2025-06-30",
+          "date": "2025-06-30",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.0
+        },
+        {
+          "availableAt": "2025-07-31",
+          "date": "2025-07-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.0
+        },
+        {
+          "availableAt": "2025-08-31",
+          "date": "2025-08-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.0
+        },
+        {
+          "availableAt": "2025-09-30",
+          "date": "2025-09-30",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.2
+        },
+        {
+          "availableAt": "2025-10-31",
+          "date": "2025-10-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.1
+        },
+        {
+          "availableAt": "2025-11-30",
+          "date": "2025-11-30",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.1
+        },
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "eurostat",
+          "status": "revised",
+          "unit": "percent",
+          "value": 2.0
+        }
+      ],
+      "sourceIds": [
+        "eurostat"
+      ],
+      "status": "available",
+      "unit": "percent"
+    },
+    {
+      "frequency": "monthly",
+      "id": "gb.credit_to_gdp",
+      "label": "Domestic credit to private sector (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2024-12-31",
+          "date": "2024-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": 112.372018963535
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "gb.current_account",
+      "label": "Current account balance (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": -3.13347768999639
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "gb.fiscal_balance",
+      "label": "Net lending / net borrowing (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2024-12-31",
+          "date": "2024-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": -6.86231516155942
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "gb.gdp_growth",
+      "label": "GDP growth (annual %)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% YoY",
+          "value": 1.38844207858726
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% YoY"
+    },
+    {
+      "frequency": "monthly",
+      "id": "gb.inflation",
+      "label": "Inflation, consumer prices (annual %)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.88306881625999
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "gb.unemployment",
+      "label": "Unemployment, total (% of labour force)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.746
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "in.credit_to_gdp",
+      "label": "Domestic credit to private sector (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": 44.0305399373406
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "in.current_account",
+      "label": "Current account balance (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": -0.511308076227287
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "in.fiscal_balance",
+      "label": "Net lending / net borrowing (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2022-12-31",
+          "date": "2022-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": -5.2600268875823
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "in.gdp_growth",
+      "label": "GDP growth (annual %)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% YoY",
+          "value": 7.56666179284244
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% YoY"
+    },
+    {
+      "frequency": "monthly",
+      "id": "in.inflation",
+      "label": "Inflation, consumer prices (annual %)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "%",
+          "value": 2.39884954182294
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "in.unemployment",
+      "label": "Unemployment, total (% of labour force)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.219
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "jp.credit_to_gdp",
+      "label": "Domestic credit to private sector (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": 188.725562792304
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "jp.current_account",
+      "label": "Current account balance (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": 4.86496093471918
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "jp.gdp_growth",
+      "label": "GDP growth (annual %)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% YoY",
+          "value": 1.19311288444599
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% YoY"
+    },
+    {
+      "frequency": "monthly",
+      "id": "jp.inflation",
+      "label": "Inflation, consumer prices (annual %)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.17253034260247
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "jp.unemployment",
+      "label": "Unemployment, total (% of labour force)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "%",
+          "value": 2.451
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "mkt.us10y",
+      "label": "US Treasury 10-year par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.26
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.97
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.3
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.4
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.45
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.44
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.75
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.75
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 5.29
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "us.credit_to_gdp",
+      "label": "Domestic credit to private sector (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": 201.266130729677
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "us.current_account",
+      "label": "Current account balance (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": -3.8254126624569
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "us.fiscal_balance",
+      "label": "Net lending / net borrowing (% of GDP)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2024-12-31",
+          "date": "2024-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% of GDP",
+          "value": -7.18895885533261
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% of GDP"
+    },
+    {
+      "frequency": "monthly",
+      "id": "us.gdp_growth",
+      "label": "GDP growth (annual %)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "% YoY",
+          "value": 2.16138195623856
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "% YoY"
+    },
+    {
+      "frequency": "monthly",
+      "id": "us.inflation",
+      "label": "Inflation, consumer prices (annual %)",
+      "nativeFrequency": "annual",
+      "points": [
+        {
+          "availableAt": "2024-12-31",
+          "date": "2024-12-31",
+          "sourceId": "world_bank",
+          "status": "revised",
+          "unit": "%",
+          "value": 2.94952520485207
+        }
+      ],
+      "sourceIds": [
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "us.unemployment",
+      "label": "Unemployment rate",
+      "nativeFrequency": [
+        "annual",
+        "monthly"
+      ],
+      "points": [
+        {
+          "availableAt": "2022-01-31",
+          "date": "2022-01-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.0
+        },
+        {
+          "availableAt": "2022-02-28",
+          "date": "2022-02-28",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.9
+        },
+        {
+          "availableAt": "2022-03-31",
+          "date": "2022-03-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.7
+        },
+        {
+          "availableAt": "2022-04-30",
+          "date": "2022-04-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.7
+        },
+        {
+          "availableAt": "2022-05-31",
+          "date": "2022-05-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.6
+        },
+        {
+          "availableAt": "2022-06-30",
+          "date": "2022-06-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.6
+        },
+        {
+          "availableAt": "2022-07-31",
+          "date": "2022-07-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.5
+        },
+        {
+          "availableAt": "2022-08-31",
+          "date": "2022-08-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.6
+        },
+        {
+          "availableAt": "2022-09-30",
+          "date": "2022-09-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.5
+        },
+        {
+          "availableAt": "2022-10-31",
+          "date": "2022-10-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.6
+        },
+        {
+          "availableAt": "2022-11-30",
+          "date": "2022-11-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.6
+        },
+        {
+          "availableAt": "2022-12-31",
+          "date": "2022-12-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.5
+        },
+        {
+          "availableAt": "2023-01-31",
+          "date": "2023-01-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.5
+        },
+        {
+          "availableAt": "2023-02-28",
+          "date": "2023-02-28",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.6
+        },
+        {
+          "availableAt": "2023-03-31",
+          "date": "2023-03-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.5
+        },
+        {
+          "availableAt": "2023-04-30",
+          "date": "2023-04-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.4
+        },
+        {
+          "availableAt": "2023-05-31",
+          "date": "2023-05-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.6
+        },
+        {
+          "availableAt": "2023-06-30",
+          "date": "2023-06-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.6
+        },
+        {
+          "availableAt": "2023-07-31",
+          "date": "2023-07-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.5
+        },
+        {
+          "availableAt": "2023-08-31",
+          "date": "2023-08-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.7
+        },
+        {
+          "availableAt": "2023-09-30",
+          "date": "2023-09-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.7
+        },
+        {
+          "availableAt": "2023-10-31",
+          "date": "2023-10-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.9
+        },
+        {
+          "availableAt": "2023-11-30",
+          "date": "2023-11-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.7
+        },
+        {
+          "availableAt": "2023-12-31",
+          "date": "2023-12-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.8
+        },
+        {
+          "availableAt": "2024-01-31",
+          "date": "2024-01-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.7
+        },
+        {
+          "availableAt": "2024-02-29",
+          "date": "2024-02-29",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.9
+        },
+        {
+          "availableAt": "2024-03-31",
+          "date": "2024-03-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.9
+        },
+        {
+          "availableAt": "2024-04-30",
+          "date": "2024-04-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.9
+        },
+        {
+          "availableAt": "2024-05-31",
+          "date": "2024-05-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 3.9
+        },
+        {
+          "availableAt": "2024-06-30",
+          "date": "2024-06-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.1
+        },
+        {
+          "availableAt": "2024-07-31",
+          "date": "2024-07-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.2
+        },
+        {
+          "availableAt": "2024-08-31",
+          "date": "2024-08-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.2
+        },
+        {
+          "availableAt": "2024-09-30",
+          "date": "2024-09-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.1
+        },
+        {
+          "availableAt": "2024-10-31",
+          "date": "2024-10-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.1
+        },
+        {
+          "availableAt": "2024-11-30",
+          "date": "2024-11-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.2
+        },
+        {
+          "availableAt": "2024-12-31",
+          "date": "2024-12-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.1
+        },
+        {
+          "availableAt": "2025-01-31",
+          "date": "2025-01-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.0
+        },
+        {
+          "availableAt": "2025-02-28",
+          "date": "2025-02-28",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.2
+        },
+        {
+          "availableAt": "2025-03-31",
+          "date": "2025-03-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.2
+        },
+        {
+          "availableAt": "2025-04-30",
+          "date": "2025-04-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.2
+        },
+        {
+          "availableAt": "2025-05-31",
+          "date": "2025-05-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.3
+        },
+        {
+          "availableAt": "2025-06-30",
+          "date": "2025-06-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.1
+        },
+        {
+          "availableAt": "2025-07-31",
+          "date": "2025-07-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.3
+        },
+        {
+          "availableAt": "2025-08-31",
+          "date": "2025-08-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.3
+        },
+        {
+          "availableAt": "2025-09-30",
+          "date": "2025-09-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.4
+        },
+        {
+          "availableAt": "2025-11-30",
+          "date": "2025-11-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.5
+        },
+        {
+          "availableAt": "2025-12-31",
+          "date": "2025-12-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.4
+        },
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.3
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.4
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.3
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.3
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.3
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.2
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.1
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.1
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "bls",
+          "status": "revised",
+          "unit": "percent",
+          "value": 4.2
+        }
+      ],
+      "sourceIds": [
+        "bls",
+        "world_bank"
+      ],
+      "status": "available",
+      "unit": "percent"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.10y",
+      "label": "US Treasury 10-year par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.26
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.97
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.3
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.4
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.45
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.44
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.75
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.75
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 5.29
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.1_5m",
+      "label": "US Treasury 1.5-month par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.73
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.73
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.73
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.71
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.71
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.74
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.8
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.86
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.13
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.1m",
+      "label": "US Treasury 1-month par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.72
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.74
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.74
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.72
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.72
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.7
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.78
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.85
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.02
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.1y",
+      "label": "US Treasury 1-year par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.48
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.48
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.68
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.72
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.79
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.98
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.08
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.16
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.54
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.20y",
+      "label": "US Treasury 20-year par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.82
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.57
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.88
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.97
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.98
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.93
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 5.28
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 5.24
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 5.68
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.2m",
+      "label": "US Treasury 2-month par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.75
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.73
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.72
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.71
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.71
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.77
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.85
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.88
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.16
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.2y",
+      "label": "US Treasury 2-year par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.52
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.38
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.79
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.88
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.98
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.14
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.28
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.34
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.88
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.30y",
+      "label": "US Treasury 30-year par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.87
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.64
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.88
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.98
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.99
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.91
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 5.27
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 5.25
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 5.64
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.3m",
+      "label": "US Treasury 3-month par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.67
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.67
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.7
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.68
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.69
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.87
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.83
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.91
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.2
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.3y",
+      "label": "US Treasury 3-year par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.6
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.39
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.81
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.91
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.06
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.15
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.34
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.4
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 5.0
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.4m",
+      "label": "US Treasury 4-month par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.69
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.67
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.7
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.76
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.78
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.92
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.92
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.96
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.29
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.5y",
+      "label": "US Treasury 5-year par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.79
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.51
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.92
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.02
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.13
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.19
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.45
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.49
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 5.09
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.6m",
+      "label": "US Treasury 6-month par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.61
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.6
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.72
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.71
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.78
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.01
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.98
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.99
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.33
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    },
+    {
+      "frequency": "monthly",
+      "id": "yc.us.7y",
+      "label": "US Treasury 7-year par yield",
+      "nativeFrequency": "daily",
+      "points": [
+        {
+          "availableAt": "2026-01-31",
+          "date": "2026-01-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.01
+        },
+        {
+          "availableAt": "2026-02-28",
+          "date": "2026-02-28",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 3.72
+        },
+        {
+          "availableAt": "2026-03-31",
+          "date": "2026-03-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.11
+        },
+        {
+          "availableAt": "2026-04-30",
+          "date": "2026-04-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.2
+        },
+        {
+          "availableAt": "2026-05-31",
+          "date": "2026-05-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.27
+        },
+        {
+          "availableAt": "2026-06-30",
+          "date": "2026-06-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.3
+        },
+        {
+          "availableAt": "2026-07-31",
+          "date": "2026-07-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.59
+        },
+        {
+          "availableAt": "2026-08-31",
+          "date": "2026-08-31",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 4.62
+        },
+        {
+          "availableAt": "2026-09-30",
+          "date": "2026-09-30",
+          "sourceId": "us_treasury",
+          "status": "revised",
+          "unit": "%",
+          "value": 5.19
+        }
+      ],
+      "sourceIds": [
+        "us_treasury"
+      ],
+      "status": "available",
+      "unit": "%"
+    }
+  ],
+  "signals": [
+    {
+      "available": false,
+      "caveat": "An ex-post real rate is not a measure of the neutral rate.",
+      "direction": "Unavailable",
+      "duration": 0,
+      "economy": "united-states",
+      "id": "restrictive-rates",
+      "indicator": "real",
+      "name": "Restrictive real rates",
+      "observedAt": "2024-12-31",
+      "operator": "above",
+      "percentile": 0.0,
+      "series": [
+        "us.policy_rate",
+        "us.inflation"
+      ],
+      "sources": [
+        "world_bank"
+      ],
+      "status": "Unavailable",
+      "strength": 0.0,
+      "threshold": 1.0,
+      "unit": "pp",
+      "value": null
+    },
+    {
+      "available": true,
+      "caveat": "A low level does not by itself establish a falling trend.",
+      "direction": "Rising",
+      "duration": 0,
+      "economy": "eurozone",
+      "id": "disinflation",
+      "indicator": "inflation",
+      "name": "Disinflation pressure",
+      "observedAt": "2025-12-31",
+      "operator": "below",
+      "percentile": 100.0,
+      "series": [
+        "ea20.hicp_inflation"
+      ],
+      "sources": [
+        "eurostat"
+      ],
+      "status": "Watch",
+      "strength": 0.0,
+      "threshold": 2.5,
+      "unit": "% YoY",
+      "value": 2.8
+    },
+    {
+      "available": true,
+      "caveat": "Participation and structural unemployment affect interpretation.",
+      "direction": "Rising",
+      "duration": 27,
+      "economy": "united-states",
+      "id": "labour-softening",
+      "indicator": "labour",
+      "name": "Labour softening",
+      "observedAt": "2026-09-30",
+      "operator": "above",
+      "percentile": 100.0,
+      "series": [
+        "us.unemployment"
+      ],
+      "sources": [
+        "bls",
+        "world_bank"
+      ],
+      "status": "Active",
+      "strength": 100.0,
+      "threshold": 4.0,
+      "unit": "%",
+      "value": 4.5
+    },
+    {
+      "available": false,
+      "caveat": "Credit quality and lending distribution are not captured.",
+      "direction": "Unavailable",
+      "duration": 0,
+      "economy": "india",
+      "id": "credit-expansion",
+      "indicator": "credit",
+      "name": "Credit expansion",
+      "observedAt": null,
+      "operator": "above",
+      "percentile": 0.0,
+      "series": [],
+      "sources": [],
+      "status": "Unavailable",
+      "strength": 0.0,
+      "threshold": 8.0,
+      "unit": "% YoY",
+      "value": null
+    },
+    {
+      "available": false,
+      "caveat": "Requires a verified house-price series (Q5); unavailable until then.",
+      "direction": "Unavailable",
+      "duration": 0,
+      "economy": "china",
+      "id": "housing-contraction",
+      "indicator": "housing",
+      "name": "Housing contraction",
+      "observedAt": null,
+      "operator": "below",
+      "percentile": 0.0,
+      "series": [],
+      "sources": [],
+      "status": "Unavailable",
+      "strength": 0.0,
+      "threshold": 0.0,
+      "unit": "% YoY",
+      "value": null
+    },
+    {
+      "available": false,
+      "caveat": "China M2 has no verified source (Q6).",
+      "direction": "Unavailable",
+      "duration": 0,
+      "economy": "china",
+      "id": "liquidity-expansion",
+      "indicator": "liquidity",
+      "name": "Liquidity expansion",
+      "observedAt": null,
+      "operator": "above",
+      "percentile": 0.0,
+      "series": [],
+      "sources": [],
+      "status": "Unavailable",
+      "strength": 0.0,
+      "threshold": 6.0,
+      "unit": "% YoY",
+      "value": null
+    },
+    {
+      "available": true,
+      "caveat": "Base effects can move annual inflation without a change in underlying pressure.",
+      "direction": "Unavailable",
+      "duration": 1,
+      "economy": "united-kingdom",
+      "id": "inflation-persistence",
+      "indicator": "inflation",
+      "name": "Inflation persistence",
+      "observedAt": "2025-12-31",
+      "operator": "above",
+      "percentile": 100.0,
+      "series": [
+        "gb.inflation"
+      ],
+      "sources": [
+        "world_bank"
+      ],
+      "status": "Active",
+      "strength": 100.0,
+      "threshold": 3.0,
+      "unit": "% YoY",
+      "value": 3.88306881625999
+    },
+    {
+      "available": true,
+      "caveat": "Reserve-currency status and capital-flow composition change the risk.",
+      "direction": "Unavailable",
+      "duration": 1,
+      "economy": "united-states",
+      "id": "external-deficit",
+      "indicator": "trade",
+      "name": "External funding need",
+      "observedAt": "2025-12-31",
+      "operator": "below",
+      "percentile": 100.0,
+      "series": [
+        "us.current_account"
+      ],
+      "sources": [
+        "world_bank"
+      ],
+      "status": "Active",
+      "strength": 0.0,
+      "threshold": -3.0,
+      "unit": "% GDP",
+      "value": -3.8254126624569
+    }
+  ],
+  "yieldCurve": {
+    "asOf": "2026-10-29",
+    "available": true,
+    "classification": "Upward sloping",
+    "source": "us_treasury",
+    "spread10y2y": 0.37,
+    "spread10y3m": 0.8,
+    "tenors": [
+      {
+        "id": "3m",
+        "label": "3M",
+        "value": 4.18,
+        "years": 0.25
+      },
+      {
+        "id": "6m",
+        "label": "6M",
+        "value": 4.28,
+        "years": 0.5
+      },
+      {
+        "id": "1y",
+        "label": "1Y",
+        "value": 4.42,
+        "years": 1.0
+      },
+      {
+        "id": "2y",
+        "label": "2Y",
+        "value": 4.61,
+        "years": 2.0
+      },
+      {
+        "id": "5y",
+        "label": "5Y",
+        "value": 4.78,
+        "years": 5.0
+      },
+      {
+        "id": "7y",
+        "label": "7Y",
+        "value": 4.87,
+        "years": 7.0
+      },
+      {
+        "id": "10y",
+        "label": "10Y",
+        "value": 4.98,
+        "years": 10.0
+      },
+      {
+        "id": "20y",
+        "label": "20Y",
+        "value": 5.35,
+        "years": 20.0
+      },
+      {
+        "id": "30y",
+        "label": "30Y",
+        "value": 5.32,
+        "years": 30.0
+      }
+    ]
+  }
+}

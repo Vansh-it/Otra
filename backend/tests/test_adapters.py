@@ -93,9 +93,10 @@ def treasury_result():
 
 
 def test_treasury_parses_expected_row_and_tenor_counts(treasury_result) -> None:
-    # 12 data rows x 14 maturity columns.
-    assert len(treasury_result.observations) == 12 * 14
-    assert len(treasury_result.descriptors) == 14
+    # 12 data rows x 15 emitted series: 14 maturity columns, with the 10-year
+    # published under both its market id and its curve id.
+    assert len(treasury_result.observations) == 12 * 15
+    assert len(treasury_result.descriptors) == 15
 
 
 def test_treasury_ten_year_maps_to_market_series_id(treasury_result) -> None:
@@ -104,6 +105,13 @@ def test_treasury_ten_year_maps_to_market_series_id(treasury_result) -> None:
     assert len(treasury_result.observations) > 0
     assert len(ten_year) == 12
     assert {o.source_series_id for o in ten_year} == {"10 Yr"}
+
+
+def test_treasury_ten_year_also_feeds_the_curve(treasury_result) -> None:
+    """The curve's long end must exist, or 10Y spreads can never be computed."""
+    curve_ten_year = [o for o in treasury_result.observations if o.series_id == "yc.us.10y"]
+    assert len(curve_ten_year) == 12
+    assert {o.source_series_id for o in curve_ten_year} == {"10 Yr"}
 
 
 def test_treasury_other_tenors_use_yield_curve_ids(treasury_result) -> None:

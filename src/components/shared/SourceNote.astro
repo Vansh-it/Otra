@@ -1,10 +1,43 @@
 ---
-const { text = 'OTRA reference data · Monthly · Illustrative, not live', unit = '' } = Astro.props;
+import type { Series } from '../../types/index';
+
+/**
+ * Provenance footer.
+ *
+ * When a `series` (or list) is passed, the note reports the actual providers
+ * and latest observation for the sourced series on the page, and says
+ * "other series illustrative" when the page also shows unsourced ones. Without
+ * a series it stays deliberately generic: nothing here may claim a metric is
+ * live, and nothing may call a published observation illustrative.
+ */
+const {
+  text,
+  unit = '',
+  series = null,
+} = Astro.props as { text?: string; unit?: string; series?: Series | Series[] | null };
+
+const all = series ? (Array.isArray(series) ? series : [series]) : [];
+const sourced = all.filter(
+  (s) => s.status === 'available' && s.sourceIds.some((id) => id !== 'otra-reference'),
+);
+const providers = [...new Set(sourced.flatMap((s) => s.sourceIds.filter((id) => id !== 'otra-reference')))];
+const latest =
+  sourced
+    .flatMap((s) => s.points)
+    .map((p) => p.date)
+    .sort()
+    .at(-1) ?? null;
+const label =
+  text ??
+  (sourced.length
+    ? `Published observations · ${providers.join(', ') || 'provider'} · latest ${latest ?? 'n/a'}` +
+      (sourced.length < all.length ? ' · other series illustrative' : '')
+    : 'Illustrative reference data · not live');
 ---
 
 <div class="source-note">
   <span>
-    {text}
+    {label}
     {unit && ` · ${unit}`}
   </span>
   <a href="/sources">Source & method ↗</a>

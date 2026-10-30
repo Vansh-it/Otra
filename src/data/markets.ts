@@ -1,5 +1,6 @@
 import type { Market, Series } from '../types/index';
 import { round } from '../calculations';
+import { liveSeries } from './snapshot';
 // Deterministic illustrative series, not downloaded market observations.
 export function makeSeries(
   id: string,
@@ -200,4 +201,32 @@ export const markets: Market[] = seeds.map(
     series: makeSeries(id, name, unit, value, seed, assetClass === 'Rates' ? 'policy' : 'market'),
   }),
 );
+
+/**
+ * Market id -> published series id.
+ *
+ * Gold, WTI and the broad dollar index resolve only when a FRED key is
+ * configured; without it they keep their explicitly illustrative reference
+ * series. The five equity indices are deliberately absent: no free,
+ * redistributable daily source was verified, so they are never substituted
+ * with a different instrument.
+ */
+const LIVE_SERIES: Record<string, string> = {
+  bitcoin: 'crypto.bitcoin',
+  'us-10y': 'mkt.us10y',
+  gold: 'mkt.gold',
+  'wti-crude': 'mkt.wti',
+  dxy: 'mkt.dxy',
+};
+
+for (const market of markets) {
+  const published = liveSeries(LIVE_SERIES[market.id] ?? '');
+  if (!published) continue;
+  market.series = {
+    ...published,
+    id: market.id,
+    label: market.name,
+    unit: published.unit || market.unit,
+  };
+}
 export const marketById = (id: string) => markets.find((m) => m.id === id)!;

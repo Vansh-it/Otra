@@ -1,5 +1,6 @@
 import type { Economy } from '../types/index';
 import { makeSeries } from './markets';
+import { liveSeries } from './snapshot';
 export const dimensions = [
   ['growth', 'Real GDP growth', '% YoY'],
   ['inflation', 'Consumer inflation', '% YoY'],
@@ -100,4 +101,46 @@ export const economies: Economy[] = seeds.map(
     ),
   }),
 );
+
+/**
+ * Economy id -> dimension -> published series id.
+ *
+ * Only dimensions backed by an ingested provider are listed. A dimension that
+ * is absent keeps its illustrative reference series, and the UI's existing
+ * 'illustrative' labels stay accurate. The Eurozone maps only inflation (EA20
+ * HICP from Eurostat); Germany's national series is never used as a proxy.
+ */
+const LIVE_SERIES: Record<string, Record<string, string>> = {
+  'united-states': {
+    growth: 'us.gdp_growth',
+    inflation: 'us.inflation',
+    labour: 'us.unemployment',
+    policy: 'us.policy_rate',
+  },
+  'united-kingdom': {
+    growth: 'gb.gdp_growth',
+    inflation: 'gb.inflation',
+    labour: 'gb.unemployment',
+  },
+  japan: { growth: 'jp.gdp_growth', inflation: 'jp.inflation', labour: 'jp.unemployment' },
+  china: { growth: 'cn.gdp_growth', inflation: 'cn.inflation', labour: 'cn.unemployment' },
+  india: { growth: 'in.gdp_growth', inflation: 'in.inflation', labour: 'in.unemployment' },
+  eurozone: { inflation: 'ea20.hicp_inflation' },
+};
+
+for (const economy of economies) {
+  const mapping = LIVE_SERIES[economy.id] ?? {};
+  for (const [key, label, unit] of dimensions) {
+    const published = liveSeries(mapping[key] ?? '');
+    if (!published) continue;
+    economy.indicators[key] = {
+      ...published,
+      id: economy.id + '-' + key,
+      label,
+      // The provider's own unit wins: a level in % of GDP must never be
+      // displayed as a year-over-year growth rate.
+      unit: published.unit || unit,
+    };
+  }
+}
 export const economyById = (id: string) => economies.find((e) => e.id === id)!;

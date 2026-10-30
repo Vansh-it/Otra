@@ -18,6 +18,7 @@ from otra.adapters.bls import BlsApiAdapter
 from otra.adapters.coingecko import CoinGeckoMarketChartAdapter
 from otra.adapters.ecb import EcbSdmxAdapter
 from otra.adapters.eurostat import EurostatJsonStatAdapter
+from otra.adapters.fred import FredObservationsAdapter
 from otra.adapters.treasury import TreasuryYieldCurveAdapter
 from otra.adapters.world_bank import WorldBankAdapter
 
@@ -29,6 +30,7 @@ __all__ = [
     "CoinGeckoMarketChartAdapter",
     "EcbSdmxAdapter",
     "EurostatJsonStatAdapter",
+    "FredObservationsAdapter",
     "TreasuryYieldCurveAdapter",
     "WorldBankAdapter",
     "parse_optional_float",
