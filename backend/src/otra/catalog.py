@@ -50,20 +50,31 @@ def _treasury_jobs() -> list[JobSpec]:
 
 
 def _world_bank_jobs() -> list[JobSpec]:
-    # (wb country code, indicator, canonical series_id, human indicator name)
+    # (wb country code, indicator, canonical series_id, human indicator name).
+    # Every indicator code below was verified live against the World Bank API on
+    # 2026-10-30 before being added. The four core macro indicators cover all
+    # six economies; labour/credit/trade/fiscal are the signal inputs that the
+    # registry marks 'verified', so signals can be computed from real data.
+    core = [
+        ("FP.CPI.TOTL.ZG", "inflation", "Inflation, consumer prices (annual %)"),
+        ("NY.GDP.MKTP.KD.ZG", "gdp_growth", "GDP growth (annual %)"),
+        ("SL.UEM.TOTL.ZS", "unemployment", "Unemployment, total (% of labour force)"),
+        ("FS.AST.PRVT.GD.ZS", "domestic_credit", "Domestic credit to private sector (% of GDP)"),
+        ("BN.CAB.XOKA.GD.ZS", "current_account", "Current account balance (% of GDP)"),
+        ("GC.NLD.TOTL.GD.ZS", "fiscal_balance", "Net lending / net borrowing (% of GDP)"),
+    ]
+    economies = [
+        ("US", "us"),
+        ("GB", "gb"),
+        ("JP", "jp"),
+        ("CN", "cn"),
+        ("DE", "de"),
+        ("IN", "in"),
+    ]
     pairs = [
-        ("US", "FP.CPI.TOTL.ZG", "us.inflation", "Inflation, consumer prices (annual %)"),
-        ("US", "NY.GDP.MKTP.KD.ZG", "us.gdp_growth", "GDP growth (annual %)"),
-        ("GB", "FP.CPI.TOTL.ZG", "gb.inflation", "Inflation, consumer prices (annual %)"),
-        ("GB", "NY.GDP.MKTP.KD.ZG", "gb.gdp_growth", "GDP growth (annual %)"),
-        ("JP", "FP.CPI.TOTL.ZG", "jp.inflation", "Inflation, consumer prices (annual %)"),
-        ("JP", "NY.GDP.MKTP.KD.ZG", "jp.gdp_growth", "GDP growth (annual %)"),
-        ("CN", "FP.CPI.TOTL.ZG", "cn.inflation", "Inflation, consumer prices (annual %)"),
-        ("CN", "NY.GDP.MKTP.KD.ZG", "cn.gdp_growth", "GDP growth (annual %)"),
-        ("DE", "FP.CPI.TOTL.ZG", "de.inflation", "Inflation, consumer prices (annual %)"),
-        ("DE", "NY.GDP.MKTP.KD.ZG", "de.gdp_growth", "GDP growth (annual %)"),
-        ("IN", "FP.CPI.TOTL.ZG", "in.inflation", "Inflation, consumer prices (annual %)"),
-        ("IN", "NY.GDP.MKTP.KD.ZG", "in.gdp_growth", "GDP growth (annual %)"),
+        (country, indicator, f"{prefix}.{slug}", name)
+        for country, prefix in economies
+        for indicator, slug, name in core
     ]
     return [
         JobSpec(

@@ -229,7 +229,8 @@
     { "id": "trade", "name": "Current account", "unit": "% GDP", "frequency": "annual", "target_class": "S",
       "source": "world_bank", "source_series_id": "BN.CAB.XOKA.GD.ZS", "tier": "V", "status": "verified", "priority": "P0" },
     { "id": "fiscal", "name": "Fiscal balance", "unit": "% GDP", "frequency": "annual", "target_class": "S",
-      "source": "world_bank", "source_series_id": "GC.BAL.CASH.GD.ZS", "tier": "V", "status": "verified", "priority": "P0" },
+      "source": "world_bank", "source_series_id": "GC.NLD.TOTL.GD.ZS", "tier": "V", "status": "verified", "priority": "P0",
+      "notes": "World Bank 'Net lending (+) / net borrowing (-) (% of GDP)'. Verified live 2026-10-30 (IN 2022 = -5.26). Supersedes the previously recorded GC.BAL.CASH.GD.ZS, which the API rejects as 'indicator not found'." },
     { "id": "currency", "name": "Currency index", "unit": "index", "frequency": "daily", "target_class": "S",
       "source": "ecb", "source_series_id": "EXR/D.{ccy}.EUR.SP00.A", "tier": "V", "status": "verified", "priority": "P0",
       "notes": "ECB reference rates verified for USD/GBP/JPY; INR not separately probed." }
