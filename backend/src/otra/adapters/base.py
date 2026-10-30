@@ -61,6 +61,10 @@ class AdapterResult:
 
     observations: list[Observation] = field(default_factory=list)
     descriptors: list[SeriesDescriptor] = field(default_factory=list)
+    #: Number of observations the provider reported as having no value. These are
+    #: genuine gaps, stored as ``None``; the count exists so a pipeline can log
+    #: that a series came back thinner than expected.
+    gaps: int = 0
 
     def __post_init__(self) -> None:
         # Validate eagerly so a bad batch fails here, not at write time.
