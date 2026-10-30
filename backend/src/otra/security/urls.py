@@ -19,6 +19,15 @@ import socket
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
+# IPv6 NAT64 prefixes. These translate to the public IPv4 Internet on
+# IPv6-only hosts and are a legitimate path to public providers, so they are
+# explicitly permitted despite being marked "reserved" by ipaddress.
+# Well-known prefix (RFC 6052) and local-use prefix (RFC 8215).
+_ALLOWED_RESERVED_NETWORKS = (
+    ipaddress.ip_network("64:ff9b::/96"),
+    ipaddress.ip_network("64:ff9b:1::/48"),
+)
+
 # Networks that must never be reachable from user-influenced fetches.
 _BLOCKED_NETWORKS = [
     ipaddress.ip_network("0.0.0.0/8"),
@@ -56,6 +65,9 @@ def _blocked_ip(address: str) -> bool:
         ip = ipaddress.ip_address(address)
     except ValueError:
         return True
+    if any(ip in allowed for allowed in _ALLOWED_RESERVED_NETWORKS):
+        # NAT64 translation to the public Internet: permitted, not internal.
+        return False
     return any(ip in net for net in _BLOCKED_NETWORKS) or ip.is_multicast or ip.is_reserved
 
 

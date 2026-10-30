@@ -120,6 +120,22 @@ class TestSsrfProtection:
         with pytest.raises(UrlViolation):
             validate_outbound_url("https://does-not-exist.invalid/x")
 
+    @pytest.mark.parametrize(
+        "address",
+        [
+            # RFC 6052 well-known prefix and RFC 8215 local-use prefix. These
+            # translate to the public IPv4 Internet on an IPv6-only host (the
+            # environment this runs in resolves e.g. data-api.ecb.europa.eu to
+            # 64:ff9b::...), so they must NOT be treated as internal.
+            "64:ff9b::505a:101d",
+            "64:ff9b:1::a00:1",
+        ],
+    )
+    def test_nat64_prefixes_are_permitted(self, address: str) -> None:
+        from otra.security.urls import _blocked_ip
+
+        assert _blocked_ip(address) is False
+
 
 class TestIntegrityHashing:
     def test_checksum_is_stable(self, tmp_path: Path) -> None:
