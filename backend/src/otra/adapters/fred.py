@@ -79,6 +79,7 @@ class FredObservationsAdapter:
         indicator: str,
         unit: str,
         frequency: str,
+        series_name: str | None = None,
         base: float = 0.0,
     ) -> AdapterResult:
         try:
@@ -152,7 +153,9 @@ class FredObservationsAdapter:
             [
                 standard_descriptor(
                     series_id=series_id,
-                    name=indicator,
+                    # A human label when the series is a provider-computed
+                    # transformation (e.g. CPI 'pc1'), otherwise the code.
+                    name=series_name or indicator,
                     entity=entity,
                     indicator=indicator,
                     unit=unit,
@@ -167,8 +170,16 @@ class FredObservationsAdapter:
         return AdapterResult(observations=observations, descriptors=descriptors)
 
 
-def build_observations_url(series_code: str, *, api_key: str) -> str:
+def build_observations_url(
+    series_code: str, *, api_key: str, units: str | None = None
+) -> str:
     """Documented FRED observations endpoint for one series.
+
+    ``units`` selects a documented FRED data transformation (``lin``, ``pc1``,
+    ``pch`` ...). ``pc1`` - percent change from a year ago - is computed by
+    FRED, not by OTRA, so the published figure keeps the provider's own
+    provenance instead of being a locally derived number dressed as an
+    observation.
 
     The key is provided by the caller from the environment; this function never
     reads or logs it. Callers pass the URL through :class:`otra.http.Fetcher`,
@@ -178,14 +189,12 @@ def build_observations_url(series_code: str, *, api_key: str) -> str:
 
     if not api_key:
         raise ValueError("FRED requires an api_key; set FRED_API_KEY")
-    return (
-        "https://api.stlouisfed.org/fred/series/observations?"
-        + urlencode(
-            {
-                "series_id": series_code,
-                "api_key": api_key,
-                "file_type": "json",
-                "observation_start": "1900-01-01",
-            }
-        )
-    )
+    params = {
+        "series_id": series_code,
+        "api_key": api_key,
+        "file_type": "json",
+        "observation_start": "1900-01-01",
+    }
+    if units:
+        params["units"] = units
+    return "https://api.stlouisfed.org/fred/series/observations?" + urlencode(params)

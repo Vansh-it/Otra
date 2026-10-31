@@ -65,14 +65,18 @@ def _select_jobs(settings: Settings, only: Sequence[str] | None):
     return selected
 
 
-def _ingest(settings: Settings, only: Sequence[str] | None) -> int:
-    """Run ingestion jobs; returns a process exit code."""
+def _ingest(settings: Settings, only: Sequence[str] | None):
+    """Run ingestion jobs and return the run report (or ``None`` if none selected).
+
+    The report is returned rather than an exit code so ``run`` can decide
+    whether a partial refresh is still worth publishing.
+    """
     from otra.pipeline import Pipeline
 
     jobs = _select_jobs(settings, only)
     if not jobs:
         print("no jobs selected", file=sys.stderr)
-        return EXIT_USAGE
+        return None
 
     raw_dir = Path(settings.otra_raw_dir)
     with ObservationStore(_db_path(settings)) as store:
@@ -96,7 +100,7 @@ def _ingest(settings: Settings, only: Sequence[str] | None) -> int:
             indent=2,
         )
     )
-    return EXIT_OK if report.ok else EXIT_PARTIAL
+    return report
 
 
 def _publish(settings: Settings) -> int:
@@ -123,7 +127,10 @@ def cmd_list_jobs(settings: Settings, _args: argparse.Namespace) -> int:
 
 
 def cmd_ingest(settings: Settings, args: argparse.Namespace) -> int:
-    return _ingest(settings, args.only)
+    report = _ingest(settings, args.only)
+    if report is None:
+        return EXIT_USAGE
+    return EXIT_OK if report.ok else EXIT_PARTIAL
 
 
 def cmd_publish(settings: Settings, _args: argparse.Namespace) -> int:
@@ -134,10 +141,33 @@ def cmd_run(settings: Settings, args: argparse.Namespace) -> int:
     lock_path = Path(settings.otra_data_dir) / "otra.lock"
     try:
         with FileLock(lock_path):
-            rc = _ingest(settings, args.only)
+            report = _ingest(settings, args.only)
+            if report is None:
+                return EXIT_USAGE
+
+            # A failing source must not freeze every healthy one. The store
+            # keeps each failed series' last valid observations, so publishing
+            # now refreshes what did update and leaves the rest untouched.
+            # Only a run where *every* job failed publishes nothing: there is
+            # no new data, and rewriting the snapshot would suggest otherwise.
+            if not any(o.ok for o in report.outcomes):
+                print(
+                    "every job failed; keeping the previously published snapshot",
+                    file=sys.stderr,
+                )
+                return EXIT_PARTIAL
+
+            rc = _publish(settings)
             if rc != EXIT_OK:
                 return rc
-            return _publish(settings)
+            if not report.ok:
+                print(
+                    f"published with {len(report.failures)} failed job(s); "
+                    "their previous observations were retained",
+                    file=sys.stderr,
+                )
+                return EXIT_PARTIAL
+            return EXIT_OK
     except LockHeld:
         print("another run holds the lock; skipping", file=sys.stderr)
         return EXIT_LOCKED

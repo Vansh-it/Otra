@@ -3,7 +3,9 @@
   import type { Economy } from '../../types';
   import { context } from '../../services/context';
   import { available } from '../../calculations';
-  export let economies: Economy[];
+  import { economies as allEconomies } from '../../data/economies';
+  // Imported on the client instead of serialised into island props.
+  const economies: Economy[] = allEconomies;
   $: series = economies.map((e) => {
     const g = available(e.indicators.growth.points, $context).at(-1),
       i = available(e.indicators.inflation.points, $context).at(-1);

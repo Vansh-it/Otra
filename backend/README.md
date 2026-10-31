@@ -37,7 +37,7 @@ otra-pipeline ingest --only bls_unemployment
 otra-pipeline publish            # build snapshot from stored data (offline)
 otra-pipeline run                # ingest + publish under a non-blocking file lock
 otra-pipeline verify             # re-hash the published snapshot
-pytest                           # 403 tests, no credentials required
+pytest                           # 407 tests, no credentials required
 ```
 
 Global flag comes **before** the subcommand: `otra-pipeline --log-level DEBUG run`.
@@ -45,6 +45,12 @@ Global flag comes **before** the subcommand: `otra-pipeline --log-level DEBUG ru
 Exit codes: `0` success, `1` partial failure or failed verification, `2`
 usage/configuration error, `3` another run holds the lock (scheduler should
 skip, not queue).
+
+`run` publishes even when some jobs fail: each failed series keeps its last
+valid observations, so a single provider outage no longer freezes every healthy
+dataset. It publishes nothing only when *every* job failed (there is no new
+data, and rewriting the snapshot would imply otherwise), and it still exits `1`
+so a scheduler sees the partial result.
 
 ## Configuration
 
@@ -65,9 +71,11 @@ usable credential. See `.env.example` for the annotated list.
 
 ### FRED-backed series (activated 2026-10-31)
 
-With `FRED_API_KEY` present the pipeline ingests these four jobs. Native
+With `FRED_API_KEY` present the pipeline ingests these six jobs. Native
 frequency and units come from FRED's series metadata; nothing is resampled at
-ingestion (month-end alignment happens only in the published snapshot).
+ingestion (month-end alignment happens only in the published snapshot). The key
+is read from `backend/.env` / the environment, never placed in a URL argument of
+a shell command, and redacted from every log line.
 
 | OTRA series | FRED id | Unit | Native frequency | Coverage ingested |
 |---|---|---|---|---|
@@ -75,6 +83,16 @@ ingestion (month-end alignment happens only in the published snapshot).
 | `mkt.wti` | `DCOILWTICO` | USD/bbl | daily | 1986-01-02 → 2026-10-27 (10,649) |
 | `mkt.dxy` | `DTWEXBGS` | index | daily | 2006-01-02 → 2026-10-23 (5,430) |
 | `us.m2_level` | `M2SL` | USD billions | monthly | 1959-01 → 2026-09 (813) |
+| `us.policy_rate_monthly` | `FEDFUNDS` | % | monthly | 1954-07 → 2026-09 (867) |
+| `us.cpi_yoy` | `CPIAUCSL` (`units=pc1`) | % YoY | monthly | 1947-01 → 2026-09 (957) |
+
+The last two exist for the real-rate signal: a daily policy rate can only align
+with a monthly price index by a coincidental date match, so both legs are
+monthly and share the same period end. `pc1` is FRED's own documented
+percent-change-from-a-year-ago transformation, so `us.cpi_yoy` keeps FRED's
+provenance instead of being a locally derived number presented as an
+observation. The US inflation dimension on `/economies/united-states` now reads
+this monthly series; the annual World Bank figure is still published.
 
 `DTWEXBGS` is the Federal Reserve's *broad* dollar index, not the ICE DXY
 futures contract; the UI says so. `mkt.gold` is intentionally not a FRED job
@@ -197,7 +215,9 @@ otra-pipeline run  →  otra-pipeline verify  →  npm run build  →  publish d
 
 `.github/workflows/refresh.yml` runs the first three daily at 05:15 UTC (plus
 manual dispatch), uploads `dist/` as an artifact, and fails closed if the
-snapshot does not verify. It does **not** deploy: publishing needs hosting
+snapshot does not verify. A *partial* refresh (exit `1`) still builds and
+uploads — the healthy datasets were published — but the job records a warning;
+exit `2`/`3` stays fatal. It does **not** deploy: publishing needs hosting
 credentials that are not in this repository. To complete the path, add the
 deployment step your host requires, using a repository secret.
 
@@ -208,7 +228,7 @@ snapshot therefore fails the build instead of being published.
 ## Testing
 
 ```bash
-pytest -q                    # 403 tests, fixtures only, no network or keys
+pytest -q                    # 407 tests, fixtures only, no network or keys
 pytest tests/test_security.py -q
 ```
 
@@ -221,7 +241,7 @@ tested against real response shapes. Tests never require credentials.
 |---|---|---|
 | No free daily equity-index source verified (S&P 500, Nasdaq 100, NIFTY 50, Nikkei 225, STOXX 600) | These five market dossiers stay illustrative | Documented, never substituted with a proxy |
 | No live gold source | `/markets/gold` keeps its illustrative reference series | FRED discontinued the LBMA fixing series (`GOLDAMGBD228NLBM` → 400 "series does not exist", checked 2026-10-31) and LBMA's own JSON rejects programmatic clients (403). A licensed feed is required |
-| US inflation is World Bank annual (latest 2024) | The real-rate signal pairs it with a daily policy rate on matching period ends, so `restrictive-rates` is dated 2024-12-31, not today | Deliberate: no monthly US CPI series is ingested yet |
+| US inflation also has an annual World Bank series | The dossier and the real-rate signal use the monthly FRED CPI (`us.cpi_yoy`) instead, so `restrictive-rates` is dated to the latest matched month | Both series are published with their own unit and native frequency |
 | Eurozone-wide growth/labour/credit not ingested | Eurozone maps inflation only (EA20 HICP); Germany's series is never used as a proxy | Documented |
 | Credit is a level (% of GDP), not growth | The "private credit growth" dimension and its signal stay illustrative | Deliberate: never mislabel a level as a growth rate |
 | China M2, China/India/Eurozone house prices | `liquidity-expansion`, `housing-contraction` stay `Unavailable` | Documented |
@@ -238,4 +258,4 @@ tested against real response shapes. Tests never require credentials.
 | `snapshot failed verification` | File edited after publication or interrupted write | Re-run `otra-pipeline run` from sources |
 | `CERTIFICATE_VERIFY_FAILED` on Eurostat | System CA store lacks the EU chain | The client already uses `certifi`; do not disable verification |
 | `checksum mismatch` during `npm run build` | Snapshot changed outside the pipeline | Re-run the pipeline, then rebuild |
-| Pipeline reports partial failure | One provider failed; others succeeded | Inspect the run summary; healthy sources are still stored and published |
+| Pipeline reports partial failure (exit 1) | One provider failed; others succeeded | Inspect the run summary; healthy sources are still stored and published, and the failed series keep their previous observations |

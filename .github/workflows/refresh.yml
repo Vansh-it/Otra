@@ -51,7 +51,22 @@ jobs:
           # keyless source still refreshes.
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         # --log-level is a global flag and must precede the subcommand.
-        run: otra-pipeline --log-level INFO run
+        # Exit 1 means "partial": some job failed, the healthy data was still
+        # published, and the failed series kept its last valid observations.
+        # That must not withhold the whole refresh, but it is surfaced as a
+        # warning. Codes 2 (usage) and 3 (lock held) stay fatal.
+        run: |
+          set +e
+          otra-pipeline --log-level INFO run
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ] && [ "$code" -ne 1 ]; then
+            echo "pipeline failed with exit code $code"
+            exit "$code"
+          fi
+          if [ "$code" -eq 1 ]; then
+            echo "::warning::refresh was partial; healthy datasets were published and failed ones kept their last valid data"
+          fi
 
       - name: Verify snapshot checksum
         run: otra-pipeline verify

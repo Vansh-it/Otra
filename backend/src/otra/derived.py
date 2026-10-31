@@ -60,9 +60,17 @@ _ECONOMY_PREFIX: dict[str, str | None] = {
 }
 
 #: Explicit overrides where the live series differs from the default pattern.
-_ECONOMY_OVERRIDES: dict[tuple[str, str], str] = {
-    ("eurozone", "inflation"): "ea20.hicp_inflation",
-    ("united-states", "policy"): "us.policy_rate",
+#:
+#: The real-rate signal deliberately uses *monthly* legs: a daily policy rate
+#: cannot align with a monthly price index except by a coincidental date match,
+#: so ``FEDFUNDS`` (monthly average) minus monthly CPI year-over-year is used
+#: instead. Both periods end on the same calendar date, so the point-wise
+#: subtraction in :func:`otra.signals.real_rate_series` never needs a fill.
+_ECONOMY_OVERRIDES: dict[tuple[str, str], tuple[str, ...]] = {
+    ("eurozone", "inflation"): ("ea20.hicp_inflation",),
+    ("united-states", "policy"): ("us.policy_rate",),
+    ("united-states", "inflation"): ("us.cpi_yoy",),
+    ("united-states", "real"): ("us.policy_rate_monthly", "us.cpi_yoy"),
 }
 
 #: Tenor order and human labels for the Treasury curve.
@@ -100,11 +108,11 @@ def signal_series_ids(economy: str, indicator: str) -> list[str]:
     Returns an empty list when the signal's input is not ingested; callers turn
     that into an explicit ``unavailable`` reading.
     """
-    if indicator == "real":
-        return [*signal_series_ids(economy, "policy"), *signal_series_ids(economy, "inflation")]
     override = _ECONOMY_OVERRIDES.get((economy, indicator))
     if override:
-        return [override]
+        return list(override)
+    if indicator == "real":
+        return [*signal_series_ids(economy, "policy"), *signal_series_ids(economy, "inflation")]
     prefix = _ECONOMY_PREFIX.get(economy)
     slug = _DIMENSION_SLUGS.get(indicator)
     if prefix is None or slug is None:

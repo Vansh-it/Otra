@@ -25,7 +25,7 @@ import { markets } from '../../data/markets';
   <div class="section-actions">
     <ExplainThis id="markets.board" client:load />
   </div>
-  <MarketBoard instruments={markets} client:load />
+  <MarketBoard client:load />
   <SourceNote series={markets.map((m) => m.series)} />
   <section class="three-col section">
     <div>

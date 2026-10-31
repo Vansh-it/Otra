@@ -113,7 +113,10 @@ export const economies: Economy[] = seeds.map(
 const LIVE_SERIES: Record<string, Record<string, string>> = {
   'united-states': {
     growth: 'us.gdp_growth',
-    inflation: 'us.inflation',
+    // Monthly CPI year-over-year is published alongside the annual World Bank
+    // figure; the monthly series is the better measure of current inflation,
+    // so it is the one the dossier shows. Both carry unit '% YoY'.
+    inflation: 'us.cpi_yoy',
     labour: 'us.unemployment',
     policy: 'us.policy_rate',
   },

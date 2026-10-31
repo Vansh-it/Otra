@@ -1,8 +1,11 @@
 <script lang="ts">
-  import type { Market } from '../../types';
   import { context } from '../../services/context';
   import { available, fmt, signed, periodReturn } from '../../calculations';
-  export let instruments: Market[];
+  import { marketById } from '../../data/markets';
+  // Ids, not instrument objects: the page ships six ids instead of six full
+  // price histories into the island's inline props.
+  export let ids: string[] = [];
+  $: instruments = ids.map(marketById);
   $: rows = instruments.map((m) => ({ m, p: available(m.series.points, $context) }));
 </script>
 

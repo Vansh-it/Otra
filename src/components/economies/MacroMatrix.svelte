@@ -3,7 +3,9 @@
   import { context } from '../../services/context';
   import { available, fmt } from '../../calculations';
   import ExplainThis from '../explain/ExplainThis.svelte';
-  export let economies: Economy[];
+  import { economies as allEconomies } from '../../data/economies';
+  // Imported on the client instead of serialised into island props.
+  const economies: Economy[] = allEconomies;
   export let dark = true;
   export let explainId: string = '';
   $: rows = economies.map((e) => ({

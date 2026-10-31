@@ -29,7 +29,7 @@ const economy = economyById(market.economy);
       <h1 style="margin-top:16px">{market.name}</h1>
       <span class="tag">{market.focus}</span>
     </div>
-    <MarketQuote {market} client:load />
+    <MarketQuote marketId={market.id} client:load />
   </header>
   <section class="section">
     <div class="section-head">
@@ -37,7 +37,7 @@ const economy = economyById(market.economy);
       <ExplainThis id="market.chart" client:load />
     </div>
     <MarketChart
-      instruments={[market]}
+      ids={[market.id]}
       stock={true}
       initialMode="absolute"
       initialPeriod={60}
@@ -49,7 +49,7 @@ const economy = economyById(market.economy);
   <div class="section-actions">
     <ExplainThis id="market.analysis" client:load />
   </div>
-  <MarketAnalysis {market} {related} client:visible />
+  <MarketAnalysis marketId={market.id} relatedId={related.id} client:visible />
   <section class="analysis-grid section">
     <div>
       <span class="eyebrow accent">The macro relationship</span>

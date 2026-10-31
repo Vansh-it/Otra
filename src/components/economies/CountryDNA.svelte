@@ -3,9 +3,14 @@
   import { context } from '../../services/context';
   import { available, percentile, fmt, mean } from '../../calculations';
   import Chart from '../charts/Chart.svelte';
-  import { dimensions } from '../../data/economies';
-  export let economy: Economy;
-  export let compare: Economy[] = [];
+  import { dimensions, economies as allEconomies } from '../../data/economies';
+  // The whole dataset is imported on the client instead of being serialised
+  // into this island's props. The page passes only an id, so the HTML no
+  // longer carries a second copy of every economy's history; the module is a
+  // single shared, cacheable JS chunk.
+  export let economyId: string;
+  const compare: Economy[] = allEconomies;
+  const economy: Economy = allEconomies.find((e) => e.id === economyId) ?? allEconomies[0];
   let dimension = 'growth';
   let baseline = 'history';
   $: rows = dimensions.map(([id, label, unit]) => {

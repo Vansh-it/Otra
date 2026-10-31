@@ -2,9 +2,10 @@
   import type { Economy } from '../../types';
   import { context } from '../../services/context';
   import { available, fmt, percentile } from '../../calculations';
-  import { dimensions } from '../../data/economies';
+  import { dimensions, economies as allEconomies } from '../../data/economies';
   import Chart from '../charts/Chart.svelte';
-  export let economies: Economy[];
+  // Imported on the client instead of serialised into island props.
+  const economies: Economy[] = allEconomies;
   let region = 'All';
   let order = 'growth';
   $: rows = economies

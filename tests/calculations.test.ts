@@ -159,6 +159,21 @@ test('signal values derive from canonical data', () => {
   assert.ok(computable > 0, 'at least one signal must be computable from reference data');
 });
 test('earlier than 2015 has no fabricated signals', () => {
-  for (const s of signals)
-    assert.equal(signalReading(s, readContext('?t=2008-09-30&mode=then')).status, 'Unavailable');
+  // Illustrative reference series begin in 2015, so a signal must either be
+  // Unavailable then, or be computed entirely from published provider
+  // observations (the FRED policy/CPI history reaches back to 1954). What must
+  // never happen is an illustrative series being extrapolated backwards.
+  const ctx = readContext('?t=2008-09-30&mode=then');
+  for (const s of signals) {
+    const r = signalReading(s, ctx);
+    if (r.value === undefined) {
+      assert.equal(r.status, 'Unavailable', s.id);
+      continue;
+    }
+    assert.ok(r.points.length > 0, s.id);
+    assert.ok(
+      r.points.every((p) => p.status !== 'illustrative'),
+      `${s.id} must not be computed from illustrative data before 2015`,
+    );
+  }
 });

@@ -3,7 +3,11 @@
   import { context } from '../../services/context';
   import { available } from '../../calculations';
   import Chart from '../charts/Chart.svelte';
-  export let economy: Economy;
+  import { economies as allEconomies } from '../../data/economies';
+  // Imported on the client rather than serialised per island: four instances
+  // of this chart on one page used to ship four copies of every indicator.
+  export let economyId: string;
+  const economy: Economy = allEconomies.find((e) => e.id === economyId) ?? allEconomies[0];
   export let keys: string[] = ['growth', 'inflation', 'policy'];
   export let title = 'Growth, prices and policy';
   export let unit = '%';

@@ -10,8 +10,23 @@
   $: e = economies.find((e) => e.id === country)!;
   $: px = available(e.indicators[x].points, $context);
   $: py = available(e.indicators[y].points, $context);
-  $: xv = px.slice(0, Math.max(0, px.length - lag)).map((p) => p.value);
-  $: yv = py.slice(lag).map((p) => p.value);
+
+  // Pair by calendar month, not by array position: the two indicators can have
+  // different histories (a monthly CPI series and a monthly-averaged policy
+  // rate start in different years), so index alignment produces either bogus
+  // pairs or an out-of-range read. A pair exists only when both months do.
+  const monthKey = (iso: string) => iso.slice(0, 7);
+  function shiftMonth(key: string, months: number): string {
+    const [y, m] = key.split('-').map(Number);
+    const total = y * 12 + (m - 1) + months;
+    return String(Math.floor(total / 12)) + '-' + String((total % 12) + 1).padStart(2, '0');
+  }
+  $: yByMonth = new Map(py.map((p) => [monthKey(p.date), p]));
+  $: pairs = px
+    .map((p) => ({ x: p, y: yByMonth.get(shiftMonth(monthKey(p.date), lag)) }))
+    .filter((d): d is { x: typeof d.x; y: NonNullable<typeof d.y> } => d.y !== undefined);
+  $: xv = pairs.map((d) => d.x.value);
+  $: yv = pairs.map((d) => d.y.value);
   $: corr = correlation(xv, yv);
   function z(v: number[]) {
     return v.map((n) => (n - mean(v)) / (stdev(v) || 1));
@@ -75,12 +90,12 @@
       series={[
         {
           name: e.indicators[x].label,
-          data: z(xv).map((v, i) => [Date.parse(py[i + lag].date), v]),
+          data: z(xv).map((v, i) => [Date.parse(pairs[i].x.date), v]),
           color: '#cfab74',
         },
         {
           name: e.indicators[y].label,
-          data: z(yv).map((v, i) => [Date.parse(py[i + lag].date), v]),
+          data: z(yv).map((v, i) => [Date.parse(pairs[i].y.date), v]),
           color: '#92b8bd',
         },
       ]}

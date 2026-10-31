@@ -25,12 +25,12 @@ import { economies } from '../../data/economies';
   <div class="section-actions">
     <ExplainThis id="economies.board" client:load />
   </div>
-  <EconomyBoard {economies} client:load />
+  <EconomyBoard client:load />
   <section class="two-col section">
     <div>
       <span class="eyebrow accent">The growth–inflation plane</span>
       <h2 style="margin-top:14px">Locate the divergence</h2>
-      <Quadrant {economies} client:visible />
+      <Quadrant client:visible />
       <SourceNote series={economies.flatMap((e) => Object.values(e.indicators))} />
     </div>
     <div class="rule-left">

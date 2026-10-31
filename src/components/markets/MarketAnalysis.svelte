@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Market } from '../../types';
   import { context } from '../../services/context';
+  import { marketById } from '../../data/markets';
   import {
     available,
     drawdowns,
@@ -12,8 +12,11 @@
     fmt,
   } from '../../calculations';
   import Chart from '../charts/Chart.svelte';
-  export let market: Market;
-  export let related: Market;
+  // Ids, not instruments: see MarketQuote.
+  export let marketId: string;
+  export let relatedId: string;
+  const market = marketById(marketId);
+  const related = marketById(relatedId);
   $: p = available(market.series.points, $context);
   $: values = p.map((p) => p.value);
   $: dd = drawdowns(values);

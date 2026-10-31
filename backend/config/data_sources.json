@@ -76,7 +76,7 @@
   "tier": "V",
   "status": "verified",
   "verified_at": "2026-10-31",
-  "verification_evidence": "Live ingestion with a configured key: DFF 26,419 daily observations (1954-07-01 to 2026-10-29), DCOILWTICO 10,649 (1986-01-02 to 2026-10-27), DTWEXBGS 5,430 (2006-01-02 to 2026-10-23), M2SL 813 monthly (1959-01 to 2026-09). Series metadata confirms units and native frequency. GOLDAMGBD228NLBM returns HTTP 400 {\"error_message\":\"Bad Request. The series does not exist.\"} - the LBMA fixing series was discontinued by FRED, so gold is not sourced here.",
+  "verification_evidence": "Live ingestion with a configured key: DFF 26,419 daily observations (1954-07-01 to 2026-10-29), DCOILWTICO 10,649 (1986-01-02 to 2026-10-27), DTWEXBGS 5,430 (2006-01-02 to 2026-10-23), M2SL 813 monthly (1959-01 to 2026-09), FEDFUNDS 867 monthly (1954-07 to 2026-09), CPIAUCSL 957 with the documented pc1 transformation (1947-01 to 2026-09, percent change from a year ago). A full run on 2026-10-31 stored 47/47 jobs and 55,938 observations. Series metadata confirms units and native frequency. GOLDAMGBD228NLBM returns HTTP 400 {\"error_message\":\"Bad Request. The series does not exist.\"} - the LBMA fixing series was discontinued by FRED, so gold is not sourced here.",
   "notes": "Without FRED_API_KEY the FRED jobs are omitted (not failed) and the affected metrics report unavailable. Never substitutes a fabricated value. Attribution: 'Federal Reserve Bank of St. Louis (FRED)' plus the series' own source note."
     },
     {

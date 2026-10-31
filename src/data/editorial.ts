@@ -125,7 +125,7 @@ export const sources: Source[] = [
     publisher: 'OTRA',
     url: '/methodology',
     coverage:
-      'All displayed numerical series; deterministic illustrative data, 2015–June 2025. Crisis paths are separate illustrative reconstructions.',
+      'Every numerical series without a published provider observation: deterministic illustrative reference data, 2015–June 2025. Crisis paths are separate illustrative reconstructions.',
     frequency: 'Monthly / event frames',
     units: 'Index, %, USD; specified per series',
     revisions: 'Version 1.0, frozen 30 Jun 2025. No release vintages; no live feed.',
@@ -136,7 +136,7 @@ export const sources: Source[] = [
     publisher: 'Federal Reserve Bank of St. Louis',
     url: 'https://fred.stlouisfed.org/',
     coverage:
-      'Reference provider for future inflation, employment, rates and credit integration; not ingested in this frontend.',
+      'Live ingestion through the backend pipeline: effective fed funds rate (DFF and monthly FEDFUNDS), CPI-U percent change from a year ago, WTI crude, broad dollar index and US M2. Requires a free API key held outside the repository.',
     frequency: 'Daily to annual',
     units: 'Dataset dependent',
     revisions: 'Many macro series are revised; ALFRED maintains vintages.',

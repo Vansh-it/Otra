@@ -1,8 +1,11 @@
 <script lang="ts">
-  import type { Market } from '../../types';
   import { context } from '../../services/context';
   import { available, fmt, signed, periodReturn, percentile } from '../../calculations';
-  export let market: Market;
+  import { marketById } from '../../data/markets';
+  // The id, not the instrument: a daily price history is far too large to
+  // serialise into island props on every market page.
+  export let marketId: string;
+  const market = marketById(marketId);
   $: points = available(market.series.points, $context);
   $: values = points.map((p) => p.value);
   $: change = periodReturn(values, 1);

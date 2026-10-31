@@ -9,19 +9,17 @@ import SourceNote from '../components/shared/SourceNote.astro';
 import { markets, marketById } from '../data/markets';
 import { economies } from '../data/economies';
 import { events } from '../data/history';
-import { drawdowns, readContext } from '../calculations';
+import { drawdowns } from '../calculations';
 import SignalPreview from '../components/signals/SignalPreview.svelte';
 import PlainEnglishSummary from '../components/explain/PlainEnglishSummary.astro';
 import ExplainThis from '../components/explain/ExplainThis.svelte';
-import { signals } from '../data/editorial';
-import { signalReading } from '../services/signals';
 const sp = marketById('sp-500').series.points;
 const dd = drawdowns(sp.map((p) => p.value));
 ---
 
 <Layout title="The Global Observatory">
   <MarketStrip
-    instruments={[markets[0], markets[2], markets[5], markets[6], markets[7], markets[9]]}
+    ids={[markets[0], markets[2], markets[5], markets[6], markets[7], markets[9]].map((m) => m.id)}
     client:load
   />
   <header class="page-heading">
@@ -67,24 +65,16 @@ const dd = drawdowns(sp.map((p) => p.value));
           <a href="/markets">All markets ↗</a>
         </div>
       </div>
-      <MarketChart instruments={[markets[0], markets[2], markets[5], markets[7]]} client:load height={325} />
+      <MarketChart
+        ids={[markets[0], markets[2], markets[5], markets[7]].map((m) => m.id)}
+        client:load
+        height={325}
+      />
       <SourceNote unit="Rebased index" series={[markets[0], markets[2], markets[5], markets[7]].map((m) => m.series)} />
     </div>
-    <MacroMatrix
-      economies={economies.map((e) => ({
-        ...e,
-        indicators: Object.fromEntries(['growth', 'inflation', 'policy'].map((k) => [k, e.indicators[k]])),
-      }))}
-      explainId="observatory.macro"
-      client:load
-    />
+    <MacroMatrix explainId="observatory.macro" client:load />
   </section>
-  <SignalPreview
-    client:visible
-    entries={signals
-      .filter((s) => ['restrictive-rates', 'credit-expansion', 'housing-contraction'].includes(s.id))
-      .map((signal) => ({ signal, points: signalReading(signal, readContext()).points }))}
-  />
+  <SignalPreview client:visible />
   <div class="section-actions section">
     <ExplainThis id="observatory.signals" client:load />
   </div>
@@ -97,13 +87,7 @@ const dd = drawdowns(sp.map((p) => p.value));
         </div>
         <a href="/economies">Dossiers ↗</a>
       </div>
-      <Quadrant
-        economies={economies.map((e) => ({
-          ...e,
-          indicators: Object.fromEntries(['growth', 'inflation'].map((k) => [k, e.indicators[k]])),
-        }))}
-        client:visible
-      />
+      <Quadrant client:visible />
       <SourceNote
         series={economies.flatMap((e) => [e.indicators.growth, e.indicators.inflation])}
       />

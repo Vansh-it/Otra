@@ -34,14 +34,14 @@ const { economy } = Astro.props;
       <h2 style="margin-top:0">Country DNA</h2>
       <ExplainThis id="economies.dna" client:load />
     </div>
-    <CountryDNA {economy} compare={economies} client:load />
+    <CountryDNA economyId={economy.id} client:load />
     <SourceNote series={Object.values(economy.indicators)} />
   </section>
   <div class="section-actions">
     <ExplainThis id="economies.macro-groups" client:load />
   </div>
   <section class="section analysis-grid">
-    <MacroTrends {economy} client:visible />
+    <MacroTrends economyId={economy.id} client:visible />
     <aside class="rule-left">
       <span class="eyebrow accent">Policy transmission</span>
       <h3 style="margin-top:16px">The price of credit</h3>
@@ -56,14 +56,14 @@ const { economy } = Astro.props;
   </section>
   <section class="section two-col">
     <MacroTrends
-      {economy}
+      economyId={economy.id}
       keys={['credit', 'liquidity', 'housing']}
       title="Credit, liquidity & housing"
       unit="% YoY"
       client:visible
     />
     <MacroTrends
-      {economy}
+      economyId={economy.id}
       keys={['labour', 'trade', 'fiscal']}
       title="Labour & external balance"
       unit="% / % GDP"
@@ -71,7 +71,13 @@ const { economy } = Astro.props;
     />
   </section>
   <section class="section analysis-grid">
-    <MacroTrends {economy} keys={['currency']} title="The currency channel" unit="index" client:visible />
+    <MacroTrends
+      economyId={economy.id}
+      keys={['currency']}
+      title="The currency channel"
+      unit="index"
+      client:visible
+    />
     <aside class="rule-left">
       <span class="eyebrow accent">Financial markets</span>
       <ul class="plain-list">

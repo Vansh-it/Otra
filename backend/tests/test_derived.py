@@ -111,6 +111,25 @@ def test_unknown_indicator_is_not_guessed() -> None:
     assert signal_series_ids("united-states", "housing") == []
 
 
+def test_us_inflation_uses_monthly_cpi() -> None:
+    # The annual World Bank figure is still published, but a monthly CPI now
+    # exists, so the US inflation signal reads the monthly series.
+    assert signal_series_ids("united-states", "inflation") == ["us.cpi_yoy"]
+
+
+def test_us_real_rate_uses_monthly_aligned_legs() -> None:
+    """Both legs must share a period end, or the reading can never update.
+
+    A daily policy rate aligns with a monthly price index only when the two
+    dates coincide, which is why the real-rate signal reads the monthly fed
+    funds average rather than DFF.
+    """
+    assert signal_series_ids("united-states", "real") == [
+        "us.policy_rate_monthly",
+        "us.cpi_yoy",
+    ]
+
+
 # -- signals ---------------------------------------------------------------
 
 
@@ -152,8 +171,8 @@ def test_gaps_do_not_become_values() -> None:
 def test_real_rate_signal_requires_both_legs() -> None:
     store = FakeStore(
         {
-            "us.policy_rate": [obs("us.policy_rate", date(2026, 1, 31), 4.0)],
-            "us.inflation": [obs("us.inflation", date(2026, 1, 31), 3.0)],
+            "us.policy_rate_monthly": [obs("us.policy_rate_monthly", date(2026, 1, 31), 4.0)],
+            "us.cpi_yoy": [obs("us.cpi_yoy", date(2026, 1, 31), 3.0)],
         }
     )
     payload = build_signals(store, registry(rule(indicator="real", threshold=1.0)))[0]
@@ -163,19 +182,19 @@ def test_real_rate_signal_requires_both_legs() -> None:
 
 
 def test_real_rate_signal_is_dated_by_the_aligned_period() -> None:
-    """A daily policy print must not date a reading that needs annual inflation.
+    """A newer policy print must not date a reading whose price leg is older.
 
-    The real rate is only observable in periods both legs cover, so with
-    inflation last published for 2025 the reading is observed at 2025-12-31 -
-    not at the newest 2026 policy observation.
+    The real rate is only observable in periods both legs cover, so when CPI
+    lags the policy series the reading is observed at the last matched month,
+    not at the newest policy observation.
     """
     store = FakeStore(
         {
-            "us.policy_rate": [
-                obs("us.policy_rate", date(2025, 12, 31), 4.0),
-                obs("us.policy_rate", date(2026, 10, 29), 3.5),
+            "us.policy_rate_monthly": [
+                obs("us.policy_rate_monthly", date(2025, 12, 31), 4.0),
+                obs("us.policy_rate_monthly", date(2026, 10, 31), 3.5),
             ],
-            "us.inflation": [obs("us.inflation", date(2025, 12, 31), 3.0)],
+            "us.cpi_yoy": [obs("us.cpi_yoy", date(2025, 12, 31), 3.0)],
         }
     )
     payload = build_signals(store, registry(rule(indicator="real", threshold=1.0)))[0]

@@ -212,8 +212,7 @@ def test_ingest_only_selects_named_jobs(tmp_path: Path, monkeypatch, capsys) -> 
             raw_store=RawStore(Path(sel_settings.otra_raw_dir)),
             store=store_conn,
         )
-        report = pipeline.run(jobs)
-        return EXIT_OK if report.ok else EXIT_PARTIAL
+        return pipeline.run(jobs)
 
     monkeypatch.setattr("otra.cli._ingest", fake_ingest)
     rc = main(["ingest", "--only", "world_bank_us.inflation"])
@@ -247,13 +246,57 @@ def test_run_skips_when_lock_held(tmp_path: Path, monkeypatch) -> None:
         holder.release()
 
 
+class FakeOutcome:
+    def __init__(self, job_id: str, ok: bool) -> None:
+        self.job_id = job_id
+        self.ok = ok
+        self.observations = 1 if ok else 0
+        self.gaps = 0
+        self.raw_sha256 = None
+        self.error = None if ok else "provider returned 502"
+
+    def as_dict(self) -> dict:
+        return {
+            "job_id": self.job_id,
+            "source_id": "test",
+            "ok": self.ok,
+            "observations": self.observations,
+            "gaps": self.gaps,
+            "raw_sha256": self.raw_sha256,
+            "error": self.error,
+        }
+
+
+class FakeReport:
+    """Only the surface ``cmd_run`` actually reads."""
+
+    def __init__(self, outcomes: list[FakeOutcome]) -> None:
+        self.outcomes = outcomes
+
+    @property
+    def ok(self) -> bool:
+        return all(o.ok for o in self.outcomes)
+
+    @property
+    def failures(self) -> list[FakeOutcome]:
+        return [o for o in self.outcomes if not o.ok]
+
+    @property
+    def total_observations(self) -> int:
+        return sum(o.observations for o in self.outcomes)
+
+    @property
+    def total_gaps(self) -> int:
+        return 0
+
+
 def test_run_publishes_after_ingest(tmp_path: Path, monkeypatch) -> None:
     settings = make_settings(tmp_path)
     monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
 
     def fake_ingest(sel_settings, only):
         _seed_store(sel_settings)
-        return EXIT_OK
+        return FakeReport([FakeOutcome("job_ok", True)])
 
     monkeypatch.setattr("otra.cli._ingest", fake_ingest)
     rc = main(["run"])
@@ -261,10 +304,51 @@ def test_run_publishes_after_ingest(tmp_path: Path, monkeypatch) -> None:
     assert (Path(settings.otra_snapshot_dir) / "snapshot.json").is_file()
 
 
+def test_run_publishes_healthy_jobs_when_one_source_fails(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    """A single provider outage must not freeze every other dataset."""
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+
+    def fake_ingest(sel_settings, only):
+        _seed_store(sel_settings)
+        return FakeReport([FakeOutcome("job_ok", True), FakeOutcome("job_bad", False)])
+
+    monkeypatch.setattr("otra.cli._ingest", fake_ingest)
+    rc = main(["run"])
+
+    # Still partial - the scheduler must see that something failed - but the
+    # healthy data is published rather than withheld.
+    assert rc == EXIT_PARTIAL
+    assert (Path(settings.otra_snapshot_dir) / "snapshot.json").is_file()
+    assert "published with 1 failed job" in capsys.readouterr().err
+
+
+def test_run_does_not_publish_when_every_job_failed(tmp_path: Path, monkeypatch) -> None:
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+    _seed_store(settings)
+    monkeypatch.setattr("otra.cli._ingest", lambda s, o: FakeReport([FakeOutcome("a", True)]))
+    assert main(["run"]) == EXIT_OK
+
+    snapshot_dir = Path(settings.otra_snapshot_dir)
+    before = (snapshot_dir / "snapshot.json").read_bytes()
+
+    monkeypatch.setattr(
+        "otra.cli._ingest", lambda s, o: FakeReport([FakeOutcome("a", False)])
+    )
+    assert main(["run"]) == EXIT_PARTIAL
+    # The last known-good snapshot is untouched.
+    assert (snapshot_dir / "snapshot.json").read_bytes() == before
+
+
 def test_run_lock_released_after_run(tmp_path: Path, monkeypatch) -> None:
     settings = make_settings(tmp_path)
     monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
-    monkeypatch.setattr("otra.cli._ingest", lambda s, o: EXIT_OK)
+    monkeypatch.setattr(
+        "otra.cli._ingest", lambda s, o: FakeReport([FakeOutcome("job", True)])
+    )
 
     assert main(["run"]) == EXIT_OK
     lock_path = Path(settings.otra_data_dir) / "otra.lock"

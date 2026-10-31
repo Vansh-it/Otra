@@ -58,7 +58,7 @@ const sectionTitle =
   </nav>
   {!historical && (
     <MarketStrip
-      instruments={['sp-500', 'nifty-50', 'gold', 'wti-crude', 'dxy', 'us-10y'].map(marketById)}
+      ids={['sp-500', 'nifty-50', 'gold', 'wti-crude', 'dxy', 'us-10y']}
       client:load
     />
   )}

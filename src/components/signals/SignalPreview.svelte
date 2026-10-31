@@ -1,8 +1,15 @@
 <script lang="ts">
-  import type { Point, Signal } from '../../types';
   import { context } from '../../services/context';
   import { available, classify, percentile, fmt } from '../../calculations';
-  export let entries: { signal: Signal; points: Point[] }[];
+  import { signals } from '../../data/editorial';
+  import { signalReading } from '../../services/signals';
+  // The three featured conditions are a fixed editorial selection, so the
+  // component derives them on the client rather than receiving every point
+  // of their input series inline.
+  const FEATURED = ['restrictive-rates', 'credit-expansion', 'housing-contraction'];
+  $: entries = signals
+    .filter((s) => FEATURED.includes(s.id))
+    .map((signal) => ({ signal, points: signalReading(signal, $context).points }));
   $: rows = entries.map(({ signal, points }) => {
     const p = available(points, $context),
       v = p.map((p) => p.value),

@@ -4,7 +4,9 @@
   import { available, periodReturn, rollingVol, drawdowns, fmt, signed } from '../../calculations';
   import MarketChart from './MarketChart.svelte';
   import Chart from '../charts/Chart.svelte';
-  export let instruments: Market[];
+  import { markets as allMarkets } from '../../data/markets';
+  // Imported on the client instead of serialised into island props.
+  const instruments: Market[] = allMarkets;
   let asset = 'All';
   let region = 'All';
   let direction = 'All';
@@ -96,7 +98,7 @@
         <span class="tag">{rows.length} instruments</span>
       </div>
       {#key rows.map((r) => r.m.id).join(',')}<MarketChart
-          instruments={rows.map((r) => r.m)}
+          ids={rows.map((r) => r.m.id)}
           height={330}
         />{/key}
     </div>

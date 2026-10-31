@@ -195,17 +195,66 @@ def _coingecko_jobs() -> list[JobSpec]:
 
 #: FRED series the frontend can consume, with the contract each one satisfies.
 #: ``series_id`` is OTRA's canonical id, ``code`` the provider's.
-_FRED_SERIES: list[tuple[str, str, str, str, str]] = [
-    # (code, canonical id, human name, unit, frequency)
-    ("DFF", "us.policy_rate", "Effective federal funds rate", "%", "daily"),
-    ("DCOILWTICO", "mkt.wti", "Crude Oil Prices: West Texas Intermediate (WTI)", "USD/bbl", "daily"),
+#: ``units`` is a documented FRED transformation (``pc1`` = percent change from
+#: a year ago) applied by the provider, never by OTRA.
+_FRED_SERIES: list[dict[str, str | None]] = [
+    {
+        "code": "DFF",
+        "series_id": "us.policy_rate",
+        "name": "Effective federal funds rate",
+        "unit": "%",
+        "frequency": "daily",
+    },
+    {
+        "code": "DCOILWTICO",
+        "series_id": "mkt.wti",
+        "name": "Crude Oil Prices: West Texas Intermediate (WTI)",
+        "unit": "USD/bbl",
+        "frequency": "daily",
+    },
     # NOTE: gold is intentionally absent. FRED discontinued the LBMA fixing
     # series (GOLDAMGBD228NLBM returns 400 "The series does not exist" as of
     # 2026-10-31) and LBMA's own JSON endpoint rejects programmatic clients
     # (403), so no permitted source is wired up. mkt.gold stays unavailable
     # and the frontend keeps its illustrative label - see data_sources.json.
-    ("DTWEXBGS", "mkt.dxy", "Nominal Broad U.S. Dollar Index", "index", "daily"),
-    ("M2SL", "us.m2_level", "M2 money stock (seasonally adjusted)", "USD billions", "monthly"),
+    {
+        "code": "DTWEXBGS",
+        "series_id": "mkt.dxy",
+        "name": "Nominal Broad U.S. Dollar Index",
+        "unit": "index",
+        "frequency": "daily",
+    },
+    {
+        "code": "M2SL",
+        "series_id": "us.m2_level",
+        "name": "M2 money stock (seasonally adjusted)",
+        "unit": "USD billions",
+        "frequency": "monthly",
+    },
+    # Monthly fed funds average. The daily DFF series is the right input for a
+    # policy-rate chart, but a daily leg can never align with a monthly price
+    # index, so the real-rate signal uses this monthly average instead of
+    # matching a single day by coincidence.
+    {
+        "code": "FEDFUNDS",
+        "series_id": "us.policy_rate_monthly",
+        "name": "Effective federal funds rate (monthly average)",
+        "unit": "%",
+        "frequency": "monthly",
+    },
+    # CPI-U, all items, seasonally adjusted, percent change from a year ago.
+    # `units=pc1` is FRED's own documented transformation, so the published
+    # figure keeps FRED's provenance rather than being recomputed locally from
+    # an index and presented as an observation.
+    {
+        "code": "CPIAUCSL",
+        "series_id": "us.cpi_yoy",
+        "name": "CPI-U all items, % change from a year ago",
+        "unit": "% YoY",
+        "frequency": "monthly",
+        "units": "pc1",
+        "series_name": "CPI-U all items, percent change from a year ago (FRED pc1)",
+    },
 ]
 
 
@@ -216,22 +265,26 @@ def keyed_jobs(settings: Mapping[str, Any] | None = None) -> list[JobSpec]:
     if not key:
         return []
     jobs: list[JobSpec] = []
-    for code, series_id, name, unit, frequency in _FRED_SERIES:
+    for spec in _FRED_SERIES:
+        code = str(spec["code"])
+        parse_kwargs = {
+            "entity": "US",
+            "series_id": spec["series_id"],
+            "indicator": code,
+            "unit": spec["unit"],
+            "frequency": spec["frequency"],
+        }
+        if spec.get("series_name"):
+            parse_kwargs["series_name"] = spec["series_name"]
         jobs.append(
             JobSpec(
                 job_id=f"fred_{code.lower()}",
                 source_id="fred",
-                url=fred_url(code, api_key=key),
+                url=fred_url(code, api_key=key, units=spec.get("units")),
                 adapter_factory=FredObservationsAdapter,
                 auth_env_var="FRED_API_KEY",
-                parse_kwargs={
-                    "entity": "US",
-                    "series_id": series_id,
-                    "indicator": code,
-                    "unit": unit,
-                    "frequency": frequency,
-                },
-                note=f"{name} ({unit}, {frequency})",
+                parse_kwargs=parse_kwargs,
+                note=f"{spec['name']} ({spec['unit']}, {spec['frequency']})",
             )
         )
     return jobs
