@@ -9,7 +9,7 @@
         "latestPeriod": "2024-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:50:54.406182+00:00",
+        "retrievedAt": "2026-10-31T05:38:03.954573+00:00",
         "sources": [
           "world_bank"
         ],
@@ -22,7 +22,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:50:59.116906+00:00",
+        "retrievedAt": "2026-10-31T05:38:04.563320+00:00",
         "sources": [
           "world_bank"
         ],
@@ -35,7 +35,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:50:47.239059+00:00",
+        "retrievedAt": "2026-10-31T05:38:03.634503+00:00",
         "sources": [
           "world_bank"
         ],
@@ -48,7 +48,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:50:42.631324+00:00",
+        "retrievedAt": "2026-10-31T05:38:02.440166+00:00",
         "sources": [
           "world_bank"
         ],
@@ -61,7 +61,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:50:47.879736+00:00",
+        "retrievedAt": "2026-10-31T05:38:03.771398+00:00",
         "sources": [
           "world_bank"
         ],
@@ -74,7 +74,7 @@
         "latestPeriod": "2026-10-31",
         "nativeFrequency": "daily",
         "observations": 366,
-        "retrievedAt": "2026-10-31T04:52:54.314176+00:00",
+        "retrievedAt": "2026-10-31T05:39:18.797307+00:00",
         "sources": [
           "coingecko"
         ],
@@ -87,7 +87,7 @@
         "latestPeriod": "2023-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:51:38.146326+00:00",
+        "retrievedAt": "2026-10-31T05:38:05.791536+00:00",
         "sources": [
           "world_bank"
         ],
@@ -100,7 +100,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:51:38.336797+00:00",
+        "retrievedAt": "2026-10-31T05:38:06.001296+00:00",
         "sources": [
           "world_bank"
         ],
@@ -113,7 +113,7 @@
         "latestPeriod": "2024-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:51:39.070002+00:00",
+        "retrievedAt": "2026-10-31T05:38:06.117145+00:00",
         "sources": [
           "world_bank"
         ],
@@ -126,7 +126,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:51:03.826029+00:00",
+        "retrievedAt": "2026-10-31T05:38:05.442535+00:00",
         "sources": [
           "world_bank"
         ],
@@ -139,7 +139,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:51:03.127067+00:00",
+        "retrievedAt": "2026-10-31T05:38:05.231346+00:00",
         "sources": [
           "world_bank"
         ],
@@ -152,7 +152,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:51:37.824012+00:00",
+        "retrievedAt": "2026-10-31T05:38:05.664815+00:00",
         "sources": [
           "world_bank"
         ],
@@ -165,7 +165,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 7126,
-        "retrievedAt": "2026-10-31T04:51:57.705169+00:00",
+        "retrievedAt": "2026-10-31T05:38:14.507704+00:00",
         "sources": [
           "ecb"
         ],
@@ -178,7 +178,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "monthly",
         "observations": 24,
-        "retrievedAt": "2026-10-31T04:52:52.996719+00:00",
+        "retrievedAt": "2026-10-31T05:39:08.728776+00:00",
         "sources": [
           "eurostat"
         ],
@@ -191,7 +191,7 @@
         "latestPeriod": "2024-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:49:24.194263+00:00",
+        "retrievedAt": "2026-10-31T05:37:57.562330+00:00",
         "sources": [
           "world_bank"
         ],
@@ -204,7 +204,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:49:25.015835+00:00",
+        "retrievedAt": "2026-10-31T05:37:57.678359+00:00",
         "sources": [
           "world_bank"
         ],
@@ -217,7 +217,7 @@
         "latestPeriod": "2024-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:49:25.328204+00:00",
+        "retrievedAt": "2026-10-31T05:37:57.886739+00:00",
         "sources": [
           "world_bank"
         ],
@@ -230,7 +230,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:48:19.376498+00:00",
+        "retrievedAt": "2026-10-31T05:37:56.866410+00:00",
         "sources": [
           "world_bank"
         ],
@@ -243,7 +243,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:47:59.707426+00:00",
+        "retrievedAt": "2026-10-31T05:37:55.750285+00:00",
         "sources": [
           "world_bank"
         ],
@@ -256,7 +256,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:48:49.891825+00:00",
+        "retrievedAt": "2026-10-31T05:37:57.443163+00:00",
         "sources": [
           "world_bank"
         ],
@@ -269,7 +269,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:51:49.086297+00:00",
+        "retrievedAt": "2026-10-31T05:38:07.731409+00:00",
         "sources": [
           "world_bank"
         ],
@@ -282,7 +282,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:51:49.701033+00:00",
+        "retrievedAt": "2026-10-31T05:38:07.845049+00:00",
         "sources": [
           "world_bank"
         ],
@@ -295,7 +295,7 @@
         "latestPeriod": "2022-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:51:50.429619+00:00",
+        "retrievedAt": "2026-10-31T05:38:08.550532+00:00",
         "sources": [
           "world_bank"
         ],
@@ -308,7 +308,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:51:40.903772+00:00",
+        "retrievedAt": "2026-10-31T05:38:06.437674+00:00",
         "sources": [
           "world_bank"
         ],
@@ -321,7 +321,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:51:40.594331+00:00",
+        "retrievedAt": "2026-10-31T05:38:06.311918+00:00",
         "sources": [
           "world_bank"
         ],
@@ -334,7 +334,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:51:41.713388+00:00",
+        "retrievedAt": "2026-10-31T05:38:07.117512+00:00",
         "sources": [
           "world_bank"
         ],
@@ -347,7 +347,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:50:34.951696+00:00",
+        "retrievedAt": "2026-10-31T05:37:59.117958+00:00",
         "sources": [
           "world_bank"
         ],
@@ -360,7 +360,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:50:41.914218+00:00",
+        "retrievedAt": "2026-10-31T05:38:00.092087+00:00",
         "sources": [
           "world_bank"
         ],
@@ -373,7 +373,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:50:24.534279+00:00",
+        "retrievedAt": "2026-10-31T05:37:58.227252+00:00",
         "sources": [
           "world_bank"
         ],
@@ -386,7 +386,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:49:43.650575+00:00",
+        "retrievedAt": "2026-10-31T05:37:58.102843+00:00",
         "sources": [
           "world_bank"
         ],
@@ -399,7 +399,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:50:34.763848+00:00",
+        "retrievedAt": "2026-10-31T05:37:58.745547+00:00",
         "sources": [
           "world_bank"
         ],
@@ -412,7 +412,7 @@
         "latestPeriod": "2026-10-23",
         "nativeFrequency": "daily",
         "observations": 5217,
-        "retrievedAt": "2026-10-31T05:17:11.730625+00:00",
+        "retrievedAt": "2026-10-31T05:43:33.764441+00:00",
         "sources": [
           "fred"
         ],
@@ -425,7 +425,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -438,7 +438,7 @@
         "latestPeriod": "2026-10-27",
         "nativeFrequency": "daily",
         "observations": 9532,
-        "retrievedAt": "2026-10-31T05:16:17.170902+00:00",
+        "retrievedAt": "2026-10-31T05:42:16.664417+00:00",
         "sources": [
           "fred"
         ],
@@ -451,7 +451,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-30T08:32:48.860874+00:00",
+        "retrievedAt": "2026-10-31T05:37:10.695860+00:00",
         "sources": [
           "world_bank"
         ],
@@ -464,7 +464,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-30T08:32:49.057004+00:00",
+        "retrievedAt": "2026-10-31T05:37:23.536634+00:00",
         "sources": [
           "world_bank"
         ],
@@ -477,7 +477,7 @@
         "latestPeriod": "2024-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-30T08:32:49.263679+00:00",
+        "retrievedAt": "2026-10-31T05:37:55.137722+00:00",
         "sources": [
           "world_bank"
         ],
@@ -490,7 +490,7 @@
         "latestPeriod": "2025-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-31T04:46:12.609487+00:00",
+        "retrievedAt": "2026-10-31T05:36:49.657259+00:00",
         "sources": [
           "world_bank"
         ],
@@ -503,7 +503,7 @@
         "latestPeriod": "2024-12-31",
         "nativeFrequency": "annual",
         "observations": 1,
-        "retrievedAt": "2026-10-30T08:32:48.238283+00:00",
+        "retrievedAt": "2026-10-31T05:36:49.537159+00:00",
         "sources": [
           "world_bank"
         ],
@@ -516,7 +516,7 @@
         "latestPeriod": "2026-09-30",
         "nativeFrequency": "monthly",
         "observations": 813,
-        "retrievedAt": "2026-10-31T05:17:42.044290+00:00",
+        "retrievedAt": "2026-10-31T05:44:10.344363+00:00",
         "sources": [
           "fred"
         ],
@@ -529,7 +529,7 @@
         "latestPeriod": "2026-10-29",
         "nativeFrequency": "daily",
         "observations": 26419,
-        "retrievedAt": "2026-10-31T05:13:14.818086+00:00",
+        "retrievedAt": "2026-10-31T05:39:23.176071+00:00",
         "sources": [
           "fred"
         ],
@@ -542,7 +542,7 @@
         "latestPeriod": "2026-09-30",
         "nativeFrequency": "monthly",
         "observations": 57,
-        "retrievedAt": "2026-10-31T04:51:53.079738+00:00",
+        "retrievedAt": "2026-10-31T05:38:10.086730+00:00",
         "sources": [
           "bls",
           "world_bank"
@@ -556,7 +556,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -569,7 +569,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -582,7 +582,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -595,7 +595,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -608,7 +608,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -621,7 +621,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -634,7 +634,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -647,7 +647,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -660,7 +660,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -673,7 +673,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -686,7 +686,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -699,7 +699,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -712,7 +712,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -725,7 +725,7 @@
         "latestPeriod": "2026-10-30",
         "nativeFrequency": "daily",
         "observations": 209,
-        "retrievedAt": "2026-10-31T04:45:09.032711+00:00",
+        "retrievedAt": "2026-10-31T05:36:16.536051+00:00",
         "sources": [
           "us_treasury"
         ],
@@ -734,7 +734,7 @@
       }
     ]
   },
-  "generated_at": "2026-10-31T05:31:57+00:00",
+  "generated_at": "2026-10-31T05:44:29+00:00",
   "schema_version": "1",
   "series": [
     {
@@ -950,7 +950,7 @@
           "sourceId": "coingecko",
           "status": "revised",
           "unit": "USD",
-          "value": 77083.73119907966
+          "value": 77129.62011543865
         }
       ],
       "sourceIds": [

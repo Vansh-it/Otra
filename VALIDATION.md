@@ -17,7 +17,8 @@ existence of a file.
 | Type checking | `npm run typecheck` | 0 errors, 0 warnings |
 | Linting | `npm run lint` | clean, exit 0 |
 | Production build | `npm run build` | **107 pages**, exit 0 |
-| Data sync | `npm run data:sync` | manifest verified (`sha256 6213ada1a0ac…`), 56 series copied |
+| Full pipeline (live, with key) | `otra-pipeline --log-level INFO run` | **45 jobs, 54,114 observations, 0 failures**, exit 0, snapshot published (56 series) |
+| Data sync | `npm run data:sync` | manifest verified (`sha256 42388fb397e4…`), 56 series copied |
 | Snapshot integrity | `otra-pipeline verify` | `snapshot verified` |
 | Python audit | `pip-audit` | no known vulnerabilities (local package not on PyPI, skipped) |
 | Node audit | `npm audit --omit=dev` | 3 low (build-time `deepmerge`), accepted |
