@@ -195,6 +195,24 @@ def test_missing_api_key_fails_loudly(tmp_path: Path) -> None:
         pipeline.run_job(job)
 
 
+def test_lowercase_settings_key_satisfies_uppercase_auth_var(tmp_path: Path) -> None:
+    """The CLI injects ``Settings.model_dump()``, whose keys are lower-case.
+
+    A configured ``fred_api_key`` must satisfy ``auth_env_var="FRED_API_KEY"``;
+    otherwise a valid key is reported as missing and the FRED jobs fail.
+    """
+    store = ObservationStore(tmp_path / "otra.duckdb")
+    store.__enter__()
+    pipeline = Pipeline(
+        fetcher=make_fetcher(serve_fixture("treasury_yield_curve_2026.csv")),
+        raw_store=RawStore(tmp_path / "raw"),
+        store=store,
+        settings={"fred_api_key": "unit-test-key"},
+    )
+    assert pipeline._lookup_env("FRED_API_KEY") == "unit-test-key"
+    assert pipeline._lookup_env("UNSET_VAR") is None
+
+
 def test_non_https_job_is_refused(tmp_path: Path) -> None:
     job = JobSpec(
         job_id="insecure",

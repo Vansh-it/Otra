@@ -118,8 +118,8 @@
       "source": "fred",
       "source_series_id": "GOLDAMGBD228NLBM",
       "tier": "G",
-      "status": "auth_required",
-      "reason": "Series verified to exist; observations require FRED_API_KEY (Q2).",
+      "status": "unavailable",
+      "reason": "FRED discontinued the LBMA gold fixing series (series endpoint returns 400 \"The series does not exist\", checked 2026-10-31) and LBMA's own price JSON rejects programmatic clients (403). No permitted free source is wired up, so /markets/gold keeps its illustrative reference data until a licensed feed is selected.",
       "formula": null,
       "priority": "P1"
     },
@@ -136,9 +136,9 @@
       "target_class": "S",
       "source": "fred",
       "source_series_id": "DCOILWTICO",
-      "tier": "G",
-      "status": "auth_required",
-      "reason": "Series verified to exist; observations require FRED_API_KEY (Q2).",
+      "tier": "V",
+      "status": "verified",
+      "reason": "Ingested live from FRED on 2026-10-31 with FRED_API_KEY configured (daily, USD/bbl). Retains last valid snapshot if a refresh fails.",
       "priority": "P1"
     },
     {
@@ -154,9 +154,9 @@
       "target_class": "S",
       "source": "fred",
       "source_series_id": "DTWEXBGS",
-      "tier": "G",
-      "status": "auth_required",
-      "reason": "Broad dollar index (H.10) verified to exist; requires FRED_API_KEY. Note: DTWEXBGS is a broad index, not the classic DXY futures contract - disclosed in UI.",
+      "tier": "V",
+      "status": "verified",
+      "reason": "Broad dollar index (H.10, DTWEXBGS) ingested live from FRED on 2026-10-31. Note: this is a broad index, not the classic DXY futures contract - disclosed in the UI.",
       "priority": "P1"
     },
     {
@@ -349,7 +349,12 @@
 
   "gaps": [
     { "id": "Q1", "summary": "No verified free daily source for S&P/NASDAQ/NIFTY/Nikkei/STOXX", "affects": ["sp-500", "nasdaq-100", "nifty-50", "nikkei-225", "stoxx-600"], "owner_decision": true },
-    { "id": "Q2", "summary": "FRED requires a free api_key", "affects": ["gold", "wti-crude", "dxy", "policy", "liquidity"], "owner_action": "Set FRED_API_KEY" },
+    { "id": "Q2",      "summary": "FRED requires a free api_key; key now configured locally (WTI, broad dollar, policy rate, US M2 ingested). Gold is not resolved: FRED discontinued the LBMA series (400 'series does not exist') and LBMA's JSON endpoint returns 403 to programmatic clients. China M2 (Q6) is still unresolved, so liquidity-expansion stays unavailable.",
+      "affects": [
+        "gold",
+        "liquidity"
+      ],
+      "owner_action": "Set FRED_API_KEY as a GitHub Actions secret; choose a licensed gold source if gold is required live" },
     { "id": "Q3", "summary": "IMF SDMX unreachable from this environment", "affects": [], "owner_decision": false },
     { "id": "Q4", "summary": "ONS beta API unreachable from this environment", "affects": [], "owner_decision": false },
     { "id": "Q5", "summary": "House-price growth unverified", "affects": ["housing", "housing-contraction"], "owner_decision": false },

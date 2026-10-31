@@ -32,7 +32,7 @@ from datetime import date
 from typing import Any, Iterable, Mapping, Sequence
 
 from otra.observations import Observation
-from otra.signals import real_rate_values, signal_reading
+from otra.signals import real_rate_series, signal_reading
 
 #: Dimension slug -> provider slug used in the ingestion catalogue.
 _DIMENSION_SLUGS: dict[str, str] = {
@@ -132,7 +132,12 @@ def build_signals(store: Any, registry: Any | None = None) -> list[dict[str, Any
         inputs: dict[str, list[Observation]] = {sid: _rows(store, sid) for sid in series_ids}
 
         if rule.indicator == "real" and len(series_ids) == 2:
-            values = real_rate_values(inputs[series_ids[0]], inputs[series_ids[1]])
+            pairs = real_rate_series(inputs[series_ids[0]], inputs[series_ids[1]])
+            values = [value for _period, value in pairs]
+            # The reading is dated by the period both legs actually cover: a
+            # daily policy rate minus annual inflation is observed at the last
+            # matched period, not at today's policy print.
+            latest = max((period for period, _value in pairs), default=None)
         else:
             values = []
             for sid in series_ids:
@@ -141,9 +146,9 @@ def build_signals(store: Any, registry: Any | None = None) -> list[dict[str, Any
                     if number is not None:
                         values.append(number)
             values.sort()
+            latest = _latest_period([o for rows in inputs.values() for o in rows])
 
         reading = signal_reading(values, threshold=rule.threshold, operator=rule.operator)
-        latest = _latest_period([o for rows in inputs.values() for o in rows])
         sources = sorted({o.source_id for rows in inputs.values() for o in rows if o.source_id})
 
         payloads.append(

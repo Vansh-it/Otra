@@ -110,24 +110,38 @@ def signal_reading(
     )
 
 
-def real_rate_values(
+def real_rate_series(
     policy: Sequence[Observation],
     inflation: Sequence[Observation],
-) -> list[float]:
+) -> list[tuple[date, float]]:
     """Point-wise policy rate minus inflation, aligned on period_end.
 
     Mirrors the frontend's element-wise subtraction of two same-length series.
     A period present in one series but not the other is skipped rather than
     filled, so no real-rate value is ever fabricated from a missing leg.
+
+    Returns ``(period_end, value)`` pairs so a caller can report *when* the
+    reading was observed. That matters here: the two legs have different
+    cadences (a daily policy rate against annual inflation), so the latest
+    matched period is usually much earlier than the newest policy observation
+    and must not be labelled with the policy date.
     """
     inflation_by_period = {o.period_end: o.value for o in inflation}
-    out: list[float] = []
+    out: list[tuple[date, float]] = []
     for obs in sorted(policy, key=lambda o: o.period_end):
         other = inflation_by_period.get(obs.period_end)
         if obs.value is None or other is None:
             continue
-        out.append(float(obs.value) - float(other))
+        out.append((obs.period_end, float(obs.value) - float(other)))
     return out
+
+
+def real_rate_values(
+    policy: Sequence[Observation],
+    inflation: Sequence[Observation],
+) -> list[float]:
+    """Values only, for callers that do not need the aligned period."""
+    return [value for _period, value in real_rate_series(policy, inflation)]
 
 
 def latest_period(observations: Sequence[Observation]) -> date | None:

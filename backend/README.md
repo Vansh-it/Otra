@@ -37,7 +37,7 @@ otra-pipeline ingest --only bls_unemployment
 otra-pipeline publish            # build snapshot from stored data (offline)
 otra-pipeline run                # ingest + publish under a non-blocking file lock
 otra-pipeline verify             # re-hash the published snapshot
-pytest                           # 401 tests, no credentials required
+pytest                           # 403 tests, no credentials required
 ```
 
 Global flag comes **before** the subcommand: `otra-pipeline --log-level DEBUG run`.
@@ -53,7 +53,7 @@ usable credential. See `.env.example` for the annotated list.
 
 | Variable | Effect when empty |
 |---|---|
-| `FRED_API_KEY` | FRED jobs are omitted entirely; gold, WTI, broad dollar, policy rate and M2 stay illustrative |
+| `FRED_API_KEY` | FRED jobs are omitted entirely; WTI, broad dollar, US policy rate and US M2 stay unavailable and their pages keep the illustrative label |
 | `BEA_API_KEY` | No BEA adapter exists yet; reserved |
 | `BLS_API_KEY` | BLS still works at the lower public quota |
 | `COINGECKO_API_KEY` | CoinGecko still works at the public rate limit |
@@ -62,6 +62,23 @@ usable credential. See `.env.example` for the annotated list.
 | `OTRA_DATA_DIR`, `OTRA_SNAPSHOT_DIR`, `OTRA_RAW_DIR`, `OTRA_LOG_DIR` | Defaults under `backend/` |
 
 `ALLOW_INSECURE_URLS` must stay `false`; only tests set it.
+
+### FRED-backed series (activated 2026-10-31)
+
+With `FRED_API_KEY` present the pipeline ingests these four jobs. Native
+frequency and units come from FRED's series metadata; nothing is resampled at
+ingestion (month-end alignment happens only in the published snapshot).
+
+| OTRA series | FRED id | Unit | Native frequency | Coverage ingested |
+|---|---|---|---|---|
+| `us.policy_rate` | `DFF` | % | daily | 1954-07-01 → 2026-10-29 (26,419) |
+| `mkt.wti` | `DCOILWTICO` | USD/bbl | daily | 1986-01-02 → 2026-10-27 (10,649) |
+| `mkt.dxy` | `DTWEXBGS` | index | daily | 2006-01-02 → 2026-10-23 (5,430) |
+| `us.m2_level` | `M2SL` | USD billions | monthly | 1959-01 → 2026-09 (813) |
+
+`DTWEXBGS` is the Federal Reserve's *broad* dollar index, not the ICE DXY
+futures contract; the UI says so. `mkt.gold` is intentionally not a FRED job
+(see the limitations table).
 
 ## Modules
 
@@ -191,7 +208,7 @@ snapshot therefore fails the build instead of being published.
 ## Testing
 
 ```bash
-pytest -q                    # 401 tests, fixtures only, no network or keys
+pytest -q                    # 403 tests, fixtures only, no network or keys
 pytest tests/test_security.py -q
 ```
 
@@ -203,7 +220,8 @@ tested against real response shapes. Tests never require credentials.
 | Gap | Effect | Status |
 |---|---|---|
 | No free daily equity-index source verified (S&P 500, Nasdaq 100, NIFTY 50, Nikkei 225, STOXX 600) | These five market dossiers stay illustrative | Documented, never substituted with a proxy |
-| FRED requires a free key | Gold, WTI, broad dollar, policy rate, M2 stay illustrative/unavailable | Adapter implemented and fixture-tested; enable with `FRED_API_KEY` |
+| No live gold source | `/markets/gold` keeps its illustrative reference series | FRED discontinued the LBMA fixing series (`GOLDAMGBD228NLBM` → 400 "series does not exist", checked 2026-10-31) and LBMA's own JSON rejects programmatic clients (403). A licensed feed is required |
+| US inflation is World Bank annual (latest 2024) | The real-rate signal pairs it with a daily policy rate on matching period ends, so `restrictive-rates` is dated 2024-12-31, not today | Deliberate: no monthly US CPI series is ingested yet |
 | Eurozone-wide growth/labour/credit not ingested | Eurozone maps inflation only (EA20 HICP); Germany's series is never used as a proxy | Documented |
 | Credit is a level (% of GDP), not growth | The "private credit growth" dimension and its signal stay illustrative | Deliberate: never mislabel a level as a growth rate |
 | China M2, China/India/Eurozone house prices | `liquidity-expansion`, `housing-contraction` stay `Unavailable` | Documented |
@@ -215,7 +233,7 @@ tested against real response shapes. Tests never require credentials.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `missing API key in FRED_API_KEY` | Job declared auth but env var absent | Set the key or remove the job; keyed jobs are auto-omitted when unset |
+| `missing API key in FRED_API_KEY` | A keyed job ran without a credential (for example an explicit `ingest --only`) | Provide the key, or omit the job; with no key configured they are never queued |
 | `another run holds the lock` (exit 3) | A previous run is live | Wait; the OS lock is released automatically if the process died |
 | `snapshot failed verification` | File edited after publication or interrupted write | Re-run `otra-pipeline run` from sources |
 | `CERTIFICATE_VERIFY_FAILED` on Eurostat | System CA store lacks the EU chain | The client already uses `certifi`; do not disable verification |

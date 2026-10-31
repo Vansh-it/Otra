@@ -272,7 +272,8 @@ Verified in this environment:
 | A3 | 3 low npm advisories (build-time `deepmerge`) | Low | Accepted; fix requires breaking downgrade |
 | A4 | No authentication because no API exists | Informational | Auth primitives + settings are ready if a service is added; never expose admin routes without them |
 | A5 | No release vintages; `availableAt` equals the period (bounded conservatively at month-end) | Medium | Disclosed in the UI and methodology; Time Machine cannot claim point-in-time truth |
-| A6 | FRED/BEA not exercised against live data here (no key) | Low | Adapters are fixture-tested; absence is reported as "key required", never fabricated |
+| A6 | BEA has no adapter; GDELT has no adapter | Low | Registry entries only, reported as unavailable rather than fabricated |
+| A7 | A local `backend/.env` holds a live FRED key | Low | Ignored by Git, never logged (query credentials are redacted as `[REDACTED]`), never copied into snapshots or `dist/`. Rotate it if the machine or the file is exposed. GitHub Actions needs its own repository secret |
 
 ## 13. Reporting a vulnerability
 

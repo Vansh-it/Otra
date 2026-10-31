@@ -162,6 +162,27 @@ def test_real_rate_signal_requires_both_legs() -> None:
     assert payload["status"] == "Watch"  # strictly above 1.0 is Active
 
 
+def test_real_rate_signal_is_dated_by_the_aligned_period() -> None:
+    """A daily policy print must not date a reading that needs annual inflation.
+
+    The real rate is only observable in periods both legs cover, so with
+    inflation last published for 2025 the reading is observed at 2025-12-31 -
+    not at the newest 2026 policy observation.
+    """
+    store = FakeStore(
+        {
+            "us.policy_rate": [
+                obs("us.policy_rate", date(2025, 12, 31), 4.0),
+                obs("us.policy_rate", date(2026, 10, 29), 3.5),
+            ],
+            "us.inflation": [obs("us.inflation", date(2025, 12, 31), 3.0)],
+        }
+    )
+    payload = build_signals(store, registry(rule(indicator="real", threshold=1.0)))[0]
+    assert payload["value"] == pytest.approx(1.0)
+    assert payload["observedAt"] == "2025-12-31"
+
+
 # -- yield curve -----------------------------------------------------------
 
 

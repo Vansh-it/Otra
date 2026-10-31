@@ -42,24 +42,23 @@ _FREQ_ALIASES: dict[str, Frequency] = {
 }
 
 
+def _month_end(year: int, month: int) -> date:
+    """Last day of ``month``, wrapping December into January of the next year."""
+    if month == 12:
+        return date(year, 12, 31)
+    first_next = date(year, month + 1, 1)
+    return first_next.fromordinal(first_next.toordinal() - 1)
+
+
 def period_bounds(frequency: Frequency, day: date) -> tuple[date, date]:
     """The calendar period a FRED observation date belongs to."""
     if frequency is Frequency.ANNUAL:
         return date(day.year, 1, 1), date(day.year, 12, 31)
     if frequency is Frequency.QUARTERLY:
         first_month = (day.month - 1) // 3 * 3 + 1
-        start = date(day.year, first_month, 1)
-        end_month = first_month + 2
-        end = date(day.year, end_month + 1, 1).fromordinal(
-            date(day.year, end_month + 1, 1).toordinal() - 1
-        )
-        return start, end
+        return date(day.year, first_month, 1), _month_end(day.year, first_month + 2)
     if frequency is Frequency.MONTHLY:
-        start = date(day.year, day.month, 1)
-        end = date(day.year, day.month + 1, 1).fromordinal(
-            date(day.year, day.month + 1, 1).toordinal() - 1
-        )
-        return start, end
+        return date(day.year, day.month, 1), _month_end(day.year, day.month)
     return day, day
 
 

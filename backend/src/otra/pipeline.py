@@ -111,6 +111,25 @@ class Pipeline:
         # Plain mapping so tests can inject {ENV_VAR: "value"} without a Settings.
         self._env: Mapping[str, Any] = dict(settings or {})
 
+    # -- env lookup -----------------------------------------------------
+
+    def _lookup_env(self, name: str) -> Any:
+        """Resolve an env-var name against the injected mapping, case-insensitively.
+
+        ``Pipeline`` may be handed ``os.environ`` (upper-case keys) or
+        ``Settings.model_dump()`` (lower-case field names such as
+        ``fred_api_key``). Provider names are canonical upper-case, so accept
+        either spelling rather than silently reporting a configured key as
+        missing.
+        """
+        if name in self._env:
+            return self._env[name]
+        lowered = name.lower()
+        for candidate, value in self._env.items():
+            if str(candidate).lower() == lowered:
+                return value
+        return None
+
     # -- single job -----------------------------------------------------
 
     def run_job(self, job: JobSpec) -> JobOutcome:
@@ -119,7 +138,7 @@ class Pipeline:
 
         # Auth: if the job needs a key, it must be present. Never silently skip.
         if job.auth_env_var:
-            key = self._env.get(job.auth_env_var)
+            key = self._lookup_env(job.auth_env_var)
             if not key:
                 raise PermissionError(
                     f"job {job.job_id}: missing API key in {job.auth_env_var}"

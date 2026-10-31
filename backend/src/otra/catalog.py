@@ -199,7 +199,11 @@ _FRED_SERIES: list[tuple[str, str, str, str, str]] = [
     # (code, canonical id, human name, unit, frequency)
     ("DFF", "us.policy_rate", "Effective federal funds rate", "%", "daily"),
     ("DCOILWTICO", "mkt.wti", "Crude Oil Prices: West Texas Intermediate (WTI)", "USD/bbl", "daily"),
-    ("GOLDAMGBD228NLBM", "mkt.gold", "Gold Fixing Price, London Bullion Market", "USD/troy oz", "daily"),
+    # NOTE: gold is intentionally absent. FRED discontinued the LBMA fixing
+    # series (GOLDAMGBD228NLBM returns 400 "The series does not exist" as of
+    # 2026-10-31) and LBMA's own JSON endpoint rejects programmatic clients
+    # (403), so no permitted source is wired up. mkt.gold stays unavailable
+    # and the frontend keeps its illustrative label - see data_sources.json.
     ("DTWEXBGS", "mkt.dxy", "Nominal Broad U.S. Dollar Index", "index", "daily"),
     ("M2SL", "us.m2_level", "M2 money stock (seasonally adjusted)", "USD billions", "monthly"),
 ]

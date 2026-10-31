@@ -73,11 +73,11 @@
       "attribution": "Credit 'Federal Reserve Bank of St. Louis' and the original source shown in series metadata.",
       "redistribution": "Permitted for retrieved series with attribution; verify per-series source notes.",
       "transport": { "scheme": "https", "verify_tls": true, "max_bytes": 50000000 },
-      "tier": "G",
-      "status": "auth_required",
-      "verified_at": "2026-10-29",
-      "verification_evidence": "Endpoint reachable. HTTP 400 {\"error_message\":\"Bad Request. Variable api_key is not set.\"} without a key. 48 series identifiers confirmed to exist via fred.stlouisfed.org/series/{id} (HTTP 200).",
-      "notes": "Highest-value US macro source once FRED_API_KEY is provided. Without the key the adapter must report unavailable, not substitute."
+  "tier": "V",
+  "status": "verified",
+  "verified_at": "2026-10-31",
+  "verification_evidence": "Live ingestion with a configured key: DFF 26,419 daily observations (1954-07-01 to 2026-10-29), DCOILWTICO 10,649 (1986-01-02 to 2026-10-27), DTWEXBGS 5,430 (2006-01-02 to 2026-10-23), M2SL 813 monthly (1959-01 to 2026-09). Series metadata confirms units and native frequency. GOLDAMGBD228NLBM returns HTTP 400 {\"error_message\":\"Bad Request. The series does not exist.\"} - the LBMA fixing series was discontinued by FRED, so gold is not sourced here.",
+  "notes": "Without FRED_API_KEY the FRED jobs are omitted (not failed) and the affected metrics report unavailable. Never substitutes a fabricated value. Attribution: 'Federal Reserve Bank of St. Louis (FRED)' plus the series' own source note."
     },
     {
       "id": "bls",

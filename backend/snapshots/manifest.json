@@ -1,7 +1,7 @@
 {
   "algorithm": "sha256",
   "files": {
-    "snapshot.json": "8d5f46778ba4d196f487b9523af46e4a80b36618f94465f46c4b52c788e06654"
+    "snapshot.json": "1c4cc5a77fb5fdce9197f5978dcadb324735b9d95ea4ba02b378649eec733290"
   },
   "meta": {
     "schema_version": "1"
