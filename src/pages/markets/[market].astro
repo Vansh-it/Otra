@@ -34,7 +34,13 @@ const economy = economyById(market.economy);
   <section class="section">
     <div class="section-head">
       <h2 style="margin-top:0">Price history</h2>
-      <ExplainThis id="market.chart" client:load />
+      <ExplainThis
+        id="market.chart"
+        subject={`${market.name} — price history`}
+        series={[market.series.id]}
+        details={{ ticker: market.ticker, range: '60 months', unit: market.unit }}
+        client:load
+      />
     </div>
     <MarketChart
       ids={[market.id]}
@@ -47,7 +53,13 @@ const economy = economyById(market.economy);
     <SourceNote unit={market.unit} series={market.series} />
   </section>
   <div class="section-actions">
-    <ExplainThis id="market.analysis" client:load />
+    <ExplainThis
+      id="market.analysis"
+      subject={`${market.name} — returns, drawdown and volatility`}
+      series={[market.series.id]}
+      details={{ ticker: market.ticker, related: related.name }}
+      client:load
+    />
   </div>
   <MarketAnalysis marketId={market.id} relatedId={related.id} client:visible />
   <section class="analysis-grid section">

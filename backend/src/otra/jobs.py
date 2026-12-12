@@ -41,6 +41,11 @@ class JobSpec:
     parse_kwargs: dict[str, Any] = field(default_factory=dict)
     #: Environment variable holding the API key, if the source requires auth.
     auth_env_var: str | None = None
+    #: Media types the provider may legitimately return (e.g. ``("application/json",)``).
+    #: The HTTP layer refuses an HTML error page or an unexpected binary body
+    #: before an adapter ever sees the bytes. Empty means "not specified": only
+    #: the universal HTML/binary refusals apply.
+    content_types: tuple[str, ...] = ()
     #: Optional human note surfaced in run logs (e.g. "annual average skipped").
     note: str | None = None
 

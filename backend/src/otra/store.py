@@ -152,11 +152,24 @@ class ObservationStore:
             "CREATE TABLE IF NOT EXISTS meta ("
             "key VARCHAR PRIMARY KEY, value VARCHAR NOT NULL)"
         )
-        self.conn.execute(
-            "INSERT INTO meta (key, value) VALUES ('schema_version', ?) "
-            "ON CONFLICT (key) DO UPDATE SET value = excluded.value",
-            [str(SCHEMA_VERSION)],
-        )
+        # An existing store already carries its own version. Read it first and
+        # refuse a mismatch instead of overwriting: silently relabelling an
+        # older database as the current schema would let every later reader
+        # trust tables that do not match what this build expects.
+        row = self.conn.execute(
+            "SELECT value FROM meta WHERE key = 'schema_version'"
+        ).fetchone()
+        if row is None:
+            self.conn.execute(
+                "INSERT INTO meta (key, value) VALUES ('schema_version', ?)",
+                [str(SCHEMA_VERSION)],
+            )
+            return
+        if row[0] != str(SCHEMA_VERSION):
+            raise ValueError(
+                f"store schema_version {row[0]!r} does not match {SCHEMA_VERSION}; "
+                "this database belongs to a different build of OTRA"
+            )
 
     def close(self) -> None:
         if self._conn is not None:

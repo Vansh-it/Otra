@@ -1,4 +1,4 @@
-/** Deep interaction checks: search, Time Machine apply, deep-links, depth switching, speech. */
+/** Deep interaction checks: search, Time Machine apply, deep-links, depth switching, fallback actions. */
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 
@@ -118,11 +118,11 @@ const depthSwitch = await evalx(`(() => {
   return new Promise((r) => setTimeout(() => {
     const dlg = document.querySelector('dialog.explain-dialog');
     if (!dlg?.open) return r('no-dialog');
-    const simple = dlg.querySelector('.explain-body p')?.textContent.slice(0, 40);
+    const simple = dlg.querySelector('.explain-body .lead')?.textContent.slice(0, 40);
     const buttons = dlg.querySelectorAll('.depth-selector button');
     buttons[2].click(); // Analyst
     setTimeout(() => {
-      const analyst = dlg.querySelector('.explain-body p')?.textContent.slice(0, 40);
+      const analyst = dlg.querySelector('.explain-body .lead')?.textContent.slice(0, 40);
       buttons[0].click();
       setTimeout(() => {
         dlg.close();
@@ -134,23 +134,31 @@ const depthSwitch = await evalx(`(() => {
 const ds = JSON.parse(depthSwitch);
 check('Explanation depth switch changes body', ds.changed === true, ds.simple + ' → ' + ds.analyst);
 
-// 5. Speech controls: present, Listen click produces no errors, state machine responds
-const speech = await evalx(`(() => {
+// 5. Explanation fallback: reference content renders with Copy and Retry actions
+const fallback = await evalx(`(() => {
   document.querySelector('.explain-trigger').click();
   return new Promise((r) => setTimeout(() => {
     const dlg = document.querySelector('dialog.explain-dialog');
-    const btn = dlg?.querySelector('.speech-controls button');
-    if (!btn) return r('no-speech-controls');
-    btn.click();
-    setTimeout(() => {
-      const after = dlg.querySelector('.speech-controls')?.textContent ?? '';
-      const stop = [...dlg.querySelectorAll('.speech-controls button')].find((b) => /Stop/.test(b.textContent));
-      stop?.click();
-      setTimeout(() => { dlg.close(); r('listen:' + after.trim().slice(0, 30)); }, 150);
-    }, 300);
-  }, 350));
+    if (!dlg?.open) return r(JSON.stringify({ open: false }));
+    const body = dlg.querySelector('.explain-body')?.textContent?.trim() ?? '';
+    const actions = [...dlg.querySelectorAll('.explain-actions .text-button')].map((b) => b.textContent.trim());
+    const result = {
+      open: true,
+      bodyLength: body.length,
+      reference: /reference/i.test(dlg.textContent ?? ''),
+      copy: actions.some((label) => /Copy/i.test(label)),
+      retry: actions.some((label) => /Retry/i.test(label)),
+    };
+    dlg.close();
+    r(JSON.stringify(result));
+  }, 500));
 })()`);
-check('Speech Listen/Stop cycle, no errors', /listen:.*(Pause|Stop)/.test(speech) || /listen:/i.test(speech), speech);
+const fb = JSON.parse(fallback);
+check(
+  'Explanation fallback renders content and recovery actions',
+  fb.open && fb.bodyLength > 80 && fb.reference && fb.copy && fb.retry,
+  JSON.stringify(fb),
+);
 check('No console/page errors during interactions', errors.length === 0, errors.slice(0, 3).join(' | ') || 'clean');
 
 proc.kill();

@@ -1,0 +1,531 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Chart from '../../../components/charts/Chart.svelte';
+import ExplainThis from '../../../components/explain/ExplainThis.svelte';
+import TimesImage from '../../../components/times/TimesImage.astro';
+import {
+  editionsForYear,
+  eventsById,
+  formatDate,
+  history,
+  historyYear,
+  type HistoryEvent,
+} from '../../../data/times';
+
+export function getStaticPaths() {
+  return history.years.map((year) => ({ params: { year: String(year.year) }, props: { year: year.year } }));
+}
+
+const { year } = Astro.props;
+const record = historyYear(year)!;
+const index = history.years.findIndex((item) => item.year === year);
+const previous = history.years[index - 1];
+const next = history.years[index + 1];
+const events = record.events
+  .map((id) => eventsById.get(id))
+  .filter((event): event is HistoryEvent => Boolean(event));
+const liveEditions = editionsForYear(year);
+const heroImage = events.find((event) => event.image)?.image;
+const growth = history.series['us.gdp_growth'];
+const inflation = history.series['us.cpi_yoy'];
+const growthStart = Number(growth?.points[0]?.[0] ?? NaN);
+const growthEnd = Number(growth?.points[growth.points.length - 1]?.[0] ?? NaN);
+const growthCoversYear = Boolean(
+  growth && Number.isFinite(growthStart) && Number.isFinite(growthEnd) && year >= growthStart && year <= growthEnd,
+);
+const maxGrowth = record.regionalGrowth.reduce(
+  (max, item) => Math.max(max, Math.abs(item.value)),
+  1,
+);
+const coverageLabel =
+  record.coverage === 'data-and-events'
+    ? 'Annual observations and curated events'
+    : record.coverage === 'data-only'
+      ? 'Annual observations, no curated dossier for this year'
+      : record.coverage === 'events-only'
+        ? 'Curated events, no annual series in this window'
+        : 'Chronology only';
+---
+
+<Layout
+  title={`${year} — OTRA Times archive`}
+  section="Times"
+  description={`${record.headline}. A retrospective reconstruction of ${year} from OTRA's dated record.`}
+>
+  <nav class="year-nav" aria-label="Archive navigation">
+    <a href="/times/archive">← Year archive</a>
+    <span>{previous ? <a href={`/times/archive/${previous.year}`}>← {previous.year}</a> : 'First year'}</span>
+    <span>{next ? <a href={`/times/archive/${next.year}`}>{next.year} →</a> : 'Latest year'}</span>
+  </nav>
+
+  <header class="year-head">
+    <span class="eyebrow">The long record / {coverageLabel}</span>
+    <div class="year-title">
+      <h1>{year}</h1>
+      <div>
+        <h2>{record.headline}</h2>
+        <p>{record.overview}</p>
+      </div>
+    </div>
+    <p class="retro-note">
+      Retrospective reconstruction. This page was assembled in {formatDate(history.generatedAt)} from
+      OTRA's published annual observations and curated dossiers. It is not a newspaper published in{' '}
+      {year}, and its interpretation was not available to readers of that year.
+    </p>
+    <div class="year-explain">
+      <ExplainThis
+        id="times.archive-year"
+        subject={`${year} — the financial and economic record`}
+        details={{ year: String(year), coverage: coverageLabel }}
+        client:load
+      />
+    </div>
+  </header>
+
+  {heroImage && <TimesImage image={heroImage} role="lead" loading="eager" />}
+
+  {record.indicators.length > 0 && (
+    <section class="year-section" aria-labelledby="indicators-title">
+      <div class="section-label">
+        <span class="eyebrow">Dated observations</span>
+        <h2 id="indicators-title">Indicators in {year}</h2>
+        <p>Annual values exactly as published. No interpolation or forward filling.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Indicator</th>
+              <th scope="col">Value</th>
+              <th scope="col">Observation</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {record.indicators.map((indicator) => (
+              <tr>
+                <th scope="row">{indicator.label}</th>
+                <td class="num">{indicator.formatted}</td>
+                <td>{formatDate(indicator.date)}</td>
+                <td>{indicator.sources.join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {record.regionalGrowth.length > 0 && (
+    <section class="year-section" aria-labelledby="regional-title">
+      <div class="section-label">
+        <span class="eyebrow">Across borders</span>
+        <h2 id="regional-title">Annual real GDP growth</h2>
+        <p>World Bank annual growth, as published in the snapshot. Bars are scaled to the largest absolute value in this year.</p>
+      </div>
+      <div class="region-bars">
+        {record.regionalGrowth.map((item) => (
+          <div class="region-row">
+            <span class="region-name">{item.label}</span>
+            <div class="bar-track">
+              {item.value >= 0 ? (
+                <span class="bar positive" style={`width:${(Math.abs(item.value) / maxGrowth) * 48}%`}></span>
+              ) : (
+                <span class="bar negative" style={`width:${(Math.abs(item.value) / maxGrowth) * 48}%;left:${48 - (Math.abs(item.value) / maxGrowth) * 48}%`}></span>
+              )}
+              <i class="zero"></i>
+            </div>
+            <span class="region-value">{item.value > 0 ? '+' : ''}{item.value.toFixed(1)}%</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {growth && growthCoversYear && (
+    <section class="year-section" aria-labelledby="chart-title">
+      <div class="section-label">
+        <span class="eyebrow">The path around it</span>
+        <h2 id="chart-title">US real GDP growth, {growth.points[0]?.[0]}–{growth.points[growth.points.length - 1]?.[0]}</h2>
+        <p>
+          The selected year is marked. Series: {growth.label} · {growth.unit} · {growth.sources.join(', ')}.
+          {inflation ? ` Inflation: annual CPI change, ${inflation.sources.join(', ')}.` : ''}
+        </p>
+      </div>
+      <figure class="year-chart">
+        <Chart
+          client:visible
+          height={320}
+          unit={growth.unit}
+          xTitle="Year"
+          yTitle={growth.unit}
+          marker={Date.parse(`${year}-01-01`)}
+          series={[
+            {
+              name: growth.label,
+              data: growth.points.map((point) => [Date.parse(`${point[0]}-01-01`), point[1]]),
+              color: '#8b3147',
+            },
+          ]}
+          summary={`${growth.label} from ${growth.points[0]?.[0]} to ${growth.points[growth.points.length - 1]?.[0]}. ${year} is marked. Source: ${growth.sources.join(', ')}.`}
+        />
+        <figcaption>
+          {growth.label} · {growth.unit} · {growth.sources.join(', ')} · annual observations
+        </figcaption>
+      </figure>
+    </section>
+  )}
+
+  {record.sections.length > 0 && (
+    <section class="year-section narrative" aria-labelledby="narrative-title">
+      <div class="section-label">
+        <span class="eyebrow">The year in context</span>
+        <h2 id="narrative-title">What the record shows</h2>
+      </div>
+      <div class="narrative-grid">
+        {record.sections.map((section) => (
+          <article>
+            <h3>{section.title}</h3>
+            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {events.length > 0 && (
+    <section class="year-section" aria-labelledby="events-title">
+      <div class="section-label">
+        <span class="eyebrow">Dossiers</span>
+        <h2 id="events-title">Events active in {year}</h2>
+        <p>Retrospective reconstructions of crises, emergencies and policy turning points.</p>
+      </div>
+      <div class="event-list">
+        {events.map((event) => (
+          <a href={`/times/archive/event/${event.id}`}>
+            <span class="event-type">{event.type}{event.healthCrisis ? ' · health emergency' : ''}</span>
+            <h3>{event.title}</h3>
+            <p>{event.summary}</p>
+            <span class="event-meta">{formatDate(event.start)} – {formatDate(event.end)} · {event.severity}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {liveEditions.length > 0 && (
+    <section class="year-section" aria-labelledby="live-title">
+      <div class="section-label">
+        <span class="eyebrow">Current world</span>
+        <h2 id="live-title">Live editions published in {year}</h2>
+        <p>Separate from the retrospective record above: these are automated current-world editions.</p>
+      </div>
+      <div class="live-list">
+        {liveEditions.map((edition) => (
+          <a href={`/times/edition/${edition.id}`}>
+            <strong>{formatDate(edition.coverageDate)}</strong>
+            <span>{edition.stats.stories} reports · {edition.stats.words.toLocaleString('en-GB')} words</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="year-section coverage" aria-labelledby="coverage-title">
+    <div class="section-label">
+      <span class="eyebrow">Provenance</span>
+      <h2 id="coverage-title">Coverage note</h2>
+    </div>
+    <p>
+      {coverageLabel}. Annual series are published by the World Bank, the Federal Reserve Bank of St.
+      Louis (FRED), the US Treasury, BLS, ECB, Eurostat and CoinGecko, as available in OTRA's snapshot of{' '}
+      {formatDate(history.snapshotGeneratedAt)}. Any comparison with another year is arithmetic on
+      published observations, not a causal claim.
+    </p>
+  </section>
+
+  <footer class="year-foot">
+    <a href="/times/archive">← All years</a>
+    <span>{previous ? <a href={`/times/archive/${previous.year}`}>{previous.year}</a> : null} · {next ? <a href={`/times/archive/${next.year}`}>{next.year}</a> : null}</span>
+    <a href="/times">Today's live edition →</a>
+  </footer>
+</Layout>
+
+<style>
+  .year-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.6875rem;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .year-nav a {
+    color: var(--accent);
+  }
+  .year-head {
+    padding: 30px 0;
+    border-bottom: 3px double var(--ink);
+  }
+  .year-title {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.6fr) minmax(0, 2fr);
+    gap: 34px;
+    align-items: start;
+    margin: 12px 0 18px;
+  }
+  .year-title h1 {
+    font-family: var(--serif);
+    font-size: clamp(4rem, 9vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    margin: 0;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .year-title h2 {
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    line-height: 1.05;
+    margin: 0 0 12px;
+  }
+  .year-title p {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .year-explain {
+    margin-top: 12px;
+  }
+  .retro-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.65;
+    border-left: 2px solid var(--accent);
+    padding-left: 12px;
+    max-width: 760px;
+    margin: 0;
+  }
+  .year-section {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.85fr) minmax(0, 2fr);
+    gap: 38px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-label h2 {
+    font-size: 1.8rem;
+    margin: 8px 0 8px;
+    line-height: 1.1;
+  }
+  .section-label p {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  thead th {
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--ink);
+  }
+  tbody th {
+    font-weight: 500;
+    max-width: 300px;
+  }
+  td.num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .region-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .region-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) 66px;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8125rem;
+  }
+  .region-name {
+    color: var(--ink);
+  }
+  .bar-track {
+    position: relative;
+    height: 16px;
+    background: linear-gradient(to right, transparent 49.6%, var(--line) 49.6%, var(--line) 50.4%, transparent 50.4%);
+  }
+  .bar {
+    position: absolute;
+    top: 3px;
+    height: 10px;
+  }
+  .bar.positive {
+    left: 50%;
+    background: #2f6b4f;
+  }
+  .bar.negative {
+    background: var(--accent);
+  }
+  .zero {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--muted);
+    opacity: 0.4;
+  }
+  .region-value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .year-chart {
+    margin: 0;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+  .year-chart figcaption {
+    font-size: 0.6875rem;
+    color: var(--muted);
+    line-height: 1.5;
+    padding-top: 4px;
+  }
+  .narrative-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 30px;
+  }
+  .narrative-grid article {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    margin-bottom: 20px;
+  }
+  .narrative-grid h3 {
+    font-size: 1.2rem;
+    margin: 0 0 8px;
+  }
+  .narrative-grid p {
+    font-family: var(--serif);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    margin: 0 0 10px;
+  }
+  .event-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .event-list a {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .event-list a:hover h3 {
+    color: var(--accent);
+  }
+  .event-type {
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .event-list h3 {
+    font-size: 1.3rem;
+    margin: 5px 0;
+  }
+  .event-list p {
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .event-meta {
+    font-size: 0.6875rem;
+    color: var(--muted);
+  }
+  .live-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .live-list a {
+    border-top: 1px solid var(--line);
+    padding: 10px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .live-list a:hover strong {
+    color: var(--accent);
+  }
+  .live-list strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+  }
+  .live-list span {
+    font-size: 0.6875rem;
+    color: var(--muted);
+  }
+  .coverage p {
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--muted);
+    margin: 0;
+  }
+  .year-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 0;
+    font-size: 0.75rem;
+  }
+  .year-foot a {
+    color: var(--accent);
+  }
+  @media (max-width: 900px) {
+    .year-title,
+    .year-section {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .narrative-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 700px) {
+    .year-title h1 {
+      font-size: 4.6rem;
+    }
+    .year-title h2 {
+      font-size: 1.9rem;
+    }
+    .region-row {
+      grid-template-columns: 110px minmax(0, 1fr) 58px;
+      font-size: 0.75rem;
+    }
+    .year-foot {
+      flex-wrap: wrap;
+    }
+  }
+</style>

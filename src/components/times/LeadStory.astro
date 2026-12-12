@@ -1,0 +1,268 @@
+---
+import Chart from '../charts/Chart.svelte';
+import TimesImage from './TimesImage.astro';
+import { formatDate, formatDateTime, type TimesStory } from '../../data/times';
+
+interface Props {
+  story: TimesStory;
+  /** Section pages already have an <h1>; keep their lead story at h2. */
+  heading?: 'h1' | 'h2';
+  /** The front page shows a summary and defers the full report to its page. */
+  compact?: boolean;
+}
+
+const { story, heading = 'h1', compact = false } = Astro.props;
+const href = `/times/story/${story.slug}`;
+const published = formatDateTime(story.publishedAt);
+const source = story.sources[0];
+const chart = !compact && story.chart && story.chart.points.length > 3 ? story.chart : null;
+const readTime = Math.max(2, Math.round(story.wordCount / 220));
+---
+
+<article class:list={['lead-story', { compact }]}>
+  {story.image && <TimesImage image={story.image} role="lead" loading="eager" />}
+
+  <div class="lead-copy">
+    <div class="story-kicker">
+      <span>{story.sectionTitle} · {story.region.replace(/-/g, ' ')}</span>
+      <span>{story.confidence === 'official' ? 'Official release' : story.type}</span>
+    </div>
+    {heading === 'h1' ? (
+      <h1><a href={href}>{story.headline}</a></h1>
+    ) : (
+      <h2 class="lead-heading"><a href={href}>{story.headline}</a></h2>
+    )}
+    {story.deck && story.deck.trim() !== story.headline.trim() && (
+      <p class="lead-deck">{story.deck}</p>
+    )}
+    {!compact && <p class="lead-lede">{story.paragraphs[0]}</p>}
+
+    <p class="lead-meta">
+      <span>{source?.name ?? 'OTRA News Desk'}</span>
+      <time datetime={story.publishedAt}>{published}</time>
+      {!compact && <span>{readTime} min read</span>}
+      {!compact && <span>{story.wordCount} words</span>}
+      <a class="read-on" href={href}>Read the full report →</a>
+    </p>
+
+    {!compact && (
+      <div class="lead-bottom">
+        <div>
+          <span class="label">Why it matters</span>
+          <p>{story.whyItMatters}</p>
+        </div>
+        <div>
+          <span class="label">The record</span>
+          <p>
+            Published {formatDate(story.publishedAt)}.{' '}
+            {source?.name ? `Lead source: ${source.name}.` : 'Source recorded.'}
+          </p>
+        </div>
+      </div>
+    )}
+  </div>
+
+  {chart && (
+    <figure class="lead-chart">
+      <div class="chart-label">
+        <span>Data Desk</span>
+        <span>{chart.unit} · last observation {formatDate(chart.latestDate)}</span>
+      </div>
+      <Chart
+        client:visible
+        height={250}
+        unit={chart.unit}
+        yTitle={chart.unit}
+        xTitle="Observation date"
+        series={[
+          {
+            name: chart.title,
+            data: chart.points.map((point) => [Date.parse(point.date), point.value]),
+            color: '#8b3147',
+          },
+        ]}
+        summary={`${chart.title}. ${chart.note ?? ''} Source: ${chart.source}. Latest observation ${chart.latestDate ?? 'unavailable'}.`}
+      />
+      <figcaption>
+        {chart.title} · Source: {chart.source}. OTRA published observations, not a live price feed.
+      </figcaption>
+    </figure>
+  )}
+</article>
+
+<style>
+  .lead-story {
+    padding: 0;
+    min-width: 0;
+  }
+  /* Compact lead: photograph beside the copy instead of above it, so the
+     lead keeps a picture and a full headline without eating half the page. */
+  .compact {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6.5fr);
+    gap: 0 18px;
+    align-items: start;
+  }
+  .compact :global(.editorial-image) {
+    margin: 0;
+  }
+  .lead-copy {
+    padding-top: 10px;
+  }
+  .compact .lead-copy {
+    padding-top: 0;
+  }
+  .story-kicker {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--accent);
+    font-size: 0.625rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    border-top: 1px solid var(--line);
+    padding-top: 7px;
+    margin-bottom: 8px;
+  }
+  .story-kicker span:last-child {
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: none;
+    white-space: nowrap;
+  }
+  h1,
+  .lead-heading {
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    margin: 0 0 9px;
+  }
+  .compact h1,
+  .compact .lead-heading {
+    font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  h1 a,
+  .lead-heading a {
+    color: var(--ink);
+  }
+  h1 a:hover,
+  .lead-heading a:hover {
+    color: var(--accent);
+  }
+  .lead-deck {
+    font-family: var(--serif);
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+    line-height: 1.4;
+    margin: 0 0 9px;
+    color: var(--ink);
+  }
+      .compact .lead-deck {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  .lead-summary {
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.55;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+  .lead-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    border-block: 1px solid var(--line);
+    padding: 7px 0;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.6875rem;
+  }
+  .read-on {
+    margin-left: auto;
+    color: var(--accent);
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  .lead-lede {
+    font-family: var(--serif);
+    font-size: 1.18rem;
+    line-height: 1.62;
+    margin: 16px 0 18px;
+  }
+  .lead-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(200px, 0.8fr);
+    gap: 28px;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .lead-bottom p {
+    font-family: var(--serif);
+    font-size: 1rem;
+    line-height: 1.58;
+    margin: 5px 0 0;
+    color: var(--ink);
+  }
+  .label {
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .lead-chart {
+    margin: 20px 0 0;
+    border-block: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  .chart-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.625rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding-bottom: 6px;
+  }
+  .lead-chart figcaption {
+    font-size: 0.6875rem;
+    color: var(--muted);
+    line-height: 1.5;
+    padding-top: 6px;
+  }
+  @media (max-width: 780px) {
+    h1,
+    .lead-heading,
+    .compact h1,
+    .compact .lead-heading {
+      font-size: clamp(1.9rem, 8vw, 2.7rem);
+      -webkit-line-clamp: unset;
+    }
+    .compact .lead-deck {
+      -webkit-line-clamp: unset;
+    }
+    .compact {
+      grid-template-columns: 1fr;
+    }
+    .compact .lead-copy {
+      padding-top: 8px;
+    }
+    .lead-bottom {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .read-on {
+      margin-left: 0;
+      flex-basis: 100%;
+    }
+  }
+</style>

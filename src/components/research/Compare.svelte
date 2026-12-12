@@ -14,6 +14,7 @@
     stdev,
     fmt,
     mean,
+    AS_OF,
   } from '../../calculations';
   import Chart from '../charts/Chart.svelte';
   import CausalGraph from '../history/CausalGraph.svelte';
@@ -27,7 +28,7 @@
   let window = 60;
   let norm = 'rebased';
   let start = '1929-01-01';
-  let end = '2025-06-30';
+  let end = AS_OF;
   function observations(points: Point[]) {
     return available(points, $context).filter((p) => p.date >= start && p.date <= end);
   }
@@ -123,7 +124,7 @@
     window = 60;
     norm = 'rebased';
     start = '1929-01-01';
-    end = '2025-06-30';
+    end = AS_OF;
   }
   onMount(() => {
     const q = new URLSearchParams(location.search);
@@ -150,8 +151,8 @@
   >
 </div>
 <div class="filters">
-  <label>From<input type="date" bind:value={start} min="1929-01-01" max="2025-06-30" /></label>
-  <label>To<input type="date" bind:value={end} min="1929-01-01" max="2025-06-30" /></label>
+  <label>From<input type="date" bind:value={start} min="1929-01-01" max={AS_OF} /></label>
+  <label>To<input type="date" bind:value={end} min="1929-01-01" max={AS_OF} /></label>
   <label
     >Metric family<select bind:value={metric}
       ><option value="level">{type === 'economy' ? 'Inflation' : 'Level'}</option><option value="returns"

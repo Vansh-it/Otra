@@ -339,6 +339,31 @@ def test_schema_version_is_recorded_in_meta(store: ObservationStore) -> None:
     assert store.verify_schema_version() is True
 
 
+def test_a_store_from_a_different_schema_version_is_refused(tmp_path: Path) -> None:
+    """Opening a foreign database must fail, never be silently relabelled."""
+    path = tmp_path / "otra.duckdb"
+    with ObservationStore(path) as store:
+        assert store.verify_schema_version() is True
+
+    # Simulate a database written by a build with a different schema.
+    with ObservationStore(path) as store:
+        store.conn.execute(
+            "UPDATE meta SET value = ? WHERE key = 'schema_version'",
+            [str(SCHEMA_VERSION + 99)],
+        )
+        assert store.verify_schema_version() is False
+
+    with pytest.raises(ValueError, match="schema_version"):
+        with ObservationStore(path) as reopened:
+            reopened.conn.execute("SELECT 1")
+
+    # A rejected open must not have rewritten the stored version either: the
+    # next open still sees the foreign value and still refuses.
+    with pytest.raises(ValueError, match="schema_version"):
+        with ObservationStore(path) as again:
+            again.conn.execute("SELECT 1")
+
+
 # --------------------------------------------------------------------------
 # Raw captures: immutable, atomic, integrity-checked
 # --------------------------------------------------------------------------

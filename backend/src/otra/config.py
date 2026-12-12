@@ -4,6 +4,15 @@ Every secret is read from the environment (optionally via a local ``.env`` file)
 No default value in this module is a usable credential. The application must start
 and run without any provider key: keys only gate the specific source that needs
 them.
+
+Architecture note
+-----------------
+OTRA is a **static frontend plus a data pipeline**: there is no HTTP service
+here, so there are deliberately no CORS, admin-token, admin-enabled or
+server-side read/admin rate-limit settings. Such settings would imply an API
+that does not exist. The only rate limiting in this codebase is the outbound
+provider pacing in :mod:`otra.http` (``http_host_min_interval_seconds``), and
+the only concurrency control is the pipeline lock in :mod:`otra.scheduling`.
 """
 
 from __future__ import annotations
@@ -37,6 +46,7 @@ class Settings(BaseSettings):
     otra_snapshot_dir: Path = BACKEND_ROOT / "snapshots"
     otra_raw_dir: Path = BACKEND_ROOT / "data" / "raw"
     otra_log_dir: Path = BACKEND_ROOT / "logs"
+    otra_backup_dir: Path = BACKEND_ROOT / "backups"
 
     # --- HTTP client --------------------------------------------------
     http_timeout_seconds: float = Field(default=20.0, ge=1.0, le=120.0)
@@ -44,6 +54,15 @@ class Settings(BaseSettings):
     http_backoff_seconds: float = Field(default=1.0, ge=0.0, le=30.0)
     http_max_bytes: int = Field(default=50_000_000, ge=1024, description="Hard cap on response size.")
     http_user_agent: str = "OTRA-Research/1.0 (+https://github.com/; contact via repository)"
+    http_host_min_interval_seconds: float = Field(
+        default=0.5,
+        ge=0.0,
+        le=60.0,
+        description=(
+            "Minimum gap between two requests to the same host, including retries. "
+            "Provider politeness pacing; 0 disables it. Different hosts are not coupled."
+        ),
+    )
 
     # --- outbound safety ---------------------------------------------
     allow_insecure_urls: bool = Field(
@@ -61,22 +80,6 @@ class Settings(BaseSettings):
     llm_base_url: str = ""
     llm_model: str = ""
 
-    # --- service security --------------------------------------------
-    otra_admin_token: str = Field(
-        default="",
-        description="Bearer token required for admin/refresh endpoints. Empty disables them.",
-    )
-
-    # --- rate limiting (requests per minute) --------------------------
-    rate_limit_read_rpm: int = Field(default=60, ge=1, le=10_000)
-    rate_limit_admin_rpm: int = Field(default=10, ge=1, le=1_000)
-
-    # --- CORS allowlist ------------------------------------------------
-    cors_origins: str = Field(default="http://localhost:4173,http://127.0.0.1:4173")
-
-    # --- pipeline -------------------------------------------------------
-    pipeline_lock_timeout_seconds: int = Field(default=5, ge=1, le=300)
-
     # --- validators -----------------------------------------------------
     @field_validator("otra_env")
     @classmethod
@@ -89,18 +92,6 @@ class Settings(BaseSettings):
     @property
     def is_production(self) -> bool:
         return self.otra_env == "production"
-
-    @property
-    def cors_origin_list(self) -> list[str]:
-        """Explicit allowlist. ``*`` is never produced."""
-        origins = [o.strip() for o in self.cors_origins.split(",") if o.strip()]
-        if any(o == "*" for o in origins):
-            raise ValueError("cors_origins must not contain '*'; list explicit origins")
-        return origins
-
-    @property
-    def admin_enabled(self) -> bool:
-        return bool(self.otra_admin_token)
 
     def configured_sources(self) -> dict[str, bool]:
         """Which optional provider credentials are present (names only, never values)."""

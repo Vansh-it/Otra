@@ -147,8 +147,18 @@ class WorldBankAdapter:
 
 
 def build_request_url(country: str, indicator: str, per_page: int = 200) -> str:
-    """Canonical World Bank request URL for one country/indicator pair."""
+    """Canonical World Bank request URL for one country/indicator pair.
+
+    The full documented history from 1960 to the current year is requested in a
+    single page. ``mrnev`` (most-recent non-empty value) is deliberately **not**
+    used: it would collapse a 66-year indicator series to one point, which is
+    how every World Bank series used to ship with a single observation. The
+    World Bank returns newest-first; sorting is the store's job, never the
+    adapter's. ``per_page=200`` covers the whole 1960-present range in one
+    response (66 rows for these indicators), so no pagination is needed.
+    """
     from urllib.parse import urlencode
 
     base = f"https://api.worldbank.org/v2/country/{country}/indicator/{indicator}"
-    return f"{base}?{urlencode({'format': 'json', 'per_page': per_page, 'mrnev': 1})}"
+    query = urlencode({"format": "json", "per_page": per_page, "date": f"1960:{date.today().year}"})
+    return f"{base}?{query}"

@@ -226,9 +226,16 @@ def build_hicp_url(
     geo: str,
     coicop: str = "CP00",
     unit: str = "RCH_A",
-    last_time_periods: int = 24,
+    last_time_periods: int = 360,
 ) -> str:
-    """Canonical Eurostat HICP annual-rate-of-change URL."""
+    """Canonical Eurostat HICP annual-rate-of-change URL.
+
+    ``last_time_periods=360`` asks for the newest 360 monthly periods - thirty
+    years of history, since the dataset starts in 1997-01. This is a *depth*
+    choice only: Eurostat returns whatever its dissemination actually holds, so
+    a provider that has not published the current month simply ends earlier and
+    OTRA stores that honestly instead of back-filling it.
+    """
     from urllib.parse import urlencode
 
     base = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_manr"

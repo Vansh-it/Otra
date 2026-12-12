@@ -1,0 +1,325 @@
+---
+/**
+ * Primary navigation.
+ *
+ * The active section is derived from the URL rather than passed in per page,
+ * so nested routes (an article inside Times, an event inside World, a market
+ * inside Markets) keep their section marked without every page repeating it.
+ * Icons are inline Lucide geometry, matching the 24px/1.5-stroke set the rest
+ * of the header already uses; no icon dependency is added.
+ */
+
+interface NavItem {
+  label: string;
+  href: string;
+  slug: string;
+  /** First path segments that belong to this section. */
+  match: string[];
+  icon: string;
+  hint: string;
+}
+
+const ICONS: Record<string, string> = {
+  eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+  'chart-line':
+    '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/>',
+  landmark:
+    '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+  globe:
+    '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  newspaper:
+    '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
+  compare:
+    '<circle cx="5" cy="6" r="3"/><path d="M12 6h5a2 2 0 0 1 2 2v7"/><path d="m15 9-3-3 3-3"/><circle cx="19" cy="18" r="3"/><path d="M12 18H7a2 2 0 0 1-2-2V9"/><path d="m9 15 3 3-3 3"/>',
+  activity: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+  'book-open':
+    '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  flask:
+    '<path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/>',
+};
+
+const items: NavItem[] = [
+  {
+    label: 'Observatory',
+    href: '/',
+    slug: 'observatory',
+    match: [''],
+    icon: 'eye',
+    hint: 'Global intelligence overview',
+  },
+  {
+    label: 'Markets',
+    href: '/markets',
+    slug: 'markets',
+    match: ['markets'],
+    icon: 'chart-line',
+    hint: 'Financial markets',
+  },
+  {
+    label: 'Economies',
+    href: '/economies',
+    slug: 'economies',
+    match: ['economies'],
+    icon: 'landmark',
+    hint: 'Economic indicators',
+  },
+  {
+    label: 'World',
+    href: '/world',
+    slug: 'world',
+    match: ['world', 'history'],
+    icon: 'globe',
+    hint: 'Global developments and crisis dossiers',
+  },
+  {
+    label: 'Times',
+    href: '/times',
+    slug: 'times',
+    match: ['times'],
+    icon: 'newspaper',
+    hint: 'The OTRA Times',
+  },
+  {
+    label: 'Compare',
+    href: '/compare',
+    slug: 'compare',
+    match: ['compare'],
+    icon: 'compare',
+    hint: 'Comparisons',
+  },
+  {
+    label: 'Signals',
+    href: '/signals',
+    slug: 'signals',
+    match: ['signals'],
+    icon: 'activity',
+    hint: 'Financial signals',
+  },
+  {
+    label: 'Research',
+    href: '/research',
+    slug: 'research',
+    match: ['research'],
+    icon: 'book-open',
+    hint: 'Research workbench',
+  },
+  {
+    label: 'Labs',
+    href: '/labs',
+    slug: 'labs',
+    match: ['labs'],
+    icon: 'flask',
+    hint: 'Experimental tools',
+  },
+];
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const first = pathname === '/' ? '' : pathname.split('/')[1];
+const active = items.find((item) => item.match.includes(first))?.slug ?? '';
+---
+
+<nav id="primary-nav" class="nav-row wrap" aria-label="Primary navigation">
+  <ul class="nav-list">
+    {
+      items.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={['nav-link', { active: item.slug === active }]}
+            aria-current={item.slug === active ? 'page' : undefined}
+            data-section={item.slug}
+          >
+            <svg
+              class="nav-icon"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+              set:html={ICONS[item.icon]}
+            />
+            <span class="nav-label">{item.label}</span>
+            <span class="sr-only"> — {item.hint}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <a class="nav-secondary" href="/sources">
+    Sources <span aria-hidden="true">↗</span>
+  </a>
+</nav>
+
+<style>
+  .nav-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    min-height: 52px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-list {
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 auto;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 0;
+  }
+  .nav-list li {
+    display: flex;
+    align-items: stretch;
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 11px;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    border-radius: 2px;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .nav-icon {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    color: var(--muted);
+    transition: color 0.15s ease;
+  }
+  .nav-link:hover {
+    color: var(--ink);
+    background: var(--warm, #f6f1e7);
+  }
+  .nav-link:hover .nav-icon {
+    color: var(--ink);
+  }
+  .nav-link.active {
+    color: var(--accent);
+    font-weight: 600;
+    background: var(--warm, #f6f1e7);
+  }
+  .nav-link.active .nav-icon {
+    color: var(--accent);
+  }
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    inset-inline: 11px;
+    bottom: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+  .nav-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    padding: 0 2px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+  }
+  .nav-secondary:hover {
+    color: var(--accent);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 1280px) {
+    .nav-link {
+      gap: 7px;
+      padding: 0 8px;
+      font-size: 0.78125rem;
+    }
+    .nav-icon {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  /* Tablet: keep every label. The row scrolls inside its own box rather than
+     pushing the page wider than the viewport. */
+  @media (max-width: 1080px) {
+    .nav-row {
+      gap: 4px;
+    }
+    .nav-list {
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+    .nav-list::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-list li {
+      scroll-snap-align: start;
+    }
+    .nav-secondary {
+      padding-left: 8px;
+    }
+  }
+  /* Mobile: the header's menu control reveals the same nine sections as a
+     two-column card grid, with the active section clearly marked. */
+  @media (max-width: 720px) {
+    .nav-row {
+      display: none;
+      border-top: 0;
+      padding-bottom: 14px;
+    }
+    .nav-row.open {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding-top: 2px;
+      border-top: 1px solid var(--line);
+    }
+    .nav-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px;
+      overflow: visible;
+    }
+    .nav-link {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 9px;
+      gap: 10px;
+      font-size: 0.875rem;
+    }
+    .nav-link.active::after {
+      display: none;
+    }
+    .nav-link.active {
+      box-shadow: inset 2px 0 0 var(--accent);
+    }
+    .nav-secondary {
+      margin: 8px 0 0;
+      padding: 10px 9px;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

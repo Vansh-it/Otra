@@ -1,0 +1,2033 @@
+{
+  "schemaVersion": 1,
+  "note": "Curated OTRA historical dossiers. These are modern, sourced retrospectives, not newspapers published on the original dates. Each entry names the evidence base and distinguishes established facts from interpretation. Financial series are attached from OTRA's published snapshot where coverage exists.",
+  "events": [
+    {
+      "id": "gold-standard-boom",
+      "title": "The gold-standard boom before the Fed",
+      "start": "1900-03-14",
+      "end": "1906-12-31",
+      "region": "global",
+      "type": "monetary system",
+      "severity": "structural",
+      "healthCrisis": false,
+      "summary": "A long international expansion under the classical gold standard, powered by trade, railway investment, gold discoveries and unrestricted capital flows, ended with rising financial fragility.",
+      "background": "The world's major economies linked their currencies to gold at fixed parities. The United States had no central bank; clearing houses and private financiers supplied emergency liquidity. London remained the centre of global credit, while the United States was a fast-growing borrower and exporter.",
+      "timeline": [
+        {
+          "date": "1900-03-14",
+          "event": "The US Gold Standard Act formally places the dollar on the gold standard."
+        },
+        {
+          "date": "1901-05",
+          "event": "A speculative corner in Northern Pacific railway stock causes a sharp Wall Street panic."
+        },
+        {
+          "date": "1904-1905",
+          "event": "Japan and Russia finance the Russo-Japanese War with large international bond issues."
+        },
+        {
+          "date": "1906-04",
+          "event": "The San Francisco earthquake and fire create heavy insurance and reconstruction claims."
+        }
+      ],
+      "marketReaction": "Government bond yields in the core economies stayed low and capital moved freely across borders. Railway and industrial securities boomed, with sharp episodic reversals when credit tightened.",
+      "economicImpact": "Industrial output, trade and urban investment expanded across North America and Europe. Deficit countries had to defend gold parities with higher rates, so domestic activity was sensitive to external financing.",
+      "policyResponse": "There was no modern lender of last resort in the United States. The Treasury used its cash balances and private syndicates organised by J. P. Morgan to contain episodes of stress.",
+      "aftermath": "The boom exposed the fragility of a decentralised banking system. The severe Panic of 1907 led directly to the search for a permanent central bank.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "NBER Business Cycle Dating",
+          "url": "https://www.nber.org/research/business-cycle-dating"
+        },
+        {
+          "name": "Federal Reserve Bank of St. Louis (FRED)",
+          "url": "https://fred.stlouisfed.org/"
+        }
+      ],
+      "relatedSeries": [],
+      "relatedEvents": [
+        "panic-1907",
+        "fed-founding"
+      ]
+    },
+    {
+      "id": "panic-1907",
+      "title": "The Panic of 1907",
+      "start": "1907-10-14",
+      "end": "1907-11-04",
+      "region": "north-america",
+      "type": "banking",
+      "severity": "systemic",
+      "healthCrisis": false,
+      "summary": "A failed attempt to corner United Copper stock exposed fragile trust in New York's trust companies and produced a nationwide run on deposits.",
+      "background": "The United States had no central bank. National banks held note-issuance privileges, while trust companies operated with thinner reserves and less supervision. A speculative attempt to corner United Copper collapsed in October 1907, and the associated banks and trusts became suspect.",
+      "timeline": [
+        {
+          "date": "1907-10-14",
+          "event": "United Copper's share price collapses; the brokerage behind the corner fails."
+        },
+        {
+          "date": "1907-10-21",
+          "event": "The Knickerbocker Trust Company suspends payments after depositors withdraw funds."
+        },
+        {
+          "date": "1907-10-23",
+          "event": "J. P. Morgan organises a private pool of liquidity to support surviving trusts."
+        },
+        {
+          "date": "1907-11-04",
+          "event": "The New York Clearing House issues loan certificates, easing settlement pressure."
+        }
+      ],
+      "marketReaction": "Equities fell sharply and interbank lending seized up. The absence of a lender of last resort meant private coordination had to substitute for public liquidity.",
+      "economicImpact": "Credit contraction contributed to a severe but relatively short recession in 1907-1908. The damage was concentrated in the trust sector and in firms dependent on short-term funding.",
+      "policyResponse": "Private rescues were followed by public inquiry. The episode is widely credited as a catalyst for the Federal Reserve Act of 1913, which created a central bank and a more elastic currency.",
+      "aftermath": "The panic demonstrated that liquidity support and supervisory boundaries are connected. It also showed that private coordination is difficult to scale and can concentrate influence.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/essays/panic-of-1907"
+        },
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        }
+      ],
+      "relatedSeries": [
+        "us.policy_rate",
+        "us.gdp_growth"
+      ],
+      "relatedEvents": [
+        "great-depression"
+      ]
+    },
+    {
+      "id": "fed-founding",
+      "title": "The Federal Reserve is created",
+      "start": "1908-05-30",
+      "end": "1913-12-23",
+      "region": "north-america",
+      "type": "policy",
+      "severity": "structural",
+      "healthCrisis": false,
+      "summary": "The Panic of 1907 triggered a five-year redesign of US finance, culminating in the Federal Reserve Act and a permanent central bank.",
+      "background": "US banking panics had repeatedly frozen deposits because reserves were scattered across thousands of independent banks. The Aldrich-Vreeland Act created emergency currency and a National Monetary Commission to study the problem.",
+      "timeline": [
+        {
+          "date": "1908-05-30",
+          "event": "The Aldrich-Vreeland Act authorises emergency banknote issuance and creates a monetary commission."
+        },
+        {
+          "date": "1912",
+          "event": "The Pujo Committee hearings document the concentration of financial power on Wall Street."
+        },
+        {
+          "date": "1913-12-23",
+          "event": "President Wilson signs the Federal Reserve Act, creating twelve regional Reserve Banks."
+        },
+        {
+          "date": "1914-11-16",
+          "event": "The Federal Reserve System begins operations."
+        }
+      ],
+      "marketReaction": "Uncertainty about the design of the new system weighed on bank stocks and bond markets. Once enacted, the prospect of a lender of last resort reduced the premium investors demanded for banking fragility.",
+      "economicImpact": "The new system introduced a national clearing mechanism, rediscounting and a more elastic currency. Its regional structure was a political compromise rather than an optimal design.",
+      "policyResponse": "The Federal Reserve Act combined public control with private Reserve Bank ownership. The same era brought the federal income tax through the Sixteenth Amendment, giving the federal government a new revenue base.",
+      "aftermath": "The Fed's early decades were marked by internal disputes and uneven crisis response, culminating in the policy failures of the Great Depression.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "US Department of the Treasury",
+          "url": "https://home.treasury.gov/about/history"
+        }
+      ],
+      "relatedSeries": [],
+      "relatedEvents": [
+        "panic-1907",
+        "great-depression"
+      ]
+    },
+    {
+      "id": "wwi-finance",
+      "title": "Financing the First World War",
+      "start": "1914-07-28",
+      "end": "1918-11-11",
+      "region": "global",
+      "type": "monetary system",
+      "severity": "high",
+      "healthCrisis": false,
+      "summary": "The First World War transformed government finance, shifting the world's financial centre toward the United States and embedding inflation and sovereign debt across Europe.",
+      "background": "Before 1914, global trade and payments ran through London on the gold standard. The outbreak of war closed markets, disrupted shipping and forced belligerents to mobilise industry and borrow on an unprecedented scale.",
+      "timeline": [
+        {
+          "date": "1914-07-31",
+          "event": "The London Stock Exchange closes and major exchanges impose emergency trading restrictions."
+        },
+        {
+          "date": "1915-05",
+          "event": "A German submarine sinks the Lusitania, sharpening US involvement in Atlantic finance and trade."
+        },
+        {
+          "date": "1917-04-06",
+          "event": "The United States declares war on Germany and begins large-scale war lending to the Allies."
+        },
+        {
+          "date": "1918-11-11",
+          "event": "The armistice ends fighting, leaving Europe with heavy external debt and damaged productive capacity."
+        }
+      ],
+      "marketReaction": "Belligerent governments issued large war loans and central banks financed them. Neutral and Allied currencies moved sharply, while commodity prices rose and exchange controls multiplied.",
+      "economicImpact": "War production expanded in the United States and Britain, but consumption was suppressed and inflation accelerated. Europe's external assets were sold, and the United States moved from net debtor to net creditor.",
+      "policyResponse": "Governments used bond campaigns, rationing, price controls and central-bank credit. The gold standard was suspended in practice by several belligerents.",
+      "aftermath": "The war left a legacy of reparations, inter-allied debt and monetary instability that shaped the 1920s and the Great Depression.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "NBER Business Cycle Dating",
+          "url": "https://www.nber.org/research/business-cycle-dating"
+        },
+        {
+          "name": "US Department of the Treasury",
+          "url": "https://home.treasury.gov/about/history"
+        }
+      ],
+      "relatedSeries": [],
+      "relatedEvents": [
+        "spanish-flu",
+        "postwar-slump",
+        "roaring-twenties"
+      ]
+    },
+    {
+      "id": "spanish-flu",
+      "title": "The 1918 influenza pandemic",
+      "start": "1918-02-01",
+      "end": "1920-03-31",
+      "region": "global",
+      "type": "public health",
+      "severity": "systemic",
+      "healthCrisis": true,
+      "summary": "A global influenza pandemic killed tens of millions and disrupted production, trade and public finance while the First World War was ending.",
+      "background": "The pandemic spread in several waves from 1918. Wartime movement, crowded barracks and limited medical capacity accelerated transmission. Public-health systems were far less developed than today and had no vaccines or antivirals.",
+      "timeline": [
+        {
+          "date": "1918-03",
+          "event": "The first wave is recorded in the United States and Europe."
+        },
+        {
+          "date": "1918-09",
+          "event": "A more lethal second wave spreads through military and civilian populations."
+        },
+        {
+          "date": "1918-11",
+          "event": "The armistice ends the war, but the pandemic continues."
+        },
+        {
+          "date": "1919-01",
+          "event": "A third wave appears in several countries."
+        }
+      ],
+      "marketReaction": "Equity markets were less continuously connected than today. Wartime controls, capital controls and exchange restrictions limited the transmission of asset prices.",
+      "economicImpact": "Labour supply was interrupted, consumption shifted and some industries closed. The economic effect was uneven: the pandemic depressed activity but also coincided with postwar reconstruction and inflation.",
+      "policyResponse": "Responses were local and improvised: quarantine, bans on gatherings, school closures and emergency hospital provision. Fiscal capacity was constrained by war debt.",
+      "aftermath": "The pandemic strengthened the case for international public-health coordination and contributed to the later formation of the World Health Organization.",
+      "sources": [
+        {
+          "name": "World Health Organization",
+          "url": "https://www.who.int/"
+        },
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        }
+      ],
+      "relatedSeries": [
+        "us.cpi_yoy",
+        "us.gdp_growth"
+      ],
+      "relatedEvents": [
+        "covid-crash",
+        "great-depression"
+      ]
+    },
+    {
+      "id": "postwar-slump",
+      "title": "The 1919-1921 inflation and deflation",
+      "start": "1919-01-01",
+      "end": "1921-12-31",
+      "region": "global",
+      "type": "inflation",
+      "severity": "high",
+      "healthCrisis": false,
+      "summary": "The end of wartime controls produced a brief inflation boom followed by a severe deflationary depression in the United States and Britain.",
+      "background": "Demobilisation released workers and pent-up demand at the same time. European production was disrupted, food and raw materials were scarce, and governments were dismantling price controls.",
+      "timeline": [
+        {
+          "date": "1919-06-28",
+          "event": "The Treaty of Versailles sets reparations and territorial terms, leaving unresolved debt questions."
+        },
+        {
+          "date": "1920-06",
+          "event": "US wholesale prices peak after a rapid postwar rise and begin a sharp fall."
+        },
+        {
+          "date": "1921-11",
+          "event": "US industrial production and farm incomes recover from the trough of the depression."
+        }
+      ],
+      "marketReaction": "Commodity and food prices first surged, then collapsed. Bondholders gained from deflation while farmers and indebted businesses faced falling revenues against fixed nominal debts.",
+      "economicImpact": "US output and employment fell sharply in 1920-21. Britain experienced prolonged unemployment in its export industries. The episode demonstrated how quickly wartime money growth could turn into deflation once credit contracted.",
+      "policyResponse": "The Federal Reserve raised discount rates to contain inflation and defend gold reserves, then eased as the slump deepened. Fiscal support was limited.",
+      "aftermath": "The depression was relatively short but politically consequential. It sharpened debates over reparations, debt forgiveness and central-bank independence.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "NBER Business Cycle Dating",
+          "url": "https://www.nber.org/research/business-cycle-dating"
+        },
+        {
+          "name": "Federal Reserve Bank of St. Louis (FRED)",
+          "url": "https://fred.stlouisfed.org/"
+        }
+      ],
+      "relatedSeries": [],
+      "relatedEvents": [
+        "wwi-finance",
+        "weimar-hyperinflation",
+        "roaring-twenties"
+      ]
+    },
+    {
+      "id": "weimar-hyperinflation",
+      "title": "Weimar Germany's hyperinflation",
+      "start": "1922-01-01",
+      "end": "1923-11-23",
+      "region": "europe",
+      "type": "inflation",
+      "severity": "systemic",
+      "healthCrisis": false,
+      "summary": "Reparations, fiscal deficits and the Ruhr occupation drove German money growth into hyperinflation, destroying savings before the Rentenmark stabilised the currency.",
+      "background": "Germany financed large wartime and postwar deficits by printing money. The Versailles settlement imposed reparations, and the government resisted tax increases and spending cuts that would have made the burden explicit.",
+      "timeline": [
+        {
+          "date": "1922-07",
+          "event": "Germany requests a moratorium on reparations payments as the mark depreciates rapidly."
+        },
+        {
+          "date": "1923-01-11",
+          "event": "French and Belgian troops occupy the Ruhr after Germany defaults on coal deliveries."
+        },
+        {
+          "date": "1923-11-15",
+          "event": "The Rentenmark is introduced at a fixed ratio to the old currency, backed by a mortgage on land and industry."
+        },
+        {
+          "date": "1923-11-23",
+          "event": "The Reichsbank stops discounting government paper, ending the hyperinflation."
+        }
+      ],
+      "marketReaction": "The mark collapsed, prices were repriced daily, and money velocity rose as households spent before the currency lost more value. Foreign exchange and real assets became stores of value.",
+      "economicImpact": "Real wages and output fell, although unemployment was initially masked by short-time work and the chaos of the Ruhr conflict. Savers and creditors were wiped out while debtors gained.",
+      "policyResponse": "The currency reform combined a new unit, strict limits on central-bank lending and a balanced budget. The Dawes Plan in 1924 restructured reparations and supported the stabilisation.",
+      "aftermath": "Hyperinflation embittered German politics and destroyed confidence in the Weimar Republic. It shaped later central-bank doctrine on fiscal dominance.",
+      "sources": [
+        {
+          "name": "Deutsche Bundesbank",
+          "url": "https://www.bundesbank.de/en"
+        },
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "NBER Business Cycle Dating",
+          "url": "https://www.nber.org/research/business-cycle-dating"
+        }
+      ],
+      "relatedSeries": [],
+      "relatedEvents": [
+        "postwar-slump",
+        "roaring-twenties",
+        "great-depression"
+      ]
+    },
+    {
+      "id": "roaring-twenties",
+      "title": "The credit-financed 1920s expansion",
+      "start": "1924-01-01",
+      "end": "1928-12-31",
+      "region": "global",
+      "type": "financial",
+      "severity": "structural",
+      "healthCrisis": false,
+      "summary": "The Dawes Plan, US lending and a productivity boom produced rapid growth and rising asset prices, while fixed exchange rates and credit excess built the conditions for the 1929 crash.",
+      "background": "After the 1920-21 depression, the United States enjoyed mass-production gains, electrification, radio and automobile diffusion. European economies stabilised with international loans and a return to gold.",
+      "timeline": [
+        {
+          "date": "1924-08",
+          "event": "The Dawes Plan restructures German reparations and opens the door to US capital flows."
+        },
+        {
+          "date": "1925-04-28",
+          "event": "Britain returns to the gold standard at the pre-war parity, straining its export industries."
+        },
+        {
+          "date": "1926",
+          "event": "The Florida land boom collapses as speculative financing dries up."
+        },
+        {
+          "date": "1927-1928",
+          "event": "The Federal Reserve eases in 1927 and then tightens in 1928-29 as stock-market credit expands."
+        }
+      ],
+      "marketReaction": "US equities rose strongly, led by new industries and investment trusts. Brokerage loans financed margin purchases, and European borrowers became dependent on continued US lending.",
+      "economicImpact": "US industrial output and consumption grew, but agriculture remained depressed. Germany's recovery relied on short-term foreign loans, making it vulnerable to a sudden stop.",
+      "policyResponse": "The Fed balanced domestic credit conditions with the gold standard. It had limited tools and no clear mandate to lean against asset bubbles.",
+      "aftermath": "The 1928-29 tightening and the collapse of capital flows exposed the fragility of the gold-exchange system. The stock-market crash in 1929 began a much deeper contraction.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "NBER Business Cycle Dating",
+          "url": "https://www.nber.org/research/business-cycle-dating"
+        },
+        {
+          "name": "Federal Reserve Bank of St. Louis (FRED)",
+          "url": "https://fred.stlouisfed.org/"
+        }
+      ],
+      "relatedSeries": [],
+      "relatedEvents": [
+        "weimar-hyperinflation",
+        "great-depression"
+      ]
+    },
+    {
+      "id": "great-depression",
+      "title": "The Great Depression",
+      "start": "1929-10-24",
+      "end": "1933-03-09",
+      "region": "north-america",
+      "type": "financial",
+      "severity": "systemic",
+      "healthCrisis": false,
+      "summary": "A market collapse became a prolonged banking and economic crisis, with output and employment falling for years.",
+      "background": "Equity valuations had risen through the 1920s, often financed with borrowed money. The banking system was fragmented, deposits were not generally insured, and the gold standard constrained monetary responses.",
+      "timeline": [
+        {
+          "date": "1929-10-24",
+          "event": "Heavy selling begins on Wall Street; the market falls sharply over successive sessions."
+        },
+        {
+          "date": "1930-12",
+          "event": "A wave of bank failures in the United States intensifies deposit withdrawals."
+        },
+        {
+          "date": "1931-09",
+          "event": "The United Kingdom leaves the gold standard, spreading currency and banking stress."
+        },
+        {
+          "date": "1933-03",
+          "event": "A national bank holiday closes banks while emergency legislation is prepared."
+        }
+      ],
+      "marketReaction": "Equity prices fell by roughly 80% from their 1929 peak by mid-1932. Credit markets contracted, and deflation raised real debt burdens.",
+      "economicImpact": "Industrial production and prices collapsed. United States unemployment reached roughly one quarter of the labour force by 1933. World trade contracted sharply.",
+      "policyResponse": "Early responses were cautious. The New Deal introduced deposit insurance, securities regulation, public works and social insurance. Monetary policy was gradually reoriented toward reflation.",
+      "aftermath": "The depression reshaped macroeconomic policy, financial supervision and the political legitimacy of stabilisation. It remains the reference case for the cost of allowing a banking crisis to run unchecked.",
+      "sources": [
+        {
+          "name": "Federal Reserve History — Great Depression",
+          "url": "https://www.federalreservehistory.org/essays/great-depression"
+        },
+        {
+          "name": "Federal Reserve History — Stock Market Crash of 1929",
+          "url": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+        }
+      ],
+      "relatedSeries": [
+        "us.unemployment",
+        "us.cpi_yoy",
+        "us.gdp_growth",
+        "us.policy_rate"
+      ],
+      "relatedEvents": [
+        "panic-1907",
+        "global-financial-crisis",
+        "covid-crash"
+      ]
+    },
+    {
+      "id": "new-deal",
+      "title": "The New Deal and banking reform",
+      "start": "1934-01-01",
+      "end": "1939-12-31",
+      "region": "north-america",
+      "type": "policy",
+      "severity": "structural",
+      "healthCrisis": false,
+      "summary": "After the banking collapse, the Roosevelt administration built deposit insurance, securities regulation and social insurance, changing the US financial system's permanent architecture.",
+      "background": "The Great Depression had destroyed a large share of US banks and left output and employment far below trend. The first New Deal focused on emergency relief and industrial codes; the second wave built lasting institutions.",
+      "timeline": [
+        {
+          "date": "1933-03-06",
+          "event": "A national bank holiday closes insolvent institutions and reopens sound banks under supervision."
+        },
+        {
+          "date": "1933-06-16",
+          "event": "The Glass-Steagall Act separates commercial and investment banking and creates federal deposit insurance."
+        },
+        {
+          "date": "1934-06-06",
+          "event": "The Securities Exchange Act creates the SEC and federal regulation of securities markets."
+        },
+        {
+          "date": "1935-08-14",
+          "event": "The Social Security Act establishes old-age pensions and unemployment insurance."
+        },
+        {
+          "date": "1937-1938",
+          "event": "A premature fiscal and monetary tightening contributes to a sharp recession within the depression."
+        }
+      ],
+      "marketReaction": "Bank failures slowed after deposit insurance. Equity markets recovered in stages but remained wary of regulatory and tax changes. Government bond yields stayed low.",
+      "economicImpact": "Output and employment recovered substantially from the 1933 trough, but the 1937-38 recession showed the recovery was incomplete. The New Deal changed income support and financial regulation without restoring full employment on its own.",
+      "policyResponse": "The federal government took a much larger role in deposit insurance, securities disclosure, labour relations, housing finance and old-age security. The Fed gained new powers but remained subordinate to Treasury wartime financing.",
+      "aftermath": "The institutional framework survived the war and shaped post-1945 finance. Deposit insurance and securities registration became permanent features of the US system.",
+      "sources": [
+        {
+          "name": "Franklin D. Roosevelt Presidential Library",
+          "url": "https://www.fdrlibrary.org/new-deal"
+        },
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "NBER Business Cycle Dating",
+          "url": "https://www.nber.org/research/business-cycle-dating"
+        }
+      ],
+      "relatedSeries": [],
+      "relatedEvents": [
+        "great-depression",
+        "wwii-finance"
+      ]
+    },
+    {
+      "id": "wwii-finance",
+      "title": "Financing the Second World War",
+      "start": "1940-01-01",
+      "end": "1945-09-02",
+      "region": "global",
+      "type": "policy",
+      "severity": "systemic",
+      "healthCrisis": false,
+      "summary": "Total war mobilised industry, imposed controls and created the fiscal and monetary arrangements, including Bretton Woods, that governed the postwar economy.",
+      "background": "The United States moved from neutral supplier to arsenal of democracy. Lend-Lease, war production and mass conscription transformed output, employment and the federal budget.",
+      "timeline": [
+        {
+          "date": "1941-03-11",
+          "event": "The Lend-Lease Act allows the United States to supply allies without immediate payment."
+        },
+        {
+          "date": "1941-12-07",
+          "event": "Pearl Harbor brings the United States into the war and accelerates industrial mobilisation."
+        },
+        {
+          "date": "1944-07-01",
+          "event": "The Bretton Woods conference creates the IMF and the World Bank."
+        },
+        {
+          "date": "1945-08-14",
+          "event": "Japan surrenders, leaving the Allies to manage demobilisation and reconstruction."
+        }
+      ],
+      "marketReaction": "Government bond yields were pegged to support cheap war finance. Rationing and price controls suppressed measured inflation, while black markets and shortages emerged.",
+      "economicImpact": "US industrial capacity expanded enormously and unemployment fell to very low levels. Europe and Asia suffered capital destruction, displacement and food shortages.",
+      "policyResponse": "Governments used war bonds, excess-profits taxes, rationing, allocation and direct controls. The Fed cooperated with Treasury financing rather than setting an independent inflation target.",
+      "aftermath": "Wartime debt and controls shaped the transition to peace. Bretton Woods established a dollar-centred monetary order and institutions for reconstruction and balance-of-payments support.",
+      "sources": [
+        {
+          "name": "US Department of the Treasury",
+          "url": "https://home.treasury.gov/about/history"
+        },
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/en/About/history"
+        }
+      ],
+      "relatedSeries": [],
+      "relatedEvents": [
+        "bretton-woods",
+        "postwar-reconstruction",
+        "marshall-plan-boom"
+      ]
+    },
+    {
+      "id": "bretton-woods",
+      "title": "The Bretton Woods agreement",
+      "start": "1944-07-01",
+      "end": "1944-07-22",
+      "region": "global",
+      "type": "monetary system",
+      "severity": "structural",
+      "healthCrisis": false,
+      "summary": "Allied nations agreed on a postwar monetary order of pegged exchange rates, the US dollar as the reserve anchor and new institutions for reconstruction and balance-of-payments support.",
+      "background": "The interwar period had seen competitive devaluations, capital controls and trade disintegration. Planning for the postwar order began during the war, led by John Maynard Keynes and Harry Dexter White.",
+      "timeline": [
+        {
+          "date": "1944-07-01",
+          "event": "Delegates from 44 nations meet at Bretton Woods, New Hampshire."
+        },
+        {
+          "date": "1944-07-22",
+          "event": "Articles of agreement are signed for the International Monetary Fund and the International Bank for Reconstruction and Development."
+        },
+        {
+          "date": "1946-03",
+          "event": "The IMF begins operations."
+        },
+        {
+          "date": "1971-08",
+          "event": "The United States suspends dollar convertibility into gold, ending the system's original anchor."
+        }
+      ],
+      "marketReaction": "Exchange rates became more predictable for two decades, supporting trade and cross-border investment. Capital controls limited speculative flows.",
+      "economicImpact": "The arrangement contributed to postwar trade expansion and lower exchange-rate uncertainty, though persistent imbalances eventually strained the peg structure.",
+      "policyResponse": "Member countries retained domestic policy autonomy but accepted rules for parity changes and received short-term financing from the IMF.",
+      "aftermath": "The institutions survived the collapse of the par value system. The IMF and World Bank became central to crisis lending and development finance.",
+      "sources": [
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/"
+        },
+        {
+          "name": "World Bank",
+          "url": "https://www.worldbank.org/"
+        }
+      ],
+      "relatedSeries": [
+        "us.cpi_yoy",
+        "us.gdp_growth"
+      ],
+      "relatedEvents": [
+        "nixon-shock",
+        "great-inflation"
+      ]
+    },
+    {
+      "id": "postwar-reconstruction",
+      "title": "The difficult peace, 1946-1947",
+      "start": "1946-01-01",
+      "end": "1947-12-31",
+      "region": "europe",
+      "type": "policy",
+      "severity": "structural",
+      "healthCrisis": false,
+      "summary": "Demobilisation, inflation, dollar shortages and the emerging Cold War turned reconstruction into an urgent political and financial problem.",
+      "background": "Europe and Japan faced destroyed housing and transport, displaced populations and exhausted reserves. The United States held most of the world's gold and productive capacity.",
+      "timeline": [
+        {
+          "date": "1946-07-15",
+          "event": "The United States grants Britain a large postwar loan, with convertibility conditions attached."
+        },
+        {
+          "date": "1946-09",
+          "event": "The British loan becomes convertible, triggering a rapid drain on reserves before convertibility is suspended."
+        },
+        {
+          "date": "1947-03-12",
+          "event": "The Truman Doctrine commits the United States to containing communism, beginning with Greece and Turkey."
+        },
+        {
+          "date": "1947-06-05",
+          "event": "Secretary of State George Marshall proposes a European recovery programme."
+        }
+      ],
+      "marketReaction": "European currencies were scarce and frequently controlled. Dollar shortages constrained imports, while inflation eroded wages and savings in several countries.",
+      "economicImpact": "US output fell from wartime peaks but remained high. European industrial production recovered slowly, hampered by coal shortages, transport damage and financing gaps.",
+      "policyResponse": "The United States combined loans, grants and military aid with pressure for European coordination. The Marshall Plan was designed to fill the dollar gap and encourage integration.",
+      "aftermath": "The reconstruction period set the institutional basis for the postwar boom: fixed but adjustable exchange rates, trade liberalisation and US security guarantees.",
+      "sources": [
+        {
+          "name": "US Office of the Historian",
+          "url": "https://history.state.gov/milestones/1945-1952/marshall-plan"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/en/About/history"
+        },
+        {
+          "name": "World Bank",
+          "url": "https://www.worldbank.org/en/about/history"
+        },
+        {
+          "name": "US Department of the Treasury",
+          "url": "https://home.treasury.gov/about/history"
+        }
+      ],
+      "relatedSeries": [],
+      "relatedEvents": [
+        "wwii-finance",
+        "bretton-woods",
+        "marshall-plan-boom"
+      ]
+    },
+    {
+      "id": "marshall-plan-boom",
+      "title": "The Marshall Plan and the long postwar boom",
+      "start": "1948-04-03",
+      "end": "1959-12-31",
+      "region": "europe",
+      "type": "policy",
+      "severity": "structural",
+      "healthCrisis": false,
+      "summary": "US aid, European coordination, trade liberalisation and cheap energy underpinned a sustained reconstruction boom across Western Europe and Japan.",
+      "background": "The Marshall Plan provided grants and technical assistance while requiring recipients to coordinate. The Korean War added a commodity and defence demand shock, and the European Payments Union eased intra-European settlement.",
+      "timeline": [
+        {
+          "date": "1948-04-03",
+          "event": "President Truman signs the Economic Cooperation Act, launching the Marshall Plan."
+        },
+        {
+          "date": "1949-04",
+          "event": "The North Atlantic Treaty is signed, embedding economic recovery in a security alliance."
+        },
+        {
+          "date": "1950-06",
+          "event": "The Korean War begins, driving a global commodity and defence-production boom."
+        },
+        {
+          "date": "1950-09",
+          "event": "The European Payments Union begins clearing intra-European trade imbalances."
+        },
+        {
+          "date": "1958-12",
+          "event": "European currencies restore external convertibility as reserves recover."
+        }
+      ],
+      "marketReaction": "European equity and bond markets recovered as reconstruction progressed. Commodity prices spiked during the Korean War, then eased. Exchange controls gradually loosened.",
+      "economicImpact": "Western European industrial output, trade and productivity grew rapidly. Japan benefited from US procurement and industrial policy. The United States ran persistent balance-of-payments deficits that supplied dollars to the world.",
+      "policyResponse": "Aid was paired with fiscal stabilisation, investment coordination and trade liberalisation. Central banks managed fixed exchange rates with capital controls.",
+      "aftermath": "The boom created the conditions for the 1960s golden age but also for dollar overhang and the eventual breakdown of Bretton Woods.",
+      "sources": [
+        {
+          "name": "US Office of the Historian",
+          "url": "https://history.state.gov/milestones/1945-1952/marshall-plan"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/en/About/history"
+        },
+        {
+          "name": "World Bank",
+          "url": "https://www.worldbank.org/en/about/history"
+        },
+        {
+          "name": "Bank for International Settlements",
+          "url": "https://www.bis.org/about/history.htm"
+        }
+      ],
+      "relatedSeries": [],
+      "relatedEvents": [
+        "postwar-reconstruction",
+        "golden-age",
+        "nixon-shock"
+      ]
+    },
+    {
+      "id": "golden-age",
+      "title": "The Bretton Woods golden age",
+      "start": "1960-01-01",
+      "end": "1970-12-31",
+      "region": "global",
+      "type": "monetary system",
+      "severity": "structural",
+      "healthCrisis": false,
+      "summary": "Advanced economies combined rapid growth, low unemployment and expanding trade under fixed exchange rates, until inflation and dollar overhang undermined the system.",
+      "background": "Europe and Japan were catching up with US productivity. Cheap oil, liberalising trade and active demand management supported investment. The dollar was convertible into gold for foreign central banks.",
+      "timeline": [
+        {
+          "date": "1960-10",
+          "event": "A dollar crisis and gold outflow prompt international cooperation to defend the Bretton Woods parity."
+        },
+        {
+          "date": "1965",
+          "event": "US escalation in Vietnam and the Great Society expand spending without matching tax increases."
+        },
+        {
+          "date": "1968-03",
+          "event": "The London gold pool collapses, creating a two-tier gold market."
+        },
+        {
+          "date": "1969-1970",
+          "event": "US inflation rises and the dollar's fixed parity becomes increasingly difficult to defend."
+        }
+      ],
+      "marketReaction": "Equity markets enjoyed a long bull run. Bond yields rose late in the decade as inflation expectations increased. Gold and the dollar moved inversely as confidence in parity weakened.",
+      "economicImpact": "Output, trade and productivity grew strongly across advanced economies. Inflation was low early in the decade but accelerated in the late 1960s.",
+      "policyResponse": "Governments used fiscal and monetary demand management and capital controls. The United States supplied liquidity through balance-of-payments deficits, which eventually undermined confidence in the dollar.",
+      "aftermath": "The system ended with the Nixon shock in 1971. The decade's inflation momentum contributed to the stagflation of the 1970s.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/en/About/history"
+        },
+        {
+          "name": "World Bank",
+          "url": "https://www.worldbank.org/en/about/history"
+        },
+        {
+          "name": "Federal Reserve Bank of St. Louis (FRED)",
+          "url": "https://fred.stlouisfed.org/"
+        }
+      ],
+      "relatedSeries": [
+        "us.gdp_growth",
+        "us.cpi_yoy",
+        "us.policy_rate"
+      ],
+      "relatedEvents": [
+        "nixon-shock",
+        "oil-shock",
+        "stagflation-1970s"
+      ]
+    },
+    {
+      "id": "great-inflation",
+      "title": "The Great Inflation",
+      "start": "1965-01-01",
+      "end": "1982-12-31",
+      "region": "global",
+      "type": "inflation",
+      "severity": "systemic",
+      "healthCrisis": false,
+      "summary": "A sustained rise in inflation across advanced economies, driven by war spending, oil shocks, wage indexation and accommodative policy, ended only with the deep disinflation of the early 1980s.",
+      "background": "Postwar demand management initially delivered low inflation and strong growth. From the mid-1960s, US fiscal expansion during the Vietnam War and the Great Society, fixed exchange-rate strains and later oil shocks pushed price growth higher.",
+      "timeline": [
+        {
+          "date": "1965",
+          "event": "US defence and social spending increase without matching tax rises, adding demand pressure."
+        },
+        {
+          "date": "1971-08",
+          "event": "The Nixon shock ends dollar-gold convertibility and imposes temporary wage and price controls."
+        },
+        {
+          "date": "1973-10",
+          "event": "The oil embargo produces the first large oil-price shock."
+        },
+        {
+          "date": "1979-10",
+          "event": "The Federal Reserve adopts a restrictive disinflation policy under Paul Volcker."
+        },
+        {
+          "date": "1982",
+          "event": "US inflation falls sharply, but unemployment reaches a postwar high."
+        }
+      ],
+      "marketReaction": "Bond yields rose in stages and inflation expectations became embedded in pricing. Gold rallied strongly, equities de-rated and the dollar was volatile.",
+      "economicImpact": "Growth slowed and unemployment rose in successive recessions, while inflation remained elevated. Productivity growth weakened, and real wages stagnated for many workers.",
+      "policyResponse": "Governments alternated between stimulus, controls and guidelines. Central banks eventually accepted deep recessions to restore credibility, and explicit inflation targets spread later.",
+      "aftermath": "The disinflation lowered inflation but left high public debt and a lasting shift toward independent, credibility-focused central banking.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "Federal Reserve Bank of St. Louis (FRED)",
+          "url": "https://fred.stlouisfed.org/"
+        },
+        {
+          "name": "NBER Business Cycle Dating",
+          "url": "https://www.nber.org/research/business-cycle-dating"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/en/About/history"
+        }
+      ],
+      "relatedSeries": [
+        "us.gdp_growth",
+        "us.cpi_yoy",
+        "us.policy_rate",
+        "mkt.wti"
+      ],
+      "relatedEvents": [
+        "nixon-shock",
+        "oil-shock",
+        "volcker-shock",
+        "stagflation-1970s"
+      ]
+    },
+    {
+      "id": "nixon-shock",
+      "title": "The Nixon shock",
+      "start": "1971-08-15",
+      "end": "1973-03-01",
+      "region": "global",
+      "type": "monetary system",
+      "severity": "high",
+      "healthCrisis": false,
+      "summary": "The United States ended dollar convertibility into gold and imposed wage and price controls, dissolving the Bretton Woods par-value system.",
+      "background": "Inflation, fiscal pressure from the Vietnam War and a growing dollar overhang made the gold parity difficult to defend. Foreign central banks held claims on US gold that exceeded comfortable coverage.",
+      "timeline": [
+        {
+          "date": "1971-08-15",
+          "event": "President Nixon announces the suspension of dollar convertibility and a 90-day wage-price freeze."
+        },
+        {
+          "date": "1971-12",
+          "event": "The Smithsonian Agreement realigns major currencies without restoring durable parity."
+        },
+        {
+          "date": "1973-03",
+          "event": "Major currencies begin floating after a renewed dollar crisis."
+        }
+      ],
+      "marketReaction": "The dollar depreciated and inflation expectations rose. Currency markets moved from fixed parities to managed floating.",
+      "economicImpact": "The shift coincided with higher inflation and weaker productivity growth. Floating exchange rates absorbed some shocks but transmitted monetary differences through currency moves.",
+      "policyResponse": "Controls were temporary. Central banks adapted to floating rates and a more inflationary environment.",
+      "aftermath": "The episode marked the end of the gold-dollar link and the beginning of the modern fiat and floating-rate era.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/"
+        }
+      ],
+      "relatedSeries": [
+        "us.cpi_yoy",
+        "us.policy_rate",
+        "mkt.dxy"
+      ],
+      "relatedEvents": [
+        "bretton-woods",
+        "great-inflation",
+        "oil-shock"
+      ]
+    },
+    {
+      "id": "oil-shock",
+      "title": "The 1973 oil shock",
+      "start": "1973-10-17",
+      "end": "1974-03-18",
+      "region": "global",
+      "type": "commodity",
+      "severity": "high",
+      "healthCrisis": false,
+      "summary": "An oil embargo and production restrictions quadrupled crude prices and pushed energy dependence into the centre of macroeconomic policy.",
+      "background": "Oil demand had grown rapidly in industrial economies while supply was concentrated in a small group of producers. The Yom Kippur War prompted Arab producers to restrict supply to several countries.",
+      "timeline": [
+        {
+          "date": "1973-10-17",
+          "event": "Arab oil producers announce production cuts and an embargo on selected destinations."
+        },
+        {
+          "date": "1973-12",
+          "event": "OPEC raises the posted price of crude, multiplying the cost of imported oil."
+        },
+        {
+          "date": "1974-03",
+          "event": "The embargo is lifted, but prices remain far above pre-crisis levels."
+        }
+      ],
+      "marketReaction": "Equity markets fell and inflation expectations jumped. Energy-intensive sectors and oil-importing economies were repriced.",
+      "economicImpact": "Industrial economies experienced simultaneous inflation and weak growth. Household purchasing power fell and current-account balances shifted toward oil exporters.",
+      "policyResponse": "Governments introduced conservation measures and sought alternative supplies. Central banks faced an uncomfortable trade-off between inflation and output.",
+      "aftermath": "Energy security, strategic reserves and the macroeconomic treatment of supply shocks became permanent policy concerns.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "US Energy Information Administration",
+          "url": "https://www.eia.gov/"
+        }
+      ],
+      "relatedSeries": [
+        "mkt.wti",
+        "us.cpi_yoy",
+        "us.gdp_growth"
+      ],
+      "relatedEvents": [
+        "great-inflation",
+        "nixon-shock",
+        "inflation-cycle"
+      ]
+    },
+    {
+      "id": "stagflation-1970s",
+      "title": "Stagflation after the oil shocks",
+      "start": "1975-01-01",
+      "end": "1979-10-05",
+      "region": "global",
+      "type": "inflation",
+      "severity": "high",
+      "healthCrisis": false,
+      "summary": "Oil-price shocks, wage indexation and loose monetary policy produced a combination of weak growth and persistent inflation that unsettled postwar policy assumptions.",
+      "background": "The 1973 embargo had already quadrupled oil prices. Governments initially accommodated inflation to protect employment, while productivity growth slowed and budget deficits widened.",
+      "timeline": [
+        {
+          "date": "1975",
+          "event": "The deepest postwar US recession to that date ends, but inflation remains elevated."
+        },
+        {
+          "date": "1976-1977",
+          "event": "Inflation expectations become embedded in wage contracts and bond yields."
+        },
+        {
+          "date": "1979",
+          "event": "The Iranian revolution disrupts oil supply and sends crude prices sharply higher again."
+        },
+        {
+          "date": "1979-08",
+          "event": "Paul Volcker becomes Federal Reserve chair with a mandate to bring inflation down."
+        }
+      ],
+      "marketReaction": "Bond markets suffered as inflation eroded fixed returns. Gold rallied, the dollar weakened and equity valuations compressed. Commodity prices were volatile.",
+      "economicImpact": "Unemployment and inflation rose together, contradicting the simple trade-off many policymakers had assumed. Real incomes stagnated in several advanced economies.",
+      "policyResponse": "Governments tried wage and price guidelines, fiscal stimulus and monetary accommodation with limited success. The decisive change came with the Volcker shock and a shift to monetary targeting.",
+      "aftermath": "The disinflation of the early 1980s was painful but reset inflation expectations. It also produced a deep recession and sovereign-debt crises in emerging markets.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "Federal Reserve Bank of St. Louis (FRED)",
+          "url": "https://fred.stlouisfed.org/"
+        },
+        {
+          "name": "NBER Business Cycle Dating",
+          "url": "https://www.nber.org/research/business-cycle-dating"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/en/About/history"
+        }
+      ],
+      "relatedSeries": [
+        "us.gdp_growth",
+        "us.cpi_yoy",
+        "us.policy_rate",
+        "mkt.wti"
+      ],
+      "relatedEvents": [
+        "oil-shock",
+        "volcker-shock",
+        "latin-america-debt"
+      ]
+    },
+    {
+      "id": "volcker-shock",
+      "title": "The Volcker disinflation",
+      "start": "1979-10-06",
+      "end": "1982-11-30",
+      "region": "north-america",
+      "type": "policy",
+      "severity": "high",
+      "healthCrisis": false,
+      "summary": "The Federal Reserve changed its operating approach and accepted a deep recession to break persistent inflation.",
+      "background": "Inflation had remained high through the 1970s and expectations had adjusted upward. The Federal Reserve's credibility was weak after repeated episodes of accommodation.",
+      "timeline": [
+        {
+          "date": "1979-10-06",
+          "event": "The Federal Reserve announces a shift toward targeting monetary aggregates and allowing wider rate variability."
+        },
+        {
+          "date": "1980-03",
+          "event": "Emergency credit controls are introduced and then removed as activity contracts."
+        },
+        {
+          "date": "1981-1982",
+          "event": "Policy remains restrictive through a severe recession."
+        },
+        {
+          "date": "1982-08",
+          "event": "The Federal Reserve relaxes its monetary targeting as inflation falls."
+        }
+      ],
+      "marketReaction": "Short-term interest rates rose above 20% at times. Bond prices fell sharply and equity valuations compressed.",
+      "economicImpact": "Unemployment rose above 10% in the United States. Inflation fell substantially, but the transition cost was high.",
+      "policyResponse": "Restrictive monetary policy was maintained despite political pressure, establishing a precedent for central-bank independence in practice.",
+      "aftermath": "The disinflation anchored expectations and shaped the modern approach to inflation targeting.",
+      "sources": [
+        {
+          "name": "Federal Reserve History — Great Inflation",
+          "url": "https://www.federalreservehistory.org/essays/great-inflation"
+        },
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        }
+      ],
+      "relatedSeries": [
+        "us.policy_rate",
+        "us.cpi_yoy",
+        "us.unemployment"
+      ],
+      "relatedEvents": [
+        "great-inflation",
+        "oil-shock",
+        "inflation-cycle"
+      ]
+    },
+    {
+      "id": "latin-america-debt",
+      "title": "The Latin American debt crisis",
+      "start": "1982-08-12",
+      "end": "1989-12-31",
+      "region": "latin-america",
+      "type": "sovereign debt",
+      "severity": "systemic",
+      "healthCrisis": false,
+      "summary": "Rising global interest rates and falling commodity prices made dollar-denominated sovereign debt unmanageable across Latin America.",
+      "background": "Governments and firms had borrowed heavily in dollars during the 1970s, when real rates were low and commodity prices strong. Lending was often syndicated through international banks.",
+      "timeline": [
+        {
+          "date": "1982-08-12",
+          "event": "Mexico informs creditors it cannot service its debt."
+        },
+        {
+          "date": "1982-1983",
+          "event": "Other Latin American borrowers reschedule or default."
+        },
+        {
+          "date": "1985",
+          "event": "The Baker Plan proposes new lending in exchange for adjustment."
+        },
+        {
+          "date": "1989",
+          "event": "The Brady Plan introduces debt reduction through securitised restructurings."
+        }
+      ],
+      "marketReaction": "Sovereign spreads widened sharply and bank shares fell. New lending to the region effectively stopped.",
+      "economicImpact": "The 1980s became a lost decade for much of the region: investment fell, inflation rose and poverty increased.",
+      "policyResponse": "IMF programmes combined fiscal adjustment with external financing. Debt relief arrived only after a prolonged negotiation.",
+      "aftermath": "The crisis changed sovereign-debt restructuring and encouraged greater reserve accumulation and local-currency borrowing.",
+      "sources": [
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/"
+        },
+        {
+          "name": "World Bank",
+          "url": "https://www.worldbank.org/"
+        }
+      ],
+      "relatedSeries": [
+        "us.policy_rate",
+        "mkt.wti",
+        "mkt.dxy"
+      ],
+      "relatedEvents": [
+        "volcker-shock",
+        "asian-crisis",
+        "eurozone-debt"
+      ]
+    },
+    {
+      "id": "great-moderation",
+      "title": "The great moderation",
+      "start": "1983-01-01",
+      "end": "1996-12-31",
+      "region": "global",
+      "type": "monetary system",
+      "severity": "structural",
+      "healthCrisis": false,
+      "summary": "Disinflation, deregulation, globalisation and stronger central-bank credibility produced two decades of lower inflation and shallower recessions, alongside recurring asset bubbles.",
+      "background": "The Volcker disinflation broke the inflation spiral. Falling trade barriers, the collapse of communism and new supply chains expanded the global labour force and lowered goods prices.",
+      "timeline": [
+        {
+          "date": "1983",
+          "event": "US recovery begins from the Volcker recession as inflation falls sharply."
+        },
+        {
+          "date": "1987-10-19",
+          "event": "Black Monday wipes out a large share of global equity values in a single session."
+        },
+        {
+          "date": "1989-11-09",
+          "event": "The Berlin Wall falls, opening Eastern Europe to market integration."
+        },
+        {
+          "date": "1994-1995",
+          "event": "The Mexican peso crisis tests emerging-market capital flows and IMF crisis lending."
+        }
+      ],
+      "marketReaction": "Government bond yields trended lower as inflation fell. Equity markets experienced a long bull run interrupted by the 1987 crash. Capital flowed into emerging markets.",
+      "economicImpact": "Recessions became shorter and less frequent in advanced economies, but inequality and financial-sector profits rose. Japan's asset bubble and subsequent bust showed that stability could breed complacency.",
+      "policyResponse": "Central banks adopted explicit inflation targets or credible disinflation strategies. Financial deregulation and capital-account liberalisation spread, often ahead of supervision.",
+      "aftermath": "The period's confidence in stabilisation was shaken by the Asian crisis, the dot-com bust and eventually the global financial crisis.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/en/About/history"
+        },
+        {
+          "name": "World Bank",
+          "url": "https://www.worldbank.org/en/about/history"
+        },
+        {
+          "name": "Bank for International Settlements",
+          "url": "https://www.bis.org/about/history.htm"
+        }
+      ],
+      "relatedSeries": [
+        "us.gdp_growth",
+        "us.cpi_yoy",
+        "us.policy_rate"
+      ],
+      "relatedEvents": [
+        "volcker-shock",
+        "black-monday",
+        "japan-bubble",
+        "asian-crisis"
+      ]
+    },
+    {
+      "id": "black-monday",
+      "title": "Black Monday",
+      "start": "1987-10-19",
+      "end": "1987-12-31",
+      "region": "north-america",
+      "type": "financial",
+      "severity": "high",
+      "healthCrisis": false,
+      "summary": "A sudden global equity crash exposed the interaction between portfolio insurance, market liquidity and automated selling.",
+      "background": "Equity markets had risen strongly through 1987. Portfolio-insurance strategies were designed to sell as prices fell, and market-making capacity was limited relative to the flow of orders.",
+      "timeline": [
+        {
+          "date": "1987-10-19",
+          "event": "The Dow Jones Industrial Average falls about 22.6% in one session; global markets follow."
+        },
+        {
+          "date": "1987-10-20",
+          "event": "The Federal Reserve affirms liquidity support and markets stabilise."
+        },
+        {
+          "date": "1987-11",
+          "event": "Exchanges introduce circuit breakers and other trading halts."
+        }
+      ],
+      "marketReaction": "The one-day decline remains the largest percentage fall in the Dow. Liquidity vanished as selling pressure intensified.",
+      "economicImpact": "The real economy slowed modestly, but the crash did not produce a deep recession. Policy support and a strong underlying expansion limited the damage.",
+      "policyResponse": "The Federal Reserve cut rates and encouraged liquidity provision. Market-structure reforms followed.",
+      "aftermath": "Circuit breakers, risk controls and the study of liquidity became standard components of market infrastructure.",
+      "sources": [
+        {
+          "name": "Federal Reserve History — Black Monday",
+          "url": "https://www.federalreservehistory.org/essays/black-monday"
+        },
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        }
+      ],
+      "relatedSeries": [
+        "us.policy_rate",
+        "mkt.us10y",
+        "us.gdp_growth"
+      ],
+      "relatedEvents": [
+        "dot-com",
+        "global-financial-crisis"
+      ]
+    },
+    {
+      "id": "japan-bubble",
+      "title": "Japan's balance-sheet recession",
+      "start": "1989-12-29",
+      "end": "2003-04-30",
+      "region": "japan",
+      "type": "financial",
+      "severity": "systemic",
+      "healthCrisis": false,
+      "summary": "Equity and property prices reversed after a prolonged boom, leaving banks and firms to repair damaged balance sheets for more than a decade.",
+      "background": "Easy credit, financial liberalisation and cross-shareholdings supported a large asset boom. Property was widely used as collateral, linking land prices to bank capital.",
+      "timeline": [
+        {
+          "date": "1989-12-29",
+          "event": "The Nikkei 225 peaks and begins a prolonged decline."
+        },
+        {
+          "date": "1991",
+          "event": "Property prices start falling and bad loans become visible."
+        },
+        {
+          "date": "1997",
+          "event": "A major bank and securities firm fail, intensifying concern about the financial system."
+        },
+        {
+          "date": "1999",
+          "event": "The Bank of Japan introduces zero interest rates."
+        }
+      ],
+      "marketReaction": "Equity and land prices fell for years. Deflation became entrenched and nominal growth stagnated.",
+      "economicImpact": "Banks and firms used cash flow to repay debt rather than invest. Weak credit demand and falling prices reinforced each other.",
+      "policyResponse": "Rates fell to zero, fiscal stimulus was repeated and bank recapitalisation was delayed. Quantitative easing was introduced in the early 2000s.",
+      "aftermath": "The episode became the reference case for balance-sheet recessions and the limits of interest-rate policy when debt overhang persists.",
+      "sources": [
+        {
+          "name": "Bank of Japan",
+          "url": "https://www.boj.or.jp/en/"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/"
+        }
+      ],
+      "relatedSeries": [
+        "jp.gdp_growth",
+        "jp.inflation",
+        "jp.unemployment",
+        "us.policy_rate"
+      ],
+      "relatedEvents": [
+        "asian-crisis",
+        "global-financial-crisis",
+        "great-depression"
+      ]
+    },
+    {
+      "id": "asian-crisis",
+      "title": "The Asian financial crisis",
+      "start": "1997-07-02",
+      "end": "1998-12-31",
+      "region": "southeast-asia",
+      "type": "currency",
+      "severity": "systemic",
+      "healthCrisis": false,
+      "summary": "Currency, maturity and financing mismatches transmitted stress across East Asia after Thailand abandoned its exchange-rate peg.",
+      "background": "Several economies had pegged currencies to the dollar while borrowing short-term in foreign currency. Domestic banks and firms carried unhedged exposures, and capital inflows had grown rapidly.",
+      "timeline": [
+        {
+          "date": "1997-07-02",
+          "event": "Thailand allows the baht to float; the currency depreciates sharply."
+        },
+        {
+          "date": "1997-08",
+          "event": "Contagion reaches Indonesia, Malaysia and the Philippines."
+        },
+        {
+          "date": "1997-11",
+          "event": "South Korea requests IMF support."
+        },
+        {
+          "date": "1998",
+          "event": "Programmes combine financing with banking and corporate restructuring."
+        }
+      ],
+      "marketReaction": "Currencies and equity markets fell sharply. Dollar liabilities expanded when measured in local currency.",
+      "economicImpact": "Output contracted, unemployment rose and banking systems required restructuring. The social cost was severe.",
+      "policyResponse": "IMF-led programmes provided financing in exchange for fiscal and structural adjustment. Interest rates were raised temporarily to defend currencies.",
+      "aftermath": "Reserve accumulation, local-currency bond markets and currency-risk management became policy priorities across the region.",
+      "sources": [
+        {
+          "name": "Federal Reserve History — Asian Financial Crisis",
+          "url": "https://www.federalreservehistory.org/essays/asian-financial-crisis"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/"
+        }
+      ],
+      "relatedSeries": [
+        "ea.usd_per_eur",
+        "mkt.dxy",
+        "jp.gdp_growth"
+      ],
+      "relatedEvents": [
+        "latin-america-debt",
+        "japan-bubble",
+        "global-financial-crisis"
+      ]
+    },
+    {
+      "id": "russia-ltcm",
+      "title": "The Russia default and LTCM rescue",
+      "start": "1998-08-17",
+      "end": "1998-12-31",
+      "region": "global",
+      "type": "sovereign debt",
+      "severity": "high",
+      "healthCrisis": false,
+      "summary": "A Russian debt default and devaluation exposed leveraged positions at a large hedge fund and prompted a privately organised recapitalisation.",
+      "background": "Russia faced a widening fiscal deficit and falling reserves. Global investors had taken on significant leverage in convergence trades, including emerging-market debt and interest-rate spreads.",
+      "timeline": [
+        {
+          "date": "1998-08-17",
+          "event": "Russia devalues the rouble and defaults on domestic debt."
+        },
+        {
+          "date": "1998-09",
+          "event": "Long-Term Capital Management suffers large losses as spreads widen."
+        },
+        {
+          "date": "1998-09-23",
+          "event": "A consortium of banks recapitalises LTCM under Federal Reserve coordination."
+        },
+        {
+          "date": "1998-10",
+          "event": "The Federal Reserve cuts rates to ease market stress."
+        }
+      ],
+      "marketReaction": "Credit spreads widened dramatically and liquidity deteriorated. Correlations across apparently unrelated trades rose.",
+      "economicImpact": "Contagion to the real economy was limited, but the episode demonstrated how leverage can transmit shocks through the financial system.",
+      "policyResponse": "The Federal Reserve facilitated a private rescue rather than providing public capital, and eased policy as a precaution.",
+      "aftermath": "The episode became a case study in counterparty concentration, leverage and the difference between liquidity support and solvency support.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "Bank for International Settlements",
+          "url": "https://www.bis.org/"
+        }
+      ],
+      "relatedSeries": [
+        "mkt.us10y",
+        "us.policy_rate",
+        "mkt.dxy"
+      ],
+      "relatedEvents": [
+        "asian-crisis",
+        "global-financial-crisis"
+      ]
+    },
+    {
+      "id": "euro-launch",
+      "title": "The euro and the 1999 market peak",
+      "start": "1999-01-01",
+      "end": "1999-12-31",
+      "region": "europe",
+      "type": "monetary system",
+      "severity": "structural",
+      "healthCrisis": false,
+      "summary": "Eleven European countries fixed their currencies to the euro, the ECB took charge of monetary policy, and global equities reached the peak of the dot-com boom.",
+      "background": "The Maastricht Treaty set convergence criteria for monetary union. Banks and firms prepared for the changeover, while the Asian and Russian crises had already raised demand for safe assets.",
+      "timeline": [
+        {
+          "date": "1999-01-01",
+          "event": "The euro is introduced for accounting and wholesale payments in eleven member states."
+        },
+        {
+          "date": "1999-01-01",
+          "event": "The European Central Bank assumes responsibility for monetary policy in the euro area."
+        },
+        {
+          "date": "1999-03",
+          "event": "NATO intervention in Kosovo adds geopolitical risk to European markets."
+        },
+        {
+          "date": "1999-12",
+          "event": "The Nasdaq and European technology indices reach records at the height of the dot-com boom."
+        }
+      ],
+      "marketReaction": "The euro started weakly against the dollar. European equity markets rallied strongly with technology and telecom shares, while investors questioned the new currency's institutions.",
+      "economicImpact": "Monetary union removed intra-European exchange-rate risk but exposed divergent competitiveness and fiscal positions. The single policy rate could not fit every member equally.",
+      "policyResponse": "The ECB set a stability-oriented mandate. Member states retained fiscal policy but faced the Stability and Growth Pact's deficit limits.",
+      "aftermath": "The euro became a major reserve currency, but its design flaws surfaced in the 2010-12 sovereign-debt crisis. The 1999 equity peak preceded a sharp reversal.",
+      "sources": [
+        {
+          "name": "European Central Bank",
+          "url": "https://www.ecb.europa.eu/ecb/history/html/index.en.html"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/en/About/history"
+        },
+        {
+          "name": "Bank for International Settlements",
+          "url": "https://www.bis.org/about/history.htm"
+        }
+      ],
+      "relatedSeries": [],
+      "relatedEvents": [
+        "asian-crisis",
+        "dot-com",
+        "eurozone-debt"
+      ]
+    },
+    {
+      "id": "dot-com",
+      "title": "The dot-com reversal",
+      "start": "2000-03-10",
+      "end": "2002-10-09",
+      "region": "north-america",
+      "type": "financial",
+      "severity": "high",
+      "healthCrisis": false,
+      "summary": "Highly valued technology shares reversed as earnings expectations changed, and capital spending contracted across the sector.",
+      "background": "Internet adoption created genuine new businesses, but many companies lacked a credible path to profit. Equity valuations assumed rapid growth and abundant financing.",
+      "timeline": [
+        {
+          "date": "2000-03-10",
+          "event": "The Nasdaq Composite peaks after a rapid advance."
+        },
+        {
+          "date": "2000-2001",
+          "event": "Technology shares fall and financing for unprofitable firms disappears."
+        },
+        {
+          "date": "2001-09",
+          "event": "The September 11 attacks add a separate shock to activity and markets."
+        },
+        {
+          "date": "2002-10",
+          "event": "The Nasdaq reaches its trough, down roughly 78% from the peak."
+        }
+      ],
+      "marketReaction": "The Nasdaq fell roughly 78% peak-to-trough. Broad indices also declined, and volatility remained elevated.",
+      "economicImpact": "Business investment contracted and several firms failed. The recession was relatively mild, helped by monetary and fiscal easing.",
+      "policyResponse": "The Federal Reserve cut rates aggressively. Fiscal support and later security spending supported demand.",
+      "aftermath": "The episode separated technological adoption from valuation discipline and became a reference for concentrated equity risk.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "US Securities and Exchange Commission",
+          "url": "https://www.sec.gov/"
+        }
+      ],
+      "relatedSeries": [
+        "us.policy_rate",
+        "us.gdp_growth",
+        "us.unemployment"
+      ],
+      "relatedEvents": [
+        "black-monday",
+        "global-financial-crisis",
+        "inflation-cycle"
+      ]
+    },
+    {
+      "id": "china-wto-boom",
+      "title": "China's WTO accession and the global boom",
+      "start": "2003-01-01",
+      "end": "2006-12-31",
+      "region": "global",
+      "type": "financial",
+      "severity": "structural",
+      "healthCrisis": false,
+      "summary": "China's integration into world trade, low global interest rates and a commodity supercycle produced strong growth and large current-account imbalances.",
+      "background": "China joined the World Trade Organization in December 2001, accelerating export-led industrialisation. Global savings flowed into US assets, and commodity demand from China transformed resource exporters.",
+      "timeline": [
+        {
+          "date": "2001-12-11",
+          "event": "China formally joins the World Trade Organization."
+        },
+        {
+          "date": "2003-2006",
+          "event": "Chinese investment and exports grow rapidly, driving demand for oil, iron ore and copper."
+        },
+        {
+          "date": "2004-2005",
+          "event": "The Federal Reserve raises rates gradually as global imbalances widen."
+        },
+        {
+          "date": "2006",
+          "event": "US house prices peak and subprime lending grows, setting up the financial crisis."
+        }
+      ],
+      "marketReaction": "Commodity prices and resource currencies surged. Emerging-market equities outperformed, credit spreads narrowed and global bond yields stayed low despite tightening.",
+      "economicImpact": "World trade grew faster than output, lifting hundreds of millions out of poverty while pressuring manufacturing workers in advanced economies. China's saving surplus financed US deficits.",
+      "policyResponse": "China managed its exchange rate and capital account. The United States and Europe relied on consumption-led growth and light-touch financial regulation.",
+      "aftermath": "The boom ended with the global financial crisis. The imbalances and leverage built during the period shaped the subsequent recession and policy response.",
+      "sources": [
+        {
+          "name": "World Trade Organization",
+          "url": "https://www.wto.org/english/thewto_e/countries_e/china_e.htm"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/en/About/history"
+        },
+        {
+          "name": "World Bank",
+          "url": "https://www.worldbank.org/en/about/history"
+        },
+        {
+          "name": "Bank for International Settlements",
+          "url": "https://www.bis.org/about/history.htm"
+        }
+      ],
+      "relatedSeries": [
+        "cn.gdp_growth",
+        "us.gdp_growth",
+        "us.policy_rate",
+        "mkt.wti"
+      ],
+      "relatedEvents": [
+        "dot-com",
+        "global-financial-crisis"
+      ]
+    },
+    {
+      "id": "global-financial-crisis",
+      "title": "The global financial crisis",
+      "start": "2007-08-09",
+      "end": "2009-06-30",
+      "region": "global",
+      "type": "financial",
+      "severity": "systemic",
+      "healthCrisis": false,
+      "summary": "A housing credit problem became a global crisis of funding and trust, forcing unprecedented central-bank and fiscal intervention.",
+      "background": "Mortgage lending standards loosened during a housing boom. Loans were pooled into securities whose risk was difficult to assess, and short-term wholesale funding financed long-dated assets. Leverage was high across banks and shadow-banking entities.",
+      "timeline": [
+        {
+          "date": "2007-08-09",
+          "event": "BNP Paribas freezes withdrawals from funds exposed to US mortgage securities; interbank funding tightens."
+        },
+        {
+          "date": "2008-03",
+          "event": "Bear Stearns is rescued in a JPMorgan transaction supported by the Federal Reserve."
+        },
+        {
+          "date": "2008-09-15",
+          "event": "Lehman Brothers files for bankruptcy; money-market funds and global funding markets come under severe stress."
+        },
+        {
+          "date": "2008-10",
+          "event": "Governments announce bank recapitalisation and guarantee programmes."
+        },
+        {
+          "date": "2009-03",
+          "event": "Equity markets reach their trough; recovery begins amid policy support."
+        }
+      ],
+      "marketReaction": "Equity markets fell roughly 50-57% peak-to-trough in major indices. Credit spreads widened sharply and several funding markets stopped functioning.",
+      "economicImpact": "The United States and Europe experienced deep recessions. Unemployment rose, trade contracted and public debt increased substantially.",
+      "policyResponse": "Central banks cut rates to near zero and introduced large-scale asset purchases. Governments recapitalised banks, guaranteed liabilities and ran expansionary fiscal policy.",
+      "aftermath": "Bank capital and liquidity rules were tightened, resolution regimes were strengthened and central-bank balance sheets remained structurally larger.",
+      "sources": [
+        {
+          "name": "Federal Reserve History — Global Financial Crisis",
+          "url": "https://www.federalreservehistory.org/essays/global-financial-crisis"
+        },
+        {
+          "name": "Bank for International Settlements",
+          "url": "https://www.bis.org/"
+        }
+      ],
+      "relatedSeries": [
+        "us.unemployment",
+        "us.policy_rate",
+        "us.gdp_growth",
+        "mkt.us10y",
+        "mkt.dxy"
+      ],
+      "relatedEvents": [
+        "great-depression",
+        "eurozone-debt",
+        "banking-stress",
+        "covid-crash"
+      ]
+    },
+    {
+      "id": "eurozone-debt",
+      "title": "The eurozone debt crisis",
+      "start": "2010-05-02",
+      "end": "2012-09-06",
+      "region": "europe",
+      "type": "sovereign debt",
+      "severity": "systemic",
+      "healthCrisis": false,
+      "summary": "Bank and sovereign risk reinforced each other inside a monetary union without a common fiscal backstop.",
+      "background": "Several member states had persistent fiscal deficits and current-account gaps. Banks held large domestic sovereign exposures, and monetary union lacked a lender of last resort for governments.",
+      "timeline": [
+        {
+          "date": "2010-05-02",
+          "event": "Greece agrees an EU-IMF programme; sovereign spreads widen across the periphery."
+        },
+        {
+          "date": "2011-07",
+          "event": "Italy and Spain come under funding pressure as contagion spreads."
+        },
+        {
+          "date": "2011-12",
+          "event": "The ECB introduces longer-term refinancing operations to support bank funding."
+        },
+        {
+          "date": "2012-07-26",
+          "event": "Mario Draghi states the ECB will do whatever it takes to preserve the euro."
+        },
+        {
+          "date": "2012-09-06",
+          "event": "The ECB announces outright monetary transactions, conditional on programme participation."
+        }
+      ],
+      "marketReaction": "Peripheral sovereign yields rose sharply, bank funding costs increased and the euro depreciated. Spreads narrowed after the ECB's commitment.",
+      "economicImpact": "Programme countries experienced deep recessions, high unemployment and prolonged output losses.",
+      "policyResponse": "EU-IMF programmes, fiscal adjustment, bank recapitalisation and ECB liquidity support were combined with institutional reforms.",
+      "aftermath": "Banking union, the European Stability Mechanism and stronger fiscal rules changed the architecture, though the union's fiscal capacity remains limited.",
+      "sources": [
+        {
+          "name": "European Central Bank",
+          "url": "https://www.ecb.europa.eu/"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/"
+        }
+      ],
+      "relatedSeries": [
+        "ea.usd_per_eur",
+        "ea20.hicp_inflation",
+        "de.gdp_growth",
+        "de.unemployment"
+      ],
+      "relatedEvents": [
+        "global-financial-crisis",
+        "banking-stress",
+        "latin-america-debt"
+      ]
+    },
+    {
+      "id": "post-gfc-expansion",
+      "title": "The low-rate expansion after 2008",
+      "start": "2013-01-01",
+      "end": "2019-12-31",
+      "region": "global",
+      "type": "financial",
+      "severity": "structural",
+      "healthCrisis": false,
+      "summary": "Quantitative easing, near-zero rates and slow but persistent growth defined the post-crisis decade, with asset prices rising faster than wages and productivity.",
+      "background": "The eurozone crisis had eased after the ECB's 2012 pledge to do whatever it took. Advanced economies deleveraged slowly while central banks held rates near zero and bought bonds.",
+      "timeline": [
+        {
+          "date": "2013-05",
+          "event": "The Fed signals a taper of asset purchases, triggering a sharp rise in global bond yields."
+        },
+        {
+          "date": "2014-2016",
+          "event": "Oil prices collapse and the dollar rallies, pressuring emerging-market borrowers."
+        },
+        {
+          "date": "2015-12",
+          "event": "The Federal Reserve raises rates for the first time since 2006."
+        },
+        {
+          "date": "2018-2019",
+          "event": "US-China trade tensions escalate and global manufacturing slows."
+        }
+      ],
+      "marketReaction": "Equity markets rose strongly on low rates, with technology leaders dominating. Bond yields stayed unusually low, and volatility spikes were brief.",
+      "economicImpact": "Growth was positive but uneven. Employment recovered, yet productivity and wage growth were weak. Housing and equity wealth rose, widening distributional gaps.",
+      "policyResponse": "Central banks used forward guidance, asset purchases and negative rates in some jurisdictions. Fiscal policy was initially restrictive, then loosened late in the decade.",
+      "aftermath": "The expansion ended abruptly with the COVID-19 shock. Low rates and high public debt limited the room for a conventional response.",
+      "sources": [
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/en/About/history"
+        },
+        {
+          "name": "Bank for International Settlements",
+          "url": "https://www.bis.org/about/history.htm"
+        },
+        {
+          "name": "World Bank",
+          "url": "https://www.worldbank.org/en/about/history"
+        }
+      ],
+      "relatedSeries": [
+        "us.gdp_growth",
+        "us.cpi_yoy",
+        "us.policy_rate"
+      ],
+      "relatedEvents": [
+        "global-financial-crisis",
+        "eurozone-debt",
+        "covid-crash"
+      ]
+    },
+    {
+      "id": "covid-crash",
+      "title": "The COVID-19 pandemic shock",
+      "start": "2020-02-20",
+      "end": "2020-12-31",
+      "region": "global",
+      "type": "public health",
+      "severity": "systemic",
+      "healthCrisis": true,
+      "summary": "A public-health emergency interrupted activity and created a rush for liquidity, followed by an unusually rapid policy-supported recovery.",
+      "background": "A novel coronavirus spread globally in early 2020. Governments imposed restrictions on movement and contact, while households and firms abruptly changed spending and funding behaviour.",
+      "timeline": [
+        {
+          "date": "2020-02-20",
+          "event": "Global equity markets begin a rapid decline as infections spread beyond China."
+        },
+        {
+          "date": "2020-03-11",
+          "event": "The WHO declares a pandemic."
+        },
+        {
+          "date": "2020-03-15",
+          "event": "The Federal Reserve cuts rates to near zero and announces large-scale asset purchases."
+        },
+        {
+          "date": "2020-03-23",
+          "event": "Major central banks announce unprecedented liquidity facilities; markets begin to recover."
+        },
+        {
+          "date": "2020-04",
+          "event": "US unemployment spikes as lockdowns take effect."
+        }
+      ],
+      "marketReaction": "Equities fell roughly 34% in about a month, then recovered strongly. Government bond yields fell and corporate credit spreads widened before policy support compressed them.",
+      "economicImpact": "Activity contracted sharply in the second quarter of 2020. Employment, travel, hospitality and retail were hit hardest. Public debt and central-bank balance sheets expanded.",
+      "policyResponse": "Fiscal transfers, loan guarantees, liquidity facilities, rate cuts and asset purchases were deployed at exceptional scale and speed.",
+      "aftermath": "The recovery was uneven across sectors and countries. Supply-chain disruption and demand shifts contributed to the inflation episode that followed.",
+      "sources": [
+        {
+          "name": "World Health Organization — COVID-19",
+          "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+        },
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/"
+        }
+      ],
+      "relatedSeries": [
+        "us.unemployment",
+        "us.gdp_growth",
+        "us.m2_level",
+        "us.policy_rate",
+        "us.cpi_yoy"
+      ],
+      "relatedEvents": [
+        "spanish-flu",
+        "global-financial-crisis",
+        "inflation-cycle"
+      ]
+    },
+    {
+      "id": "reopening-boom",
+      "title": "The reopening boom and supply bottlenecks",
+      "start": "2021-01-01",
+      "end": "2021-12-31",
+      "region": "global",
+      "type": "inflation",
+      "severity": "high",
+      "healthCrisis": false,
+      "summary": "Vaccination campaigns and large fiscal transfers supported a rapid rebound, but supply chains, labour shortages and energy prices pushed inflation higher.",
+      "background": "The pandemic had suppressed services spending and disrupted production. Households accumulated savings, and governments deployed large transfers and business support.",
+      "timeline": [
+        {
+          "date": "2021-03-11",
+          "event": "The United States enacts a large pandemic relief package as vaccinations accelerate."
+        },
+        {
+          "date": "2021-06",
+          "event": "US consumer inflation rises well above the Federal Reserve's target."
+        },
+        {
+          "date": "2021-09",
+          "event": "European energy prices surge as gas stocks are low and demand recovers."
+        },
+        {
+          "date": "2021-12",
+          "event": "The Federal Reserve accelerates the taper of its asset purchases as inflation broadens."
+        }
+      ],
+      "marketReaction": "Equity markets rallied, commodity and shipping costs soared, and government bond yields rose from very low levels. Growth stocks remained expensive.",
+      "economicImpact": "Output recovered quickly in advanced economies but remained below pre-pandemic paths in many emerging markets. Goods demand outpaced logistics capacity, creating shortages and price pressure.",
+      "policyResponse": "Fiscal support remained large into 2021 while central banks kept policy accommodative, judging inflation likely to be transitory. Supply-side measures targeted ports, energy and semiconductors.",
+      "aftermath": "Inflation proved more persistent than expected, forcing rapid rate rises in 2022 and a sharp repricing of global assets.",
+      "sources": [
+        {
+          "name": "International Monetary Fund",
+          "url": "https://www.imf.org/en/About/history"
+        },
+        {
+          "name": "World Health Organization",
+          "url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019"
+        },
+        {
+          "name": "Federal Reserve History",
+          "url": "https://www.federalreservehistory.org/"
+        },
+        {
+          "name": "World Bank",
+          "url": "https://www.worldbank.org/en/about/history"
+        }
+      ],
+      "relatedSeries": [
+        "us.gdp_growth",
+        "us.cpi_yoy",
+        "us.policy_rate",
+        "mkt.wti"
+      ],
+      "relatedEvents": [
+        "covid-crash",
+        "inflation-cycle",
+        "banking-stress"
+      ]
+    },
+    {
+      "id": "inflation-cycle",
+      "title": "The 2022 inflation and rate reset",
+      "start": "2022-03-16",
+      "end": "2023-07-26",
+      "region": "global",
+      "type": "inflation",
+      "severity": "high",
+      "healthCrisis": false,
+      "summary": "Supply constraints and demand shifts met the fastest repricing of policy rates in a generation, changing the valuation of every long-duration asset.",
+      "background": "Pandemic-era demand support, supply-chain disruption, energy price increases and labour-market tightness combined to push inflation well above targets in many economies.",
+      "timeline": [
+        {
+          "date": "2021-2022",
+          "event": "Consumer inflation rises across advanced and emerging economies."
+        },
+        {
+          "date": "2022-03-16",
+          "event": "The Federal Reserve begins raising rates from near zero."
+        },
+        {
+          "date": "2022-06",
+          "event": "US consumer inflation reaches its cycle peak."
+        },
+        {
+          "date": "2023-07-26",
+          "event": "The Federal Reserve raises rates to the top of the cycle."
+        }
+      ],
+      "marketReaction": "Bond yields rose sharply, long-duration equities de-rated and the dollar strengthened. 2022 was a severe year for balanced portfolios.",
+      "economicImpact": "Financing costs rose for households, firms and governments. Housing activity slowed and bank funding conditions tightened.",
+      "policyResponse": "Central banks raised rates rapidly and reduced asset purchases. Fiscal support was withdrawn gradually.",
+      "aftermath": "Duration and liquidity risk returned to the centre of portfolio analysis. The tightening cycle contributed to the 2023 banking stress.",
+      "sources": [
+        {
+          "name": "Federal Reserve Board — Monetary policy",
+          "url": "https://www.federalreserve.gov/monetarypolicy.htm"
+        },
+        {
+          "name": "European Central Bank",
+          "url": "https://www.ecb.europa.eu/"
+        },
+        {
+          "name": "Bank for International Settlements",
+          "url": "https://www.bis.org/"
+        }
+      ],
+      "relatedSeries": [
+        "us.cpi_yoy",
+        "us.policy_rate",
+        "ea20.hicp_inflation",
+        "us.m2_level"
+      ],
+      "relatedEvents": [
+        "great-inflation",
+        "volcker-shock",
+        "oil-shock",
+        "banking-stress"
+      ]
+    },
+    {
+      "id": "banking-stress",
+      "title": "The 2023 banking stress",
+      "start": "2023-03-10",
+      "end": "2023-05-01",
+      "region": "north-america",
+      "type": "banking",
+      "severity": "high",
+      "healthCrisis": false,
+      "summary": "Unrealised asset losses and concentrated funding met rapid digital deposit withdrawals, exposing interest-rate and liquidity mismatches.",
+      "background": "Rapid rate increases reduced the market value of long-duration securities held by some banks. Deposits were concentrated among technology and venture clients, and information spread quickly through digital channels.",
+      "timeline": [
+        {
+          "date": "2023-03-10",
+          "event": "Silicon Valley Bank is closed by regulators after severe deposit outflows."
+        },
+        {
+          "date": "2023-03-12",
+          "event": "Signature Bank is closed; authorities guarantee uninsured deposits and create a new lending facility."
+        },
+        {
+          "date": "2023-03-19",
+          "event": "Credit Suisse is taken over by UBS in a Swiss government-brokered deal."
+        },
+        {
+          "date": "2023-05-01",
+          "event": "First Republic is resolved; stress begins to ease."
+        }
+      ],
+      "marketReaction": "Bank equities fell sharply and regional-bank funding costs rose. Government bond yields fell as investors reassessed the rate outlook.",
+      "economicImpact": "Banks tightened lending standards, contributing to weaker credit growth and investment. The immediate systemic contagion was contained.",
+      "policyResponse": "Deposit guarantees, a new Federal Reserve lending facility and a forced merger in Switzerland addressed liquidity and confidence.",
+      "aftermath": "Deposit concentration, duration management and liquidity risk returned to supervisory focus.",
+      "sources": [
+        {
+          "name": "Federal Reserve Board",
+          "url": "https://www.federalreserve.gov/"
+        },
+        {
+          "name": "Bank for International Settlements",
+          "url": "https://www.bis.org/"
+        },
+        {
+          "name": "European Central Bank",
+          "url": "https://www.ecb.europa.eu/"
+        }
+      ],
+      "relatedSeries": [
+        "us.policy_rate",
+        "us.unemployment",
+        "mkt.us10y",
+        "us.credit_to_gdp"
+      ],
+      "relatedEvents": [
+        "global-financial-crisis",
+        "eurozone-debt",
+        "inflation-cycle"
+      ]
+    }
+  ]
+}

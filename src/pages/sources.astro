@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { sources } from '../data/editorial';
-import { freshness, liveSeriesList, snapshotMeta } from '../data/snapshot';
+import { freshness } from '../data/snapshot-meta';
+import { snapshotMeta } from '../data/snapshot-summary';
+import { liveSeriesList } from '../data/snapshot';
 const published = [...freshness].sort((a, b) => a.id.localeCompare(b.id));
 const publishedAvailable = published.filter((entry) => entry.status === 'available');
 const publishedUnavailable = published.filter((entry) => entry.status !== 'available');

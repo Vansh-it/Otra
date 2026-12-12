@@ -267,6 +267,156 @@ def test_strip_secret_params_is_idempotent() -> None:
 
 
 # --------------------------------------------------------------------------
+# Content-type validation
+# --------------------------------------------------------------------------
+
+
+def test_html_error_page_is_refused_even_with_200() -> None:
+    """A 200 HTML page is an error page, never a dataset."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200, content=b"<html><body>Maintenance</body></html>",
+            headers={"content-type": "text/html; charset=utf-8"},
+        )
+
+    with make_fetcher(handler) as fetcher:
+        with pytest.raises(FetchError, match="HTML"):
+            fetcher.get("http://example.com/data")
+
+
+def test_binary_response_is_refused() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=b"\x89PNG\r\n", headers={"content-type": "image/png"})
+
+    with make_fetcher(handler) as fetcher:
+        with pytest.raises(FetchError, match="binary"):
+            fetcher.get("http://example.com/data")
+
+
+def test_unexpected_media_type_is_refused_when_the_job_declares_one() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=b"<html>nope</html>", headers={"content-type": "text/html"})
+
+    with make_fetcher(handler) as fetcher:
+        with pytest.raises(FetchError, match="HTML"):
+            fetcher.get("http://example.com/data", expect_content_types=("application/json",))
+
+
+def test_declared_media_type_is_accepted() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200, content=b'{"ok": true}', headers={"content-type": "application/json; charset=utf-8"}
+        )
+
+    with make_fetcher(handler) as fetcher:
+        result = fetcher.get(
+            "http://example.com/data", expect_content_types=("application/json",)
+        )
+    assert result.content_type.startswith("application/json")
+
+
+def test_structured_suffix_variants_of_a_declared_type_are_accepted() -> None:
+    """`application/ld+json` and `application/vnd.sdmx.data+csv` are still json/csv."""
+    from otra.http import validate_content_type
+
+    validate_content_type("application/ld+json", expect=("application/json",))
+    validate_content_type("application/vnd.sdmx.data+csv", expect=("text/csv",))
+    validate_content_type("text/csv; charset=utf-8", expect=("text/csv",))
+    with pytest.raises(FetchError):
+        validate_content_type("application/json", expect=("text/*",))
+
+
+def test_missing_content_type_is_left_to_the_adapter() -> None:
+    """Several providers omit the header; the adapter validates the payload."""
+    from otra.http import validate_content_type
+
+    validate_content_type("", expect=("application/json",))
+    validate_content_type(None, expect=("application/json",))  # type: ignore[arg-type]
+
+
+def test_job_specs_carry_content_type_expectations() -> None:
+    from otra.catalog import default_jobs, keyed_jobs
+
+    jobs = default_jobs() + keyed_jobs({"fred_api_key": "test-key"})
+    by_source = {job.source_id: job for job in jobs}
+    assert by_source["world_bank"].content_types == ("application/json", "text/json")
+    assert by_source["us_treasury"].content_types[0].startswith("text/csv")
+    assert by_source["fred"].content_types == ("application/json",)
+
+
+# --------------------------------------------------------------------------
+# Per-host request pacing
+# --------------------------------------------------------------------------
+
+
+def test_same_host_requests_are_spaced_by_the_configured_interval() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=b"ok", headers={"content-type": "application/json"})
+
+    clock = {"now": 0.0}
+    slept: list[float] = []
+
+    def sleep(seconds: float) -> None:
+        slept.append(seconds)
+        clock["now"] += seconds
+
+    settings = make_settings(http_host_min_interval_seconds=1.5)
+    with Fetcher(
+        settings,
+        transport=httpx.MockTransport(handler),
+        sleep=sleep,
+        rng=lambda: 0.5,
+        clock=lambda: clock["now"],
+    ) as fetcher:
+        fetcher.get("http://example.com/a")
+        fetcher.get("http://example.com/b")
+        fetcher.get("http://other.com/a")  # different host: no coupling
+
+    assert slept == [1.5], f"only the second call to example.com may wait, got {slept}"
+
+
+def test_pacing_is_skipped_when_disabled() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, content=b"ok")
+
+    slept: list[float] = []
+    settings = make_settings(http_host_min_interval_seconds=0.0)
+    with Fetcher(
+        settings,
+        transport=httpx.MockTransport(handler),
+        sleep=slept.append,
+        rng=lambda: 0.5,
+    ) as fetcher:
+        fetcher.get("http://example.com/a")
+        fetcher.get("http://example.com/b")
+    assert slept == []
+
+
+def test_retries_are_paced_too() -> None:
+    calls: list[int] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        if len(calls) < 2:
+            return httpx.Response(503, content=b"busy")
+        return httpx.Response(200, content=b"ok")
+
+    slept: list[float] = []
+    settings = make_settings(http_host_min_interval_seconds=1.0)
+    with Fetcher(
+        settings,
+        transport=httpx.MockTransport(handler),
+        sleep=slept.append,
+        rng=lambda: 0.5,
+    ) as fetcher:
+        assert fetcher.get("http://example.com/data").content == b"ok"
+    # Attempt 1 records the host; the retry waits the pacing interval before
+    # firing (the backoff sleep is separate and is 0 in these settings).
+    assert any(s >= 0.99 for s in slept), slept
+
+
+# --------------------------------------------------------------------------
 # Transport policy invariants
 # --------------------------------------------------------------------------
 

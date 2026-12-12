@@ -3,8 +3,10 @@
   import { context, contextLink } from '../../services/context';
   import { openExplanation } from '../../services/explanations';
   import { readContext, AS_OF, dateLabel } from '../../calculations';
-  export let searchIndex: { name: string; group: string; href: string; meta: string; knownAt?: string }[] =
-    [];
+  type SearchEntry = { name: string; group: string; href: string; meta: string; knownAt?: string };
+  let searchIndex: SearchEntry[] = [];
+  let indexState: 'idle' | 'loading' | 'ready' | 'error' = 'idle';
+  let indexRequest: Promise<void> | null = null;
   let searchDialog: HTMLDialogElement;
   let timeDialog: HTMLDialogElement;
   let helpDialog: HTMLDialogElement;
@@ -18,6 +20,25 @@
     .filter((x) => $context.mode !== 'then' || !x.knownAt || x.knownAt <= $context.date)
     .filter((x) => (x.name + ' ' + x.group + ' ' + x.meta).toLowerCase().includes(q.toLowerCase()))
     .slice(0, 12);
+  async function loadIndex() {
+    if (indexState === 'ready' || indexRequest) return;
+    indexState = 'loading';
+    indexRequest = (async () => {
+      try {
+        const response = await fetch('/search-index.json', { headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const entries = await response.json();
+        if (!Array.isArray(entries)) throw new Error('Malformed search index');
+        searchIndex = entries as SearchEntry[];
+        indexState = 'ready';
+      } catch {
+        indexState = 'error';
+      } finally {
+        indexRequest = null;
+      }
+    })();
+    await indexRequest;
+  }
   function close() {
     searchDialog?.close();
     timeDialog?.close();
@@ -31,6 +52,7 @@
   async function openSearch() {
     openButton = document.activeElement as HTMLElement;
     searchDialog.showModal();
+    void loadIndex();
     await tick();
     searchInput.focus();
   }
@@ -109,8 +131,8 @@
 {#if $context.active}<div class="time-banner" role="status">
     <strong>{dateLabel($context.date)}</strong> · {$context.mode === 'then'
       ? 'Visible Then'
-      : 'Known Later · hindsight enabled'}<span>Illustrative snapshot · no release vintages</span><button
-      onclick={reset}>Return to reference date ×</button
+      : 'Known Later · hindsight enabled'}<span>No release vintages</span><button
+      onclick={reset}>Return to latest date ×</button
     >
   </div>{/if}
 <dialog bind:this={searchDialog} class="command-dialog" onclose={() => openButton?.focus()}>
@@ -138,13 +160,21 @@
     }}
   />
   <div class="search-results">
-    {#each results as item, i (item.href)}<a href={item.href} class:selected={i === selected}
-        ><span><small>{item.group}</small><strong>{item.name}</strong></span><span class="muted"
-          >{item.meta} ↗</span
-        ></a
-      >{:else}<p class="empty-state">
-        No match for “{q}”. Try an economy, market ticker or historical event.
-      </p>{/each}
+    {#if indexState === 'loading'}
+      <p class="empty-state">Loading the search index…</p>
+    {:else if indexState === 'error'}
+      <p class="empty-state">
+        The search index could not be loaded. <button class="text-button" onclick={loadIndex}>Try again</button>
+      </p>
+    {:else}
+      {#each results as item, i (item.href)}<a href={item.href} class:selected={i === selected}
+          ><span><small>{item.group}</small><strong>{item.name}</strong></span><span class="muted"
+            >{item.meta} ↗</span
+          ></a
+        >{:else}<p class="empty-state">
+          No match for “{q}”. Try an economy, market ticker or historical event.
+        </p>{/each}
+    {/if}
   </div>
   <div class="dialog-foot">↑ ↓ Navigate · Enter Open · Esc Close</div>
 </dialog>
@@ -176,8 +206,9 @@
       ></label
     >
     <p class="note">
-      Reference series begin in 2015. Earlier dates retain the event archive but have no market observations.
-      Historical release vintages are not included; Visible Then filters dates, and hides retrospective prose.
+      Published series reach back as far as 1948 at their native cadence; illustrative reference series begin
+      in 2015. Earlier dates retain the event archive. Historical release vintages are not included; Visible
+      Then filters dates, and hides retrospective prose.
     </p>
     <button class="button primary" type="submit">Set time context →</button><button
       class="button"

@@ -25,6 +25,10 @@ const sectionTitle =
 ---
 
 <div class="times-issue">
+  <div class="live-banner">
+    <span>Reference / reconstruction edition — authored, not the live newsroom.</span>
+    <a href="/times">Read today's live edition →</a>
+  </div>
   <div class="issue-top">
     <span>Independent analysis. Connected evidence.</span>
     <span>
@@ -190,11 +194,25 @@ const sectionTitle =
     text={
       historical
         ? 'OTRA historical reconstruction · Federal Reserve History: narrative reference'
-        : 'OTRA reference edition · Illustrative data · June 2025'
+        : 'OTRA reference edition · Published observations where sourced; illustrative reference data elsewhere'
     }
   />
 </div>
 <style>
+  .live-banner {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.6875rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+    margin-top: 10px;
+  }
+  .live-banner a {
+    color: var(--accent);
+  }
   .issue-top {
     display: flex;
     justify-content: space-between;

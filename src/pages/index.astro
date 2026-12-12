@@ -9,7 +9,8 @@ import SourceNote from '../components/shared/SourceNote.astro';
 import { markets, marketById } from '../data/markets';
 import { economies } from '../data/economies';
 import { events } from '../data/history';
-import { drawdowns } from '../calculations';
+import { drawdowns, dateLabel } from '../calculations';
+import { snapshotMeta } from '../data/snapshot-summary';
 import SignalPreview from '../components/signals/SignalPreview.svelte';
 import PlainEnglishSummary from '../components/explain/PlainEnglishSummary.astro';
 import ExplainThis from '../components/explain/ExplainThis.svelte';
@@ -25,12 +26,14 @@ const dd = drawdowns(sp.map((p) => p.value));
   <header class="page-heading">
     <div>
       <span class="eyebrow">The Observatory / Reference edition No. 001</span>
-      <h1 class="current-only">
-        A resilient expansion.
-        <br />
-        <em>An uneven world.</em>
+      <h1>
+        <span class="current-only">
+          A resilient expansion.
+          <br />
+          <em>An uneven world.</em>
+        </span>
+        <span class="historical-only">The world, in context.</span>
       </h1>
-      <h1 class="historical-only">The world, in context.</h1>
       <p class="hero-subline current-only">
         Growth holds. Price pressures diverge. Follow the forces connecting them.
       </p>
@@ -39,7 +42,11 @@ const dd = drawdowns(sp.map((p) => p.value));
       </p>
     </div>
     <div class="heading-aside">
-      <span class="eyebrow">Reference: 30 June 2025</span>
+      <span class="eyebrow"
+        >{snapshotMeta.available && snapshotMeta.asOf
+          ? `Data through: ${dateLabel(snapshotMeta.asOf)}`
+          : 'Reference: 30 June 2025'}</span
+      >
       <p>
         Markets, economies and history,
         <br />

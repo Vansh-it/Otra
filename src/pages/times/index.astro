@@ -1,13 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import Edition from '../../components/editorial/Edition.astro';
-import { editions } from '../../data/editorial';
+import EditionView from '../../components/times/EditionView.astro';
+import { liveEdition } from '../../data/times';
 ---
 
 <Layout
-  title="The OTRA Times"
+  title="The OTRA Times — live edition"
   section="Times"
-  description="The editorial and financial record of the global system."
+  description="Today's global financial edition, built from verified reporting and OTRA's dated observations."
 >
-  <Edition edition={editions[0]} />
+  <EditionView edition={liveEdition} mode="front" />
 </Layout>

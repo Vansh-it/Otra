@@ -1,0 +1,37 @@
+---
+/**
+ * OTRA wordmark lockup.
+ *
+ * Renders the canonical artwork in src/assets/logo.svg inline so the theme
+ * tokens (--logo-from, --logo-to, --logo-rule) can recolour it: the gradient
+ * id is made unique per instance to keep the document valid when the header
+ * and the footer are both on the page.
+ */
+import artwork from '../../assets/logo.svg?raw';
+
+interface Props {
+  /** Rendered height in px; the width follows the 114 : 49 lockup ratio. */
+  height?: number;
+  class?: string;
+}
+
+const { height = 48, class: className } = Astro.props;
+const gradientId = `otra-logo-${Math.random().toString(36).slice(2, 9)}`;
+const inner = artwork
+  .slice(artwork.indexOf('>') + 1, artwork.lastIndexOf('</svg>'))
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replaceAll('otra-wordmark-gradient', gradientId);
+const width = Math.round((height * 114) / 49);
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={width}
+  height={height}
+  viewBox="0 0 114 49"
+  fill="none"
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+  set:html={inner}
+/>

@@ -472,7 +472,11 @@ def test_world_bank_request_url_shape() -> None:
     url = build_request_url("US", "FP.CPI.TOTL.ZG")
     assert url.startswith("https://api.worldbank.org/v2/country/US/indicator/FP.CPI.TOTL.ZG")
     assert "format=json" in url
-    assert "mrnev=1" in url
+    # The full 1960-present history must be requested in one page. `mrnev`
+    # (most recent non-empty value only) would collapse a 66-year indicator
+    # to a single published point, so it may never appear.
+    assert "mrnev" not in url
+    assert f"date=1960%3A{date.today().year}" in url
 
 
 def test_world_bank_request_url_encodes_country_and_indicator() -> None:

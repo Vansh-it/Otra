@@ -26,6 +26,7 @@ from otra.snapshot import (
     build_series,
     month_end,
     point_status,
+    primary_frequency,
     snapshot_checksum,
     verify_snapshot,
     write_snapshot,
@@ -45,6 +46,8 @@ def _obs(
     source_id: str = "world_bank",
     frequency: Frequency = Frequency.ANNUAL,
     unit: str = "%",
+    revision: int = 0,
+    available_at: date | None = None,
 ) -> Observation:
     return Observation(
         series_id=series_id,
@@ -58,12 +61,13 @@ def _obs(
         frequency=frequency,
         status=status,
         validation=validation,
-        available_at=period,
+        available_at=available_at or period,
         retrieved_at=NOW,
         source_id=source_id,
         source_series_id="NY.GDP.MKTP.KD.ZG",
         provenance_url="https://api.worldbank.org/",
         raw_checksum="0" * 64,
+        revision=revision,
     )
 
 
@@ -124,21 +128,52 @@ def test_align_rejects_unknown_method() -> None:
 # -- status mapping -------------------------------------------------------
 
 
-def test_final_validated_maps_to_revised() -> None:
-    assert point_status(status="final", validation="validated") == "revised"
-
-
 @pytest.mark.parametrize(
-    ("status", "validation"),
+    ("status", "validation", "revision", "expected"),
     [
-        ("provisional", "validated"),
-        ("final", "pending"),
-        ("illustrative", "validated"),
-        ("provisional", "pending"),
+        # Settled, never revised -> observed. Being final is not being revised.
+        ("final", "validated", 0, "observed"),
+        ("final", "pending", 0, "observed"),
+        # Settled and actually revised at least once -> revised.
+        ("final", "validated", 1, "revised"),
+        ("final", "pending", 2, "revised"),
+        # Sourced but still subject to revision -> provisional, whatever the
+        # validation flag says.
+        ("provisional", "validated", 0, "provisional"),
+        ("provisional", "pending", 0, "provisional"),
+        ("provisional", "validated", 1, "provisional"),
+        # Our own validation rejected it: not settled, so not observed.
+        ("final", "failed", 0, "provisional"),
+        # Synthetic data is never measured, whatever its validation says.
+        ("illustrative", "validated", 0, "illustrative"),
+        ("illustrative", "pending", 0, "illustrative"),
+        ("illustrative", "failed", 0, "illustrative"),
     ],
 )
-def test_unsettled_maps_to_illustrative(status: str, validation: str) -> None:
-    assert point_status(status=status, validation=validation) == "illustrative"
+def test_point_status_decision_table(
+    status: str, validation: str, revision: int, expected: str
+) -> None:
+    assert point_status(status=status, validation=validation, revision=revision) == expected
+
+
+def test_final_validated_is_observed_not_revised() -> None:
+    # Regression: the previous mapping labelled every final+validated point
+    # 'revised', so 100% of published points claimed to have been revised.
+    assert point_status(status="final", validation="validated") == "observed"
+    assert point_status(status="final", validation="validated", revision=1) == "revised"
+
+
+def test_settled_data_only_reads_revised_when_it_was_revised() -> None:
+    for revision in (0, 1, 4):
+        expected = "revised" if revision else "observed"
+        assert (
+            point_status(status="final", validation="validated", revision=revision) == expected
+        )
+
+
+@pytest.mark.parametrize("status", ["provisional", "illustrative"])
+def test_provisional_and_illustrative_are_never_observed(status: str) -> None:
+    assert point_status(status=status, validation="validated") != "observed"
 
 
 # -- build_series ---------------------------------------------------------
@@ -149,7 +184,10 @@ def test_build_series_month_end_dating() -> None:
     # would be aligned to its own month's end.
     obs = [_obs("gdp", date(2024, 6, 15), 3.5), _obs("gdp", date(2025, 6, 10), 2.9)]
     payload = build_series("gdp", obs, label="GDP growth", unit="%")
-    assert payload["frequency"] == "monthly"
+    # The cadence is the provider's own (annual); the month-end grid the dates
+    # sit on is published separately as `alignment`.
+    assert payload["frequency"] == "annual"
+    assert payload["alignment"] == "monthly"
     assert payload["nativeFrequency"] == "annual"
     assert [p["date"] for p in payload["points"]] == ["2024-06-30", "2025-06-30"]
     assert payload["status"] == "available"
@@ -174,14 +212,180 @@ def test_build_series_all_gaps_is_unavailable() -> None:
 
 def test_build_series_status_and_source_per_point() -> None:
     obs = [
-        _obs("gdp", date(2024, 6, 30), 3.5, validation=ValidationStatus.PENDING),
+        # Sourced but still subject to revision: must not read as settled.
+        _obs("gdp", date(2024, 6, 30), 3.5, status=ObservationStatus.PROVISIONAL),
         _obs("gdp", date(2025, 6, 30), 2.9),
     ]
     payload = build_series("gdp", obs, label="GDP growth", unit="%")
     statuses = {p["date"]: p["status"] for p in payload["points"]}
-    assert statuses["2024-06-30"] == "illustrative"
-    assert statuses["2025-06-30"] == "revised"
+    assert statuses["2024-06-30"] == "provisional"
+    assert statuses["2025-06-30"] == "observed"
     assert all(p["sourceId"] == "world_bank" for p in payload["points"])
+
+
+# -- point provenance -----------------------------------------------------
+
+
+def test_point_metadata_comes_from_the_row_that_won_the_month() -> None:
+    """Value, availableAt, sourceId, status and revision describe one row.
+
+    Two observations share January 2026: an earlier provisional print from one
+    provider and a later revised print from another. The published value is the
+    later one, so every other field must come from that same later row.
+    """
+    earlier = _obs(
+        "btc",
+        date(2025, 12, 5),
+        100.0,
+        status=ObservationStatus.PROVISIONAL,
+        source_id="alpha_feed",
+        frequency=Frequency.DAILY,
+        available_at=date(2026, 1, 10),
+    )
+    later = _obs(
+        "btc",
+        date(2025, 12, 27),
+        120.0,
+        source_id="beta_feed",
+        frequency=Frequency.DAILY,
+        revision=3,
+        available_at=date(2026, 1, 25),
+    )
+    payload = build_series(
+        "btc", [earlier, later], label="Bitcoin", unit="USD", publish_through=date(2025, 12, 31)
+    )
+    [point] = payload["points"]
+    assert point["value"] == 120.0
+    assert point["sourceId"] == "beta_feed"
+    assert point["status"] == "revised"
+    assert point["revision"] == 3
+    # availableAt is the later of the winning row's own availability and the
+    # month-end anchor - never the losing row's 10 January.
+    assert point["availableAt"] == "2026-01-25"
+
+
+def test_gap_after_a_real_value_keeps_value_and_metadata_together() -> None:
+    """A later gap in the same month must not regress value or provenance."""
+    real = _obs(
+        "oil",
+        date(2026, 2, 3),
+        71.5,
+        source_id="fred",
+        frequency=Frequency.DAILY,
+        available_at=date(2026, 2, 4),
+    )
+    gap = _obs(
+        "oil",
+        date(2026, 2, 26),
+        None,
+        source_id="other",
+        frequency=Frequency.DAILY,
+        available_at=date(2026, 2, 27),
+    )
+    payload = build_series(
+        "oil", [real, gap], label="Oil", unit="USD", publish_through=date(2026, 2, 28)
+    )
+    [point] = payload["points"]
+    assert point["value"] == 71.5
+    assert point["sourceId"] == "fred"
+    assert point["status"] == "observed"
+    assert point["revision"] == 0
+
+
+def test_first_row_metadata_is_never_used_for_a_later_value() -> None:
+    """Regression for the value/metadata mismatch: the first row of a month
+    carries provider A, the published value comes from the second row of
+    provider B."""
+    first = _obs(
+        "fx",
+        date(2026, 3, 2),
+        1.10,
+        source_id="first_source",
+        frequency=Frequency.DAILY,
+        available_at=date(2026, 3, 3),
+    )
+    second = _obs(
+        "fx",
+        date(2026, 3, 29),
+        1.20,
+        source_id="second_source",
+        frequency=Frequency.DAILY,
+        available_at=date(2026, 3, 30),
+        revision=1,
+    )
+    payload = build_series(
+        "fx", [first, second], label="FX", unit="index", publish_through=date(2026, 3, 31)
+    )
+    [point] = payload["points"]
+    assert (point["value"], point["sourceId"], point["revision"]) == (1.20, "second_source", 1)
+
+
+def test_missing_value_month_publishes_nothing_but_keeps_neighbours() -> None:
+    obs = [
+        _obs("gdp", date(2024, 5, 31), 3.0),
+        _obs("gdp", date(2024, 6, 30), None),
+        _obs("gdp", date(2024, 7, 31), 3.2),
+    ]
+    payload = build_series("gdp", obs, label="GDP growth", unit="%")
+    assert [p["date"] for p in payload["points"]] == ["2024-05-31", "2024-07-31"]
+    assert all(p["value"] is not None for p in payload["points"])
+
+
+def test_mixed_statuses_publish_per_point_states() -> None:
+    obs = [
+        _obs("gdp", date(2023, 12, 31), 2.0, revision=2),
+        _obs("gdp", date(2024, 12, 31), 2.5, status=ObservationStatus.PROVISIONAL),
+        _obs("gdp", date(2025, 12, 31), 3.0),
+    ]
+    payload = build_series("gdp", obs, label="GDP growth", unit="%")
+    statuses = {p["date"]: p["status"] for p in payload["points"]}
+    assert statuses == {
+        "2023-12-31": "revised",
+        "2024-12-31": "provisional",
+        "2025-12-31": "observed",
+    }
+    revisions = {p["date"]: p["revision"] for p in payload["points"]}
+    assert revisions == {"2023-12-31": 2, "2024-12-31": 0, "2025-12-31": 0}
+
+
+# -- native frequency vs. alignment ---------------------------------------
+
+
+def test_daily_series_declares_daily_frequency() -> None:
+    obs = [
+        _obs("btc", date(2026, 8, 31), 60_000.0, frequency=Frequency.DAILY),
+        _obs("btc", date(2026, 9, 30), 61_000.0, frequency=Frequency.DAILY),
+    ]
+    payload = build_series("btc", obs, label="Bitcoin", unit="USD")
+    assert payload["frequency"] == "daily"
+    assert payload["nativeFrequency"] == "daily"
+    assert payload["alignment"] == "monthly"
+
+
+def test_monthly_series_declares_monthly_frequency() -> None:
+    obs = [_obs("cpi", date(2026, 8, 31), 3.1, frequency=Frequency.MONTHLY, unit="% YoY")]
+    payload = build_series("cpi", obs, label="CPI", unit="% YoY")
+    assert payload["frequency"] == "monthly"
+    assert payload["alignment"] == "monthly"
+
+
+def test_mixed_cadence_series_headline_is_the_most_common_native_cadence() -> None:
+    # Five annual prints plus one monthly print: the series reads annual, and
+    # nativeFrequency discloses both cadences.
+    obs = [_obs("gdp", date(year, 12, 31), 2.0 + year - 2020) for year in range(2020, 2025)]
+    obs.append(_obs("gdp", date(2025, 6, 30), 2.4, frequency=Frequency.MONTHLY))
+    payload = build_series("gdp", obs, label="GDP", unit="%")
+    assert payload["frequency"] == "annual"
+    assert payload["nativeFrequency"] == ["annual", "monthly"]
+    assert payload["alignment"] == "monthly"
+
+
+def test_primary_frequency_prefers_the_most_common_then_the_finest() -> None:
+    assert primary_frequency({"annual": 10, "monthly": 1}) == "annual"
+    # A tie goes to the finer cadence, never to a coarser one.
+    assert primary_frequency({"annual": 5, "monthly": 5}) == "monthly"
+    # An unpublished series declares no cadence; the default matches the grid.
+    assert primary_frequency({}) == "monthly"
 
 
 def test_build_series_only_takes_matching_series() -> None:
@@ -229,7 +433,10 @@ def test_snapshot_roundtrip_and_verify(store: ObservationStore) -> None:
 
     snapshot = build_snapshot(store)
     assert snapshot["schema_version"] == "1"
+    # Top-level `frequency` is the point-date grid; `alignment` says the same
+    # thing explicitly. Neither claims a series' native cadence.
     assert snapshot["frequency"] == "monthly"
+    assert snapshot["alignment"] == "monthly"
     gdp = next(s for s in snapshot["series"] if s["id"] == "gdp")
     assert [p["date"] for p in gdp["points"]] == ["2024-06-30", "2025-06-30"]
 

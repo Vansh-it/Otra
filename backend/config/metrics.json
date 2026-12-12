@@ -1,7 +1,7 @@
 {
   "$schema_note": "OTRA metric registry. Maps every frontend data dependency to a class, a source, a formula or a documented gap. Consumed by backend/tests/test_registry.py (Python) and tests/registry.test.ts (Node) so registry coverage is validated against the real frontend data.",
   "schema_version": 1,
-  "generated": "2026-10-29",
+  "generated": "2026-11-03",
   "classification_values": ["S", "D", "C", "E", "I", "U"],
   "tier_values": ["V", "G", "P", "U", "W"],
 
@@ -209,7 +209,7 @@
         { "source": "fred", "series": "CPIAUCSL", "entity": "US", "tier": "V", "note": "CPI-U all items, series published with FRED's pc1 (percent change from a year ago) transformation; ingested live since 2026-10-31 as us.cpi_yoy and used for the US inflation dimension" },
         { "source": "bls", "series": "CUUR0000SA0", "entity": "US", "tier": "G", "note": "CPI-U all items; probe pending" },
         { "source": "ecb", "series": "ICP.M.U2.N.000000.4.AG.Z17.I", "entity": "EU", "tier": "P", "note": "code not yet probed" },
-        { "source": "eurostat", "series": "prc_hicp_manr", "entity": "EU/UK", "tier": "P", "note": "dataset not yet probed" }
+        { "source": "eurostat", "series": "prc_hicp_manr", "entity": "EU/UK", "tier": "V", "note": "ingested live: 301 monthly observations 1996-01 to 2025-12; 2025-12 is the provider's own latest dissemination (OBS_PERIOD_OVERALL_LATEST=2025-12), not an OTRA query limit" }
       ] },
     { "id": "policy", "name": "Policy rate", "unit": "%", "frequency": "monthly", "target_class": "S",
       "source": "fred", "source_series_id": "DFF", "tier": "V", "status": "verified", "priority": "P0",
@@ -261,7 +261,7 @@
       "caveat": "Participation and structural unemployment affect interpretation." },
     { "id": "credit-expansion", "name": "Credit expansion", "indicator": "credit", "economy": "india",
       "threshold": 8, "operator": "above", "unit": "% YoY", "current_class": "D", "target_class": "D",
-      "inputs": ["credit"], "status": "derived_on_illustrative", "priority": "P1",
+      "inputs": ["credit"], "status": "unsupported", "priority": "P1",
       "caveat": "Credit quality and lending distribution are not captured." },
     { "id": "housing-contraction", "name": "Housing contraction", "indicator": "housing", "economy": "china",
       "threshold": 0, "operator": "below", "unit": "% YoY", "current_class": "D", "target_class": "U",
@@ -289,10 +289,10 @@
       "inputs": ["economy:*", "market:*"], "metrics": ["dd.drawdown", "vol.rolling"], "status": "derived_on_illustrative", "priority": "P1" },
     { "id": "drawdowns", "name": "Drawdown Explorer", "current_class": "D", "target_class": "D",
       "inputs": ["market:*"], "metrics": ["dd.drawdown", "dd.max"], "status": "derived_on_illustrative", "priority": "P1" },
-    { "id": "yield-curve", "name": "Yield Curve Lab", "current_class": "I", "target_class": "D",
+    { "id": "yield-curve", "name": "Yield Curve Lab", "current_class": "D", "target_class": "D",
       "inputs": ["us_treasury:all_maturities"], "metrics": ["yc.spread", "yc.inversion"],
-      "status": "synthetic_input", "priority": "P0",
-      "notes": "Currently derives tenors from the policy rate plus fixed offsets (disclosed in methodology.astro). Must be replaced with real Treasury observations." },
+      "status": "derived_on_published", "priority": "P0",
+      "notes": "Reads the observed US Treasury par-yield curve: fifteen tenor series (1m-30y) from ten years of official Treasury CSV, aligned to month-ends and assembled into snapshot.yieldCurve. Missing maturities stay gaps and are never interpolated; the policy-rate-plus-offset reference curve is no longer what the lab plots." },
     { "id": "regimes", "name": "Regime Lab", "current_class": "D", "target_class": "D",
       "inputs": ["economy:growth", "economy:inflation"], "metrics": ["regime.label"], "status": "derived_on_illustrative", "priority": "P1" },
     { "id": "macro-relationships", "name": "Macro Relationships", "current_class": "D", "target_class": "D",
@@ -349,8 +349,8 @@
   ],
 
   "gaps": [
-    { "id": "Q1", "summary": "No verified free daily source for S&P/NASDAQ/NIFTY/Nikkei/STOXX", "affects": ["sp-500", "nasdaq-100", "nifty-50", "nikkei-225", "stoxx-600"], "owner_decision": true },
-    { "id": "Q2",      "summary": "FRED requires a free api_key; key now configured locally (WTI, broad dollar, policy rate, US M2 ingested). Gold is not resolved: FRED discontinued the LBMA series (400 'series does not exist') and LBMA's JSON endpoint returns 403 to programmatic clients. China M2 (Q6) is still unresolved, so liquidity-expansion stays unavailable.",
+    { "id": "Q1", "summary": "Equity indices: S&P 500 (SP500) and NASDAQ Composite (NASDAQCOM) verified reachable from FRED on 2026-11-03 (official series API metadata plus fredgraph.csv both answer, daily close through 2026-11-02 / 2026-10-30) but not yet integrated - integrating needs a catalog job, a data_source entry and a market registry change from illustrative to sourced. NIFTY 50, Nikkei 225, STOXX Europe 600 and Nasdaq-100 have no verified free licensed source; NASDAQ Composite is not the Nasdaq-100, so /markets/nasdaq-100 stays illustrative.", "affects": ["sp-500", "nasdaq-100", "nifty-50", "nikkei-225", "stoxx-600"], "owner_decision": true },
+    { "id": "Q2",      "summary": "FRED requires a free api_key; key now configured locally (WTI, broad dollar, policy rate, US M2 ingested). Gold is not resolved: the LBMA fixing series ids on FRED (GOLDPMGBD228NLBM, GOLDAMGBD228NLBM, MKTGOLD, XAUUSD) answered HTTP 404 from the official fredgraph.csv endpoint on 2026-11-03, and prices.lbma.org.uk/json/*.json did not respond at all from this environment (25s timeout - not a verified 403). FRED IQ12260 answers but its unit could not be established, so it was deliberately not ingested. China M2 (Q6) is still unresolved, so liquidity-expansion stays unavailable.",
       "affects": [
         "gold",
         "liquidity"
@@ -358,9 +358,9 @@
       "owner_action": "Set FRED_API_KEY as a GitHub Actions secret; choose a licensed gold source if gold is required live" },
     { "id": "Q3", "summary": "IMF SDMX unreachable from this environment", "affects": [], "owner_decision": false },
     { "id": "Q4", "summary": "ONS beta API unreachable from this environment", "affects": [], "owner_decision": false },
-    { "id": "Q5", "summary": "House-price growth unverified", "affects": ["housing", "housing-contraction"], "owner_decision": false },
+    { "id": "Q5", "summary": "House-price growth source VERIFIED but not integrated: BIS dataflow BIS:WS_SPP:1.0 (Residential property prices) answered HTTP 200 to a csvdata request on 2026-11-03 with quarterly YoY percent change attributable to the Bank for International Settlements. Integrating it needs a new SDMX-CSV adapter, per-country jobs, a housing dimension mapping and a full re-ingest, so housing-contraction stays unavailable until then.", "affects": ["housing", "housing-contraction"], "owner_decision": true },
     { "id": "Q6", "summary": "China M2 unverified", "affects": ["liquidity-expansion"], "owner_decision": false },
-    { "id": "Q7", "summary": "Annual World Bank frequency vs frontend monthly pin", "affects": ["growth", "trade", "fiscal", "credit"], "owner_decision": true },
+    { "id": "Q7", "summary": "RESOLVED 2026-11-03: every series now publishes its provider-native frequency (daily/monthly/annual) alongside the month-end alignment grid, and the frontend renders the published frequency instead of pinning all series to monthly. Annual World Bank series are labelled annual.", "affects": ["growth", "trade", "fiscal", "credit"], "owner_decision": false },
     { "id": "Q8", "summary": "No vintage/ALFRED data -> Visible Then cannot claim point-in-time truth", "affects": ["Time Machine"], "owner_decision": false },
     { "id": "Q9", "summary": "BEA requires a free UserID", "affects": ["growth"], "owner_action": "Set BEA_API_KEY" }
   ]

@@ -19,6 +19,9 @@
       const economy = economyById(s.economy);
       const marketAvailable = available(market.series.points, $context);
       const lastPoint = r.points.at(-1);
+      // An Unavailable row must not borrow a date or a provider name from the
+      // illustrative series that happens to sit behind it.
+      const unsourced = r.value === undefined;
       return {
         s,
         ...r,
@@ -27,8 +30,8 @@
         marketTicker: market.ticker,
         economyName: economy.name,
         breadth: (r.value !== undefined ? 1 : 0) + (marketAvailable.length > 0 ? 1 : 0),
-        lastUpdated: lastPoint ? lastPoint.date : '',
-        source: sourceName(lastPoint?.sourceId ?? 'otra-reference'),
+        lastUpdated: unsourced ? '' : lastPoint ? lastPoint.date : '',
+        source: unsourced ? 'No published observation' : sourceName(lastPoint?.sourceId ?? 'otra-reference'),
       };
     })
     .filter(
@@ -147,7 +150,7 @@
                 <span class="dur-fill" style:width={(r.duration / maxDuration) * 100 + '%'}></span>
               </div>
               <span class="dur-value">
-                {r.value === undefined ? 'Unavailable' : r.duration + ' months'}
+                {r.value === undefined ? 'Unavailable' : r.duration + ' ' + r.periodUnit}
               </span>
             </div>
           </td>
@@ -155,12 +158,12 @@
           <td class="hide-mobile">{r.marketName} <small class="muted">{r.marketTicker}</small></td>
           <td class="hide-mobile">{r.economyName}</td>
           <td class="hide-mobile">
-            {#if r.values.length}
+            {#if r.values.length && r.value !== undefined}
               <svg width="78" height="28" viewBox="0 0 78 28" aria-hidden="true">
                 <polyline points={spark(r.values)} fill="none" stroke="#7f2d43" stroke-width="1.7" />
               </svg>
             {:else}
-              <span class="muted">No history</span>
+              <span class="muted">{r.value === undefined ? 'Unavailable' : 'No history'}</span>
             {/if}
           </td>
           <td class="hide-mobile">{r.lastUpdated || 'Unavailable'}</td>
@@ -176,8 +179,10 @@
   </table>
 </div>
 <p class="note" style="margin-top:14px">
-  Strength is a directional historical percentile, not probability. Duration counts consecutive monthly
-  observations satisfying the threshold. Breadth: one indicator and economy per condition.
+  Strength is a directional historical percentile, not probability. Duration counts consecutive
+  observations of each indicator's own cadence (monthly, annual or daily) satisfying the threshold.
+  Breadth: one indicator and economy per condition. A row reads Unavailable when no published
+  observation backs the condition.
 </p>
 
 <style>

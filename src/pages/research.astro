@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ResearchWorkbench from '../components/research/ResearchWorkbench.svelte';
+import ResearchChat from '../components/research/ResearchChat.svelte';
 import ExplainThis from '../components/explain/ExplainThis.svelte';
 import PlainEnglishSummary from '../components/explain/PlainEnglishSummary.astro';
 ---
@@ -22,5 +23,6 @@ import PlainEnglishSummary from '../components/explain/PlainEnglishSummary.astro
   <div class="section-actions">
     <ExplainThis id="research.method" client:load />
   </div>
+  <ResearchChat client:load />
   <ResearchWorkbench client:load />
 </Layout>

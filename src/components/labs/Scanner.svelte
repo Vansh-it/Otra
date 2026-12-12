@@ -2,7 +2,7 @@
   import { economies, dimensions } from '../../data/economies';
   import { markets } from '../../data/markets';
   import { context } from '../../services/context';
-  import { available, fmt, drawdowns, rollingVol } from '../../calculations';
+  import { available, fmt, drawdowns, rollingVol, AS_OF } from '../../calculations';
   import Chart from '../charts/Chart.svelte';
   let kind = 'economy',
     subject = 'united-states',
@@ -10,7 +10,7 @@
     operator = 'above',
     threshold = 3,
     start = '2015-01-01',
-    end = '2025-06-30',
+    end = AS_OF,
     limit = 20;
   $: subjects = kind === 'economy' ? economies : markets;
   $: if (!subjects.some((s) => s.id === subject)) subject = subjects[0].id;
@@ -47,7 +47,7 @@
     operator = 'above';
     threshold = 3;
     start = '2015-01-01';
-    end = '2025-06-30';
+    end = AS_OF;
     limit = 20;
   }
 </script>

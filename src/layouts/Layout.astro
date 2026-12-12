@@ -5,59 +5,18 @@ import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource-variable/newsreader';
 import GlobalControls from '../components/navigation/GlobalControls.svelte';
+import PrimaryNav from '../components/navigation/PrimaryNav.astro';
+import Logo from '../components/shared/Logo.astro';
 import DesktopRequiredGate from '../components/explain/DesktopRequiredGate.svelte';
 import ExplanationPanel from '../components/explain/ExplanationPanel.svelte';
-import { markets } from '../data/markets';
-import { economies } from '../data/economies';
-import { events } from '../data/history';
-import { articles, signals, labs, sources, editions } from '../data/editorial';
-import { snapshotMeta } from '../data/snapshot';
+import { snapshotMeta } from '../data/snapshot-summary';
+const configuredAiUrl = String(import.meta.env.PUBLIC_AI_API_URL || '').replace(/\/$/, '');
 const {
   title = 'Global Observatory',
   description = 'The memory and analytical map of the global financial system.',
   section = 'Observatory',
   theme = 'paper',
 } = Astro.props;
-const nav = [
-  'Observatory',
-  'Markets',
-  'Economies',
-  'World',
-  'Times',
-  'Compare',
-  'Signals',
-  'Research',
-  'Labs',
-];
-const searchIndex = [
-  ...markets.map((m) => ({ name: m.name, group: 'Markets', href: '/markets/' + m.id, meta: m.ticker })),
-  ...economies.map((e) => ({ name: e.name, group: 'Economies', href: '/economies/' + e.id, meta: e.region })),
-  ...events.map((e) => ({
-    name: e.title,
-    group: 'History',
-    href: '/history/' + e.id,
-    meta: e.start.slice(0, 4),
-    knownAt: e.start,
-  })),
-  ...articles.map((a) => ({
-    name: a.headline,
-    group: 'Times',
-    href: '/times/article/' + a.id,
-    meta: a.date,
-    knownAt: a.date,
-  })),
-  ...signals.map((s) => ({ name: s.name, group: 'Signals', href: '/signals/' + s.id, meta: s.category })),
-  ...labs.map((l) => ({ name: l[1], group: 'Labs', href: '/labs/' + l[0], meta: 'Quantitative tool' })),
-  ...editions.map((e) => ({
-    name: e.name,
-    group: 'Editions',
-    href: '/times/' + e.id,
-    meta: e.date,
-    knownAt: e.date,
-  })),
-  ...sources.map((s) => ({ name: s.name, group: 'Sources', href: '/sources#' + s.id, meta: s.publisher })),
-  { name: 'Research workbench', group: 'Research', href: '/research', meta: 'Structured reports' },
-];
 ---
 
 <!doctype html>
@@ -71,7 +30,10 @@ const searchIndex = [
     <meta property="og:title" content={`${title} — OTRA`} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {configuredAiUrl && <meta name="otra-ai-api" content={configuredAiUrl} />}
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
     <script is:inline src="/theme-boot.js"></script>
   </head>
   <body class={theme}>
@@ -81,19 +43,7 @@ const searchIndex = [
     <header class="site-header">
       <div class="identity-row wrap">
         <a class="wordmark" href="/" aria-label="OTRA Observatory">
-          <svg
-            width="30"
-            height="30"
-            viewBox="0 0 40 40"
-            fill="none"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <circle cx="20" cy="20" r="16" stroke-width="1.5" />
-            <ellipse cx="20" cy="20" rx="7" ry="16" />
-            <path d="M4 20h32M20 4v32M7 11h26M7 29h26" />
-          </svg>
-          <span>OTRA</span>
+          <Logo height={48} />
         </a>
         <div class="brand-caption">
           GLOBAL ECONOMIC
@@ -101,7 +51,7 @@ const searchIndex = [
           INTELLIGENCE
         </div>
         <div class="controls-island">
-          <GlobalControls {searchIndex} client:load />
+          <GlobalControls client:load />
         </div>
         <button
           class="menu-trigger"
@@ -113,29 +63,16 @@ const searchIndex = [
           <span></span>
         </button>
       </div>
-      <nav id="primary-nav" class="nav-row wrap" aria-label="Primary navigation">
-        {nav.map((n) => (
-          <a
-            href={n === 'Observatory' ? '/' : '/' + n.toLowerCase()}
-            class:list={{ active: section === n }}
-            aria-current={section === n ? 'page' : undefined}
-          >
-            {n}
-          </a>
-        ))}
-        <a class="nav-secondary" href="/sources">
-          Sources ↗
-        </a>
-      </nav>
+      <PrimaryNav />
     </header>
-    <DesktopRequiredGate client:load />
+    {section !== 'Times' && <DesktopRequiredGate client:load />}
     <main id="main" class="wrap">
       <slot />
     </main>
     <ExplanationPanel client:load />
     <footer class="site-footer wrap">
-      <a class="footer-mark" href="/">
-        OTRA
+      <a class="footer-mark" href="/" aria-label="OTRA home">
+        <Logo height={32} />
       </a>
       <span>The memory of the global financial system.</span>
       <div>
@@ -167,13 +104,19 @@ const searchIndex = [
           menu.focus();
         }
       });
+      // A deleted Commons file must not leave a broken-image icon in the
+      // newspaper. Hide the figure rather than showing an empty frame.
+      document.addEventListener(
+        'error',
+        (event) => {
+          const target = event.target;
+          if (target instanceof HTMLImageElement) {
+            target.closest<HTMLElement>('.editorial-image')?.setAttribute('hidden', '');
+          }
+        },
+        true,
+      );
       document.addEventListener('click', (e) => {
-        // Route change: stop any spoken explanation before navigation.
-        try {
-          (window as unknown as { __otraStopSpeech?: () => void }).__otraStopSpeech?.();
-        } catch {
-          /* speech is optional */
-        }
         const a = (e.target as Element).closest('a');
         if (!a || !a.getAttribute('href')?.startsWith('/') || a.hasAttribute('data-reset-time')) return;
         const ctx = readContext(location.search);

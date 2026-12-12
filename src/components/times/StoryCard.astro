@@ -1,0 +1,178 @@
+---
+import TimesImage from './TimesImage.astro';
+import { formatDate, type TimesStory } from '../../data/times';
+
+interface Props {
+  story: TimesStory;
+  variant?: 'feature' | 'compact' | 'brief' | 'strip' | 'thumb';
+}
+
+const { story, variant = 'compact' } = Astro.props;
+const href = `/times/story/${story.slug}`;
+const source = story.sources[0];
+const imageRole = variant === 'strip' ? 'strip' : variant === 'thumb' ? 'thumb' : variant === 'feature' || variant === 'compact' ? 'feature' : 'feature';
+const load = variant === 'strip' || variant === 'feature' ? 'eager' : 'lazy';
+const showImage = Boolean(story.image) && variant !== 'brief';
+const deck = story.deck && story.deck.trim() !== story.headline.trim() ? story.deck : '';
+---
+
+<article class:list={['story-card', variant, { 'has-image': showImage }]}>
+  {showImage && (
+    <a class="image-link" href={href} tabindex="-1" aria-hidden="true">
+      <TimesImage image={story.image} role={imageRole} loading={load} />
+    </a>
+  )}
+
+  <div class="story-copy">
+    <div class="story-kicker">
+      <span>{story.sectionTitle}</span>
+      <span class:list={['confidence', story.confidence]}>
+        {story.confidence === 'official' ? 'Official' : story.kind === 'feature' ? 'Analysis' : 'Brief'}
+      </span>
+    </div>
+
+    <h3><a href={href}>{story.headline}</a></h3>
+
+    {deck && variant === 'feature' && <p class="story-deck">{deck}</p>}
+
+    <p class="story-meta">
+      <span>{source?.name ?? 'OTRA News Desk'}</span>
+      <time datetime={story.publishedAt}>{formatDate(story.publishedAt)}</time>
+      <a class="read-link" href={href}>Read →</a>
+    </p>
+  </div>
+</article>
+
+<style>
+  .story-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-top: 1px solid var(--line);
+    padding: 9px 0 4px;
+    break-inside: avoid;
+  }
+  .image-link {
+    display: block;
+  }
+  .story-card :global(.editorial-image) {
+    margin-bottom: 7px;
+  }
+  .story-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .story-kicker {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.5625rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .confidence {
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    text-transform: none;
+    white-space: nowrap;
+  }
+  .confidence.official {
+    color: #2f6b4f;
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    line-height: 1.18;
+    letter-spacing: -0.012em;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  h3 a:hover {
+    color: var(--accent);
+  }
+  .feature h3 {
+    font-size: 1.16rem;
+    -webkit-line-clamp: 3;
+  }
+  .strip h3 {
+    font-size: 1.02rem;
+    -webkit-line-clamp: 3;
+  }
+  .story-deck {
+    font-family: var(--serif);
+    font-size: 0.98rem;
+    line-height: 1.4;
+    margin: 6px 0 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .story-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 10px;
+    font-size: 0.625rem;
+    color: var(--muted);
+    margin: 6px 0 0;
+    padding-top: 5px;
+    border-top: 1px dotted var(--line);
+  }
+  .read-link {
+    margin-left: auto;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  /* Text-only brief: no image, tighter rule and smaller headline. */
+  .brief {
+    padding: 8px 0 5px;
+  }
+  .brief h3 {
+    font-size: 0.98rem;
+    -webkit-line-clamp: 3;
+  }
+  .thumb {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    padding: 8px 0 4px;
+    border-top: 1px solid var(--line);
+  }
+  .thumb .story-kicker {
+    margin-bottom: 2px;
+  }
+  .thumb h3 {
+    font-size: 0.95rem;
+    -webkit-line-clamp: 3;
+  }
+  .thumb .story-meta {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 2px;
+  }
+  .thumb .read-link {
+    display: none;
+  }
+  .thumb :global(.editorial-image) {
+    margin-bottom: 0;
+  }
+  @media (max-width: 620px) {
+    h3,
+    .feature h3 {
+      font-size: 1.1rem;
+      -webkit-line-clamp: unset;
+    }
+  }
+</style>

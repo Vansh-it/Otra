@@ -22,6 +22,44 @@ import { economies, dimensions } from '../src/data/economies.ts';
 import { events } from '../src/data/history.ts';
 import { signals, articles, editions } from '../src/data/editorial.ts';
 import { signalReading } from '../src/services/signals.ts';
+import { AS_OF, REFERENCE_DATE } from '../src/calculations/index.ts';
+import { economyById } from '../src/data/economies.ts';
+import { liveSignals, snapshotMeta } from '../src/data/snapshot.ts';
+test('AS_OF is derived from the published snapshot, not hardcoded', () => {
+  if (snapshotMeta.available && snapshotMeta.asOf) {
+    assert.equal(AS_OF, snapshotMeta.asOf);
+    // The ceiling must be the newest verified observation, never earlier than
+    // the illustrative reference dataset's own end.
+    assert.ok(AS_OF >= REFERENCE_DATE, AS_OF);
+  } else {
+    // No bundled snapshot: the honest fallback is the illustrative dataset end.
+    assert.equal(AS_OF, REFERENCE_DATE);
+  }
+});
+test('Time Machine defaults to the latest published date', () =>
+  assert.equal(readContext('').date, AS_OF));
+test('default context is not active (no ?t= was supplied)', () =>
+  assert.equal(readContext('').active, false));
+test('the snapshot ceiling itself is a selectable historical date', () => {
+  const ctx = readContext(`?t=${AS_OF}`);
+  assert.equal(ctx.active, true);
+  assert.equal(ctx.date, AS_OF);
+});
+test('dates beyond the published ceiling are rejected', () => {
+  // One day past AS_OF must be invalid and fall back to the default.
+  const next = new Date(Date.parse(AS_OF) + 86_400_000).toISOString().slice(0, 10);
+  const ctx = readContext(`?t=${next}`);
+  assert.equal(ctx.active, false);
+  assert.equal(ctx.date, AS_OF);
+});
+test('historical selection inside the range works', () => {
+  const ctx = readContext('?t=2018-07-15&mode=then');
+  assert.deepEqual(ctx, { date: '2018-07-15', mode: 'then', active: true });
+});
+test('empty data yields empty results, never zeroes', () => {
+  assert.deepEqual(available([], readContext('')), []);
+  assert.deepEqual(available([], readContext('?t=2020-01-01&mode=then')), []);
+});
 test('normalization rebases correctly', () =>
   assert.deepEqual(normalize([20, 22, 18]), [100, 110.00000000000001, 90]));
 test('zero baseline is unavailable, not infinite', () => assert.deepEqual(normalize([0, 1]), []));
@@ -39,8 +77,6 @@ test('sample standard deviation', () => assert.equal(stdev([1, 2, 3]), 1));
 test('returns have one fewer observation', () =>
   assert.deepEqual(returns([100, 110, 110]), [10.000000000000009, 0]));
 test('period return', () => assert.equal(periodReturn([100, 110, 120], 2), 19.999999999999996));
-test('Time Machine defaults to frozen reference date', () =>
-  assert.equal(readContext('').date, '2025-06-30'));
 test('Time Machine retains mode', () =>
   assert.deepEqual(readContext('?t=2020-03-31&mode=then'), {
     date: '2020-03-31',
@@ -175,5 +211,63 @@ test('earlier than 2015 has no fabricated signals', () => {
       r.points.every((p) => p.status !== 'illustrative'),
       `${s.id} must not be computed from illustrative data before 2015`,
     );
+  }
+});
+
+/** The legs a signal reads, resolved the same way the service resolves them. */
+function inputLegs(s: (typeof signals)[number]) {
+  const economy = economyById(s.economy);
+  if (s.indicator === 'real') return [economy.indicators['policy'], economy.indicators['inflation']];
+  return [economy.indicators[s.indicator]];
+}
+
+test('the browser displays exactly what the pipeline published', () => {
+  if (!snapshotMeta.available) return; // fresh clone: nothing published to match
+  const ctx = readContext('');
+  for (const s of signals) {
+    const live = liveSignals.find((entry) => entry.id === s.id);
+    if (!live) continue;
+    const reading = signalReading(s, ctx);
+    if (live.available && live.value !== null) {
+      assert.equal(reading.value, live.value, s.id);
+      assert.equal(reading.status, live.status, s.id);
+      assert.equal(reading.duration, live.duration, s.id);
+      assert.equal(reading.direction, live.direction, s.id);
+      assert.equal(reading.published, true, s.id);
+    } else {
+      // The pipeline has no reading: the UI must not manufacture one.
+      assert.equal(reading.value, undefined, s.id);
+      assert.equal(reading.status, 'Unavailable', s.id);
+    }
+  }
+});
+
+test('a signal with unsourced inputs reads Unavailable, not a reference number', () => {
+  if (!snapshotMeta.available) return;
+  const ctx = readContext('');
+  let checked = 0;
+  for (const s of signals) {
+    const legs = inputLegs(s);
+    const sourced =
+      legs.length > 0 && legs.every((leg) => leg?.sourceIds.some((id) => id !== 'otra-reference'));
+    if (sourced) continue;
+    checked++;
+    const reading = signalReading(s, ctx);
+    assert.equal(reading.value, undefined, s.id);
+    assert.equal(reading.status, 'Unavailable', s.id);
+  }
+  assert.ok(checked > 0, 'at least one signal must have an unsourced input to prove the guard');
+});
+
+test('signal durations are labelled in the input series own cadence', () => {
+  const byId = (id: string) => signals.find((s) => s.id === id)!;
+  // US labour prints monthly; UK inflation comes from World Bank annual data;
+  // the real-rate signal is a point-wise subtraction on the shared month-end
+  // grid, so it reads monthly whatever cadence its two legs publish at.
+  assert.equal(signalReading(byId('labour-softening'), readContext('')).periodUnit, 'months');
+  assert.equal(signalReading(byId('restrictive-rates'), readContext('')).periodUnit, 'months');
+  const persistence = signalReading(byId('inflation-persistence'), readContext(''));
+  if (persistence.value !== undefined) {
+    assert.equal(persistence.periodUnit, 'years', 'annual input must not be labelled months');
   }
 });

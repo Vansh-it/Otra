@@ -8,6 +8,7 @@ store - against genuine bytes, without fabricating a single value.
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 
 import httpx
@@ -103,7 +104,12 @@ def test_default_jobs_have_unique_ids() -> None:
 @pytest.mark.parametrize(
     ("job_id", "fixture", "expected_series", "min_obs"),
     [
-        ("us_treasury_yield_curve", "treasury_yield_curve_2026.csv", "mkt.us10y", 1),
+        (
+            f"us_treasury_yield_curve_{date.today().year}",
+            "treasury_yield_curve_2026.csv",
+            "mkt.us10y",
+            1,
+        ),
         ("world_bank_us.inflation", "worldbank_us_inflation.json", "us.inflation", 1),
         ("bls_unemployment", "bls_unemployment.json", "us.unemployment", 1),
         ("ecb_usd_per_eur", "ecb_usd_eur.csv", "ea.usd_per_eur", 1),
@@ -156,12 +162,44 @@ def test_rerun_is_idempotent(tmp_path: Path) -> None:
 
 
 # --------------------------------------------------------------------------
+# History windows: depth is a documented choice, not an accident of defaults
+# --------------------------------------------------------------------------
+
+
+def test_history_windows_match_the_documented_limits() -> None:
+    year = date.today().year
+    jobs = {j.job_id: j for j in default_jobs()}
+
+    # World Bank: the full 1960-present history in one page. `mrnev` would
+    # collapse a 66-year indicator series to a single published point.
+    world_bank = jobs["world_bank_us.gdp_growth"].url
+    assert "mrnev" not in world_bank
+    assert f"date=1960%3A{year}" in world_bank
+
+    # BLS public (keyless) access returns at most 10 years per request; the
+    # window is the widest range no credential can unlock.
+    bls = jobs["bls_unemployment"].url
+    assert f"startyear={year - 9}" in bls
+    assert f"endyear={year}" in bls
+
+    # Treasury publishes one CSV per calendar year, so depth is one job per
+    # year for ten years - all writing the same canonical series ids.
+    treasury_ids = sorted(j for j in jobs if j.startswith("us_treasury_yield_curve_"))
+    assert treasury_ids == [f"us_treasury_yield_curve_{y}" for y in range(year - 9, year + 1)]
+
+    # Eurostat: thirty years of monthly HICP, not two.
+    assert "lastTimePeriod=360" in jobs["eurostat_ea20_hicp"].url
+
+
+# --------------------------------------------------------------------------
 # Failure isolation
 # --------------------------------------------------------------------------
 
 
 def test_one_failing_job_does_not_abort_the_rest(tmp_path: Path) -> None:
-    treasury = next(j for j in default_jobs() if j.job_id == "us_treasury_yield_curve")
+    treasury = next(
+        j for j in default_jobs() if j.job_id == f"us_treasury_yield_curve_{date.today().year}"
+    )
     wb = next(j for j in default_jobs() if j.job_id == "world_bank_us.inflation")
     # The treasury job is served a 500; the World Bank job still succeeds.
     wb_body = (FIXTURES / "worldbank_us_inflation.json").read_bytes()
@@ -176,7 +214,7 @@ def test_one_failing_job_does_not_abort_the_rest(tmp_path: Path) -> None:
 
     assert not report.ok  # one job failed
     assert len(report.failures) == 1
-    assert report.failures[0].job_id == "us_treasury_yield_curve"
+    assert report.failures[0].job_id == f"us_treasury_yield_curve_{date.today().year}"
     # The healthy job still landed its observations.
     assert pipeline._store.read_series("us.inflation")
 

@@ -1,6 +1,6 @@
 import type { Market, Series } from '../types/index';
 import { round } from '../calculations';
-import { liveSeries } from './snapshot';
+import { clientLiveSeries } from './snapshot-client';
 // Deterministic illustrative series, not downloaded market observations.
 export function makeSeries(
   id: string,
@@ -220,7 +220,7 @@ const LIVE_SERIES: Record<string, string> = {
 };
 
 for (const market of markets) {
-  const published = liveSeries(LIVE_SERIES[market.id] ?? '');
+  const published = clientLiveSeries(LIVE_SERIES[market.id] ?? '');
   if (!published) continue;
   market.series = {
     ...published,

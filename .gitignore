@@ -32,6 +32,13 @@ backend/data/*.duckdb
 backend/data/*.duckdb.wal
 backend/data/*.parquet
 backend/logs/
+backend/backups/
+# Wikimedia image metadata is embedded in published editions. The search
+# candidate cache is regenerable and is not committed.
+backend/snapshots/times/images/
+
+# --- local scratch -----------------------------------------------------------
+.tmp/
 
 # --- frontend build output ---------------------------------------------------
 dist/

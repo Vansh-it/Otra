@@ -19,8 +19,14 @@
   let region = 'All';
   let category = 'All';
   let severity = 'All';
-  let after = 1929;
-  let before = 2025;
+  const firstEventYear = events.length
+    ? Math.min(...events.map((event) => Number(event.start.slice(0, 4))))
+    : 1900;
+  const lastEventYear = events.length
+    ? Math.max(...events.map((event) => Number(event.start.slice(0, 4))))
+    : new Date().getUTCFullYear();
+  let after = firstEventYear;
+  let before = lastEventYear;
   let transmission = false;
   let economy = 'All';
   let market = 'All';
@@ -50,8 +56,8 @@
   $: event = filtered.find((e) => e.id === selected);
   function reset() {
     region = category = severity = economy = market = policy = 'All';
-    after = 1929;
-    before = 2025;
+    after = firstEventYear;
+    before = lastEventYear;
   }
   // Economies and markets that actually appear in the historical archive.
   const economyOptions = [...new Set(events.flatMap((e) => e.economies))].sort();
@@ -75,8 +81,8 @@
     >Severity<select bind:value={severity}
       ><option>All</option><option>Systemic</option><option>High</option></select
     ></label
-  ><label>From year<input type="number" bind:value={after} min="1929" max={before} /></label><label
-    >Through year<input type="number" bind:value={before} min={after} max="2025" /></label
+  ><label>From year<input type="number" bind:value={after} min={firstEventYear} max={before} /></label><label
+    >Through year<input type="number" bind:value={before} min={after} max={lastEventYear} /></label
   ><button class="button" onclick={reset}>Reset</button>
 </div>
 <details>

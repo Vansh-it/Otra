@@ -1,0 +1,187 @@
+---
+import { formatDateTime, type TimesEdition } from '../../data/times';
+
+interface Props {
+  edition: TimesEdition;
+}
+
+const { edition } = Astro.props;
+// The newspaper service is optional. Without it the page stays a static,
+// clearly-labelled snapshot; the client never claims a refresh it did not see.
+const configured = String(import.meta.env.PUBLIC_TIMES_API_URL || '').replace(/\/$/, '');
+const endpoint = configured ? `${configured}/times/live.json` : '/times/live.json';
+const bakedAt = formatDateTime(edition.provenance?.generatedAt || edition.publishedAt);
+---
+
+<div
+  class="live-bar"
+  data-times-live
+  data-edition={edition.id}
+  data-endpoint={endpoint}
+  data-baked-at={bakedAt}
+>
+  <span class="state" data-live-state>
+    <i aria-hidden="true"></i>
+    <span data-live-label>Live edition</span>
+  </span>
+  <span class="detail" data-live-detail>
+    Edition {edition.id} · checking the live newsroom…
+  </span>
+  <span class="newer" data-live-newer hidden></span>
+  <button type="button" class="refresh" data-live-refresh>
+    Refresh news
+  </button>
+</div>
+
+<script>
+  type LivePayload = {
+    ok?: boolean;
+    edition?: { id?: string; publishedAt?: string } | null;
+    lastAttempt?: { checkedAt?: string | null; ok?: boolean; reason?: string | null } | null;
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-times-live]');
+  if (root) {
+    const endpoint = root.dataset.endpoint || '/times/live.json';
+    const bakedId = root.dataset.edition || '';
+    const bakedAt = root.dataset.bakedAt || '';
+    const label = root.querySelector<HTMLElement>('[data-live-label]');
+    const detail = root.querySelector<HTMLElement>('[data-live-detail]');
+    const newer = root.querySelector<HTMLElement>('[data-live-newer]');
+    const button = root.querySelector<HTMLButtonElement>('[data-live-refresh]');
+    const state = root.querySelector<HTMLElement>('.state');
+    let checking = false;
+
+    const clock = () =>
+      new Date().toLocaleTimeString('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'UTC',
+      });
+
+    function setUnavailable(reason: string) {
+      state?.classList.add('offline');
+      if (label) label.textContent = 'Static snapshot';
+      if (detail) {
+        detail.textContent = `${reason} · edition generated ${bakedAt} · checked ${clock()} UTC`;
+      }
+    }
+
+    function setLive(checkedAt: string | undefined, isNewer: boolean, publishedAt?: string) {
+      state?.classList.remove('offline');
+      state?.classList.add('online');
+      if (label) label.textContent = isNewer ? 'Newer edition available' : 'Live edition · checked';
+      if (detail && !isNewer) {
+        detail.textContent = `Edition ${bakedId} · checked ${clock()} UTC${checkedAt ? ` · newsroom attempt ${checkedAt.slice(11, 16)} UTC` : ''}`;
+      }
+      if (detail && isNewer) {
+        detail.textContent = `Edition ${bakedId} is baked into this static page · checked ${clock()} UTC`;
+      }
+      if (newer) {
+        if (isNewer) {
+          newer.hidden = false;
+          newer.textContent = `A newer edition was published${publishedAt ? ` ${publishedAt.slice(0, 16).replace('T', ' ')} UTC` : ''}. This build must be rebuilt to publish it.`;
+        } else {
+          newer.hidden = true;
+          newer.textContent = '';
+        }
+      }
+    }
+
+    async function check(manual: boolean) {
+      if (checking) return;
+      checking = true;
+      button?.setAttribute('aria-busy', 'true');
+      if (manual && detail) detail.textContent = 'Checking the newsroom for a newer validated edition…';
+      try {
+        const response = await fetch(endpoint, {
+          cache: 'no-cache',
+          headers: { Accept: 'application/json' },
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const payload = (await response.json()) as LivePayload;
+        if (!payload.ok || !payload.edition?.id) throw new Error('no validated edition');
+        const isNewer = payload.edition.id !== bakedId;
+        setLive(payload.lastAttempt?.checkedAt ?? undefined, isNewer, payload.edition.publishedAt);
+      } catch {
+        setUnavailable('Live newsroom unavailable; showing the last validated build');
+      } finally {
+        checking = false;
+        button?.removeAttribute('aria-busy');
+      }
+    }
+
+    button?.addEventListener('click', () => void check(true));
+    void check(false);
+    const interval = window.setInterval(() => void check(false), 5 * 60 * 1000);
+    window.addEventListener('pagehide', () => window.clearInterval(interval), { once: true });
+  }
+</script>
+
+<style>
+  .live-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px 14px;
+    flex-wrap: wrap;
+    padding: 5px 0 6px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.625rem;
+    color: var(--muted);
+  }
+  .state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .state i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .state.offline {
+    color: var(--muted);
+  }
+  .state.offline i {
+    background: var(--muted);
+  }
+  .detail {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+  .newer {
+    flex-basis: 100%;
+    color: var(--accent);
+    border-top: 1px dotted var(--line);
+    padding-top: 4px;
+  }
+  .refresh {
+    margin-left: auto;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.625rem;
+    padding: 3px 9px;
+    cursor: pointer;
+  }
+  .refresh:hover,
+  .refresh:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .refresh[aria-busy='true'] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  @media (max-width: 620px) {
+    .refresh {
+      margin-left: 0;
+    }
+  }
+</style>

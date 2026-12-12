@@ -1,6 +1,6 @@
 import type { Economy } from '../types/index';
 import { makeSeries } from './markets';
-import { liveSeries } from './snapshot';
+import { clientLiveSeries } from './snapshot-client';
 export const dimensions = [
   ['growth', 'Real GDP growth', '% YoY'],
   ['inflation', 'Consumer inflation', '% YoY'],
@@ -119,22 +119,46 @@ const LIVE_SERIES: Record<string, Record<string, string>> = {
     inflation: 'us.cpi_yoy',
     labour: 'us.unemployment',
     policy: 'us.policy_rate',
+    // Trade and fiscal are published as World Bank % of GDP balances, which is
+    // exactly what the dimension labels claim - a balance, not a growth rate.
+    trade: 'us.current_account',
+    fiscal: 'us.fiscal_balance',
   },
   'united-kingdom': {
     growth: 'gb.gdp_growth',
     inflation: 'gb.inflation',
     labour: 'gb.unemployment',
+    trade: 'gb.current_account',
+    fiscal: 'gb.fiscal_balance',
   },
-  japan: { growth: 'jp.gdp_growth', inflation: 'jp.inflation', labour: 'jp.unemployment' },
-  china: { growth: 'cn.gdp_growth', inflation: 'cn.inflation', labour: 'cn.unemployment' },
-  india: { growth: 'in.gdp_growth', inflation: 'in.inflation', labour: 'in.unemployment' },
+  japan: {
+    growth: 'jp.gdp_growth',
+    inflation: 'jp.inflation',
+    labour: 'jp.unemployment',
+    // World Bank publishes no general-government balance for Japan in this
+    // indicator set, so the fiscal dimension keeps its reference series.
+    trade: 'jp.current_account',
+  },
+  china: {
+    growth: 'cn.gdp_growth',
+    inflation: 'cn.inflation',
+    labour: 'cn.unemployment',
+    trade: 'cn.current_account',
+  },
+  india: {
+    growth: 'in.gdp_growth',
+    inflation: 'in.inflation',
+    labour: 'in.unemployment',
+    trade: 'in.current_account',
+    fiscal: 'in.fiscal_balance',
+  },
   eurozone: { inflation: 'ea20.hicp_inflation' },
 };
 
 for (const economy of economies) {
   const mapping = LIVE_SERIES[economy.id] ?? {};
   for (const [key, label, unit] of dimensions) {
-    const published = liveSeries(mapping[key] ?? '');
+    const published = clientLiveSeries(mapping[key] ?? '');
     if (!published) continue;
     economy.indicators[key] = {
       ...published,

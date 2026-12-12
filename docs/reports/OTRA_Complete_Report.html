@@ -1,0 +1,1549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OTRA — Complete Project Report</title>
+<style>
+:root{
+  --ink:#1f2b2f;--muted:#5f6b68;--paper:#fbf9f3;--surface:#ffffff;--line:#ddd8ca;
+  --burgundy:#7f2d43;--burgundy-soft:#f3e6ea;--gold:#a9884e;--green:#376e5e;--red:#a25245;
+  --night:#16262d;--blue:#3d5a70;
+}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",Arial,"Helvetica Neue",sans-serif;font-size:10.1pt;line-height:1.55}
+h1,h2,h3,h4,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:30pt;line-height:1.1;margin:0 0 10px}
+h2{font-size:16.5pt;margin:0 0 6px;padding-top:5px;border-top:2px solid var(--burgundy);display:inline-block;padding-right:22px}
+h3{font-size:12.2pt;margin:18px 0 6px;color:var(--burgundy)}
+h4{font-size:10.4pt;margin:13px 0 4px;color:#33403f;font-family:"Segoe UI",Arial,sans-serif;font-weight:700}
+p{margin:7px 0}
+a{color:var(--burgundy);text-decoration:none}
+.mono{font-family:Consolas,"Courier New",monospace;font-size:8.5pt}
+.tiny{font-size:7.5pt;color:var(--muted)}
+.small{font-size:8.7pt}
+.muted{color:var(--muted)}
+.c{text-align:center}.r{text-align:right}
+.page{page-break-after:always}
+.page:last-child{page-break-after:auto}
+.section{padding-top:6px}
+.kicker{font-size:8pt;letter-spacing:.18em;text-transform:uppercase;color:var(--burgundy);font-weight:700;margin-bottom:6px}
+.lead{font-size:11.3pt;line-height:1.5;color:#33403f}
+.rule{height:1px;background:var(--line);margin:14px 0}
+.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);padding:9px 12px;margin:11px 0;font-size:9.3pt}
+.warn{border-left-color:var(--red);background:#fbf1ef}
+.okbox{border-left-color:var(--green);background:#f0f6f3}
+.info{border-left-color:var(--blue);background:#f0f4f7}
+table{width:100%;border-collapse:collapse;margin:9px 0 13px;font-size:8.9pt}
+th{background:#eee9dd;color:#3a3730;text-align:left;font-size:7.9pt;letter-spacing:.05em;text-transform:uppercase;padding:6px 7px;border-bottom:1.5px solid var(--gold)}
+td{padding:5px 7px;border-bottom:1px solid #e7e2d5;vertical-align:top}
+tr:nth-child(even) td{background:#faf8f1}
+tr{page-break-inside:avoid}
+thead{display:table-header-group}
+.chip{display:inline-block;padding:1px 7px;border-radius:20px;font-size:7.7pt;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.chip.ok,.chip.active{background:#dfeee8;color:#2c5b4d}
+.chip.bad{background:#f6e2de;color:#8c3f33}
+.chip.inactive{background:#ece7d8;color:#6b5a2e}
+.chip.info{background:#e3ecf2;color:#34566b}
+.cover{background:linear-gradient(150deg,#16262d 0%,#1e343a 55%,#253a3d 100%);color:#f4f1e9;padding:34px 38px 30px;min-height:248mm;position:relative;page-break-after:always}
+.cover .mark{font-family:Georgia,serif;font-size:44pt;letter-spacing:.08em;color:#f4f1e9;margin:0;line-height:1}
+.cover .mark span{color:var(--gold)}
+.cover .sub{font-size:9pt;letter-spacing:.34em;text-transform:uppercase;color:#b9c3bd;margin-top:8px}
+.cover .bar{height:3px;width:86px;background:var(--gold);margin:26px 0 30px}
+.cover h1{color:#fbf9f3;font-size:34pt;max-width:150mm}
+.cover .desc{color:#c9d2cc;font-size:11.5pt;max-width:135mm;line-height:1.55}
+.cover .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.cover .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:11px 12px}
+.cover .card .n{font-family:Georgia,serif;font-size:20pt;color:#fbf9f3;line-height:1.1}
+.cover .card .l{font-size:7.4pt;letter-spacing:.12em;text-transform:uppercase;color:#aebbb5;margin-top:4px}
+.cover .foot{position:absolute;left:38px;right:38px;bottom:28px;display:flex;justify-content:space-between;font-size:8pt;color:#9fb0aa;border-top:1px solid rgba(255,255,255,.15);padding-top:10px}
+.toc{columns:2;column-gap:26px;margin-top:8px}
+.toc div{font-size:9.5pt;padding:4px 0;border-bottom:1px dotted #d9d4c7;break-inside:avoid}
+.toc .num{color:var(--burgundy);font-weight:700;display:inline-block;width:22px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:11px 0 15px}
+.metric{background:var(--surface);border:1px solid var(--line);padding:9px 10px}
+.metric .n{font-family:Georgia,serif;font-size:16pt;line-height:1.1}
+.metric .l{font-size:7.2pt;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}
+.flow .box{background:var(--surface);border:1px solid var(--line);padding:7px 9px;font-size:8.2pt;text-align:center;flex:1 1 0;min-width:74px}
+.flow .arrow{color:var(--gold);font-weight:700}
+ul{margin:6px 0 10px;padding-left:18px}
+li{margin:3px 0}
+.cols2{columns:2;column-gap:26px}
+.cols2 li{break-inside:avoid}
+.routes{columns:3;column-gap:18px;font-family:Consolas,monospace;font-size:7.6pt;line-height:1.5}
+.route{display:block;padding:1px 0;border-bottom:1px solid #eee9dc;break-inside:avoid;color:#3c4745}
+.badge{display:inline-block;background:var(--burgundy);color:#fff;font-size:7.4pt;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;margin-bottom:10px}
+.footer-note{margin-top:16px;padding-top:8px;border-top:1px solid var(--line);font-size:7.8pt;color:var(--muted)}
+.split{display:flex;gap:14px}
+.split>div{flex:1}
+@media print{
+  @page{size:A4;margin:14mm 12mm 13mm}
+  .page-break{page-break-before:always}
+  h2{page-break-after:avoid}
+  h3{page-break-after:avoid}
+  h4{page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div class="mark">OTRA<span>.</span></div>
+  <div class="sub">Global Financial Intelligence</div>
+  <div class="bar"></div>
+  <div class="badge">Full project report</div>
+  <h1>Complete Feature,<br>Page &amp; Status Report</h1>
+  <p class="desc">A complete, evidence-based account of the OTRA project: every product surface and page, every feature, the data pipeline and published dataset, the AI runtime, the verification gates re-run for this report, and exactly what the system can and cannot do in its current stage.</p>
+  <div class="grid">
+    <div class="card"><div class="n">107</div><div class="l">Pages built</div></div>
+    <div class="card"><div class="n">60</div><div class="l">Published series</div></div>
+    <div class="card"><div class="n">8,360</div><div class="l">Published points</div></div>
+    <div class="card"><div class="n">499</div><div class="l">Backend tests</div></div>
+    <div class="card"><div class="n">78</div><div class="l">Frontend tests</div></div>
+    <div class="card"><div class="n">7</div><div class="l">Live providers</div></div>
+  </div>
+  <div class="foot"><span>Repository: Otra · branch main · HEAD 32ca8d4</span><span>10 November 2026</span></div>
+</section>
+
+<!-- CONTENTS -->
+<section class="page section">
+  <div class="kicker">Contents</div>
+  <h2>What this report covers</h2>
+  <div class="toc">
+    <div><span class="num">01</span> Executive summary — the current stage</div>
+    <div><span class="num">02</span> What OTRA is — identity and architecture</div>
+    <div><span class="num">03</span> Verification gates re-run for this report</div>
+    <div><span class="num">04</span> Product surface — complete page inventory</div>
+    <div><span class="num">05</span> Observatory &amp; global features</div>
+    <div><span class="num">06</span> Markets — ten instrument dossiers</div>
+    <div><span class="num">07</span> Economies — six dossiers, ten dimensions</div>
+    <div><span class="num">08</span> Chronoscape, history &amp; crisis replays</div>
+    <div><span class="num">09</span> OTRA Times — editions and articles</div>
+    <div><span class="num">10</span> Compare, Signals &amp; the eight conditions</div>
+    <div><span class="num">11</span> The six Labs</div>
+    <div><span class="num">12</span> Research workbench &amp; the AI runtime</div>
+    <div><span class="num">13</span> Explanation layer, glossary &amp; speech</div>
+    <div><span class="num">14</span> Reference surfaces — sources, methodology, showcase</div>
+    <div><span class="num">15</span> The data pipeline (backend)</div>
+    <div><span class="num">16</span> The published dataset &amp; all 60 series</div>
+    <div><span class="num">17</span> Signals, yield curve &amp; freshness readings</div>
+    <div><span class="num">18</span> Security model</div>
+    <div><span class="num">19</span> Testing &amp; quality engineering</div>
+    <div><span class="num">20</span> Repository state</div>
+    <div><span class="num">21</span> What it can do today — and what it cannot</div>
+    <div><span class="num">22</span> Known gaps and remaining work</div>
+    <div><span class="num">23</span> Deployment &amp; operations</div>
+    <div><span class="num">A</span> Appendix A — full route list</div>
+    <div><span class="num">B</span> Appendix B — commands and gates</div>
+    <div><span class="num">C</span> Appendix C — documentation index</div>
+  </div>
+
+  <div class="note info"><strong>How this report was produced.</strong> Every number below was read from this working tree on 10 November 2026: the test suites, type checker, linter and production build were executed for this report; the dataset figures were parsed directly from <span class="mono">backend/snapshots/snapshot.json</span> and the manifest; the feature inventory was read from the source registries in <span class="mono">src/data/</span>. Nothing is inferred from a file's existence.</div>
+
+  <h3>Report at a glance</h3>
+  <table>
+    <thead><tr><th style="width:30%">Dimension</th><th>Current state</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Product stage</strong></td><td><span class="chip active">Feature-complete, locally verified</span> — all planned surfaces built and green; not yet pushed or deployed</td></tr>
+      <tr><td><strong>Frontend</strong></td><td>107 static pages · 37 components · 7.4 MB <span class="mono">dist/</span> · builds in 3.4 s</td></tr>
+      <tr><td><strong>Backend pipeline</strong></td><td>56 ingestion jobs · 7 providers wired · DuckDB store · checksummed snapshot publication</td></tr>
+      <tr><td><strong>AI runtime</strong></td><td><span class="chip active">Live-activated</span> against NVIDIA NIM — streaming chat, 3-audience Explain, narration fallback</td></tr>
+      <tr><td><strong>Quality gates</strong></td><td><span class="chip ok">All green</span> — 499 backend + 78 frontend tests, 0 type errors, clean lint, 107-page build</td></tr>
+      <tr><td><strong>Not done</strong></td><td>Equity/gold sourcing, BIS housing, GitHub CI runs, hosting and first deployment</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 01 EXECUTIVE SUMMARY -->
+<section class="page section">
+  <div class="kicker">01 · Executive summary</div>
+  <h2>The current stage</h2>
+  <p class="lead">OTRA is a working financial research workstation — not a mock-up and not a scaffold. A static Astro/Svelte site of 107 pages is fed by a Python pipeline that has ingested real observations from seven official providers, computed deterministic signals and a live US Treasury yield curve, and published a SHA-256-checksummed snapshot that the site reads while it builds. A separate AI runtime now serves grounded explanations, streaming chat and narration on top of that same snapshot. Every gate in this report was re-run today and is green.</p>
+
+  <div class="metrics">
+    <div class="metric"><div class="n">107</div><div class="l">HTML pages built</div></div>
+    <div class="metric"><div class="n">88,925</div><div class="l">Stored observations</div></div>
+    <div class="metric"><div class="n">60 / 8,360</div><div class="l">Series / points</div></div>
+    <div class="metric"><div class="n">499 + 78</div><div class="l">Tests passing</div></div>
+  </div>
+
+  <h3>Where the project stands</h3>
+  <p>The work has moved through four stages, all of them complete in this tree:</p>
+  <table>
+    <thead><tr><th style="width:20%">Stage</th><th style="width:34%">What it delivered</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Frontend</strong></td><td>Full editorial product: 107 pages across markets, economies, history, times, signals, labs, research and reference</td><td><span class="chip ok">Complete</span></td></tr>
+      <tr><td><strong>Data pipeline</strong></td><td>Hardened fetchers, seven provider adapters, DuckDB store, deterministic analytics, atomic checksummed snapshot publication</td><td><span class="chip ok">Complete</span></td></tr>
+      <tr><td><strong>Live data activation</strong></td><td>FRED series activated, real observations published to the frontend, defects exposed by live data found and fixed</td><td><span class="chip ok">Complete</span></td></tr>
+      <tr><td><strong>AI runtime</strong></td><td>Explain This, narration and Ask OTRA chat, grounded in the published snapshot with a numeric-integrity guard; live NVIDIA NIM activation verified</td><td><span class="chip ok">Complete</span></td></tr>
+      <tr><td><strong>Hardening &amp; verification</strong></td><td>Security hardening, maintenance tooling, CI workflows, four browser harnesses, full documentation set</td><td><span class="chip ok">Complete</span></td></tr>
+      <tr><td><strong>Deployment</strong></td><td>Hosting, domain, response headers on a real host, first push to GitHub</td><td><span class="chip bad">Not started</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Key findings</h3>
+  <ul>
+    <li><strong>The product works end to end.</strong> Ingest → canonical storage → analytics → snapshot → checksum verification → static build → browser rendering all function, and the build was re-run for this report (107 pages, 3.39 s).</li>
+    <li><strong>The data is real and provenance-tracked.</strong> FRED, US Treasury, World Bank, ECB, Eurostat, CoinGecko and BLS are wired through hardened adapters; the store holds 88,925 observations and the snapshot publishes 60 series / 8,360 points, every one of them <span class="chip ok">observed</span>.</li>
+    <li><strong>The honesty contract is enforced in code.</strong> Sourced observations and labelled illustrative references never blur. A metric with no observation renders as <em>unavailable</em> — never zero, never a plausible fabrication. Three signals stay unavailable precisely because their inputs do not exist.</li>
+    <li><strong>The AI layer is live and grounded.</strong> Chat and Explain were verified against NVIDIA NIM: streamed answers quote the exact published figures (3.71725 % CPI, 3.88 % DFF), and a numeric guard rejects any answer containing a number absent from the validated context.</li>
+    <li><strong>Engineering discipline is high.</strong> Atomic publication, SHA-256 manifests, SSRF/secret hardening, per-job failure isolation, backup/restore with zip-slip defence, and a documented accepted-risk register.</li>
+    <li><strong>The repository has a large uncommitted body of work.</strong> HEAD is <span class="mono">32ca8d4</span> with 64 modified and 20 untracked files — the AI runtime, maintenance module, CI workflows, secret scan and the whole <span class="mono">docs/</span> tree. This is the single most important repository-state fact.</li>
+    <li><strong>What remains is mostly external.</strong> Equity-index and gold licensing, BIS housing integration, China M2, GitHub CI execution and an actual deployment — not core product work.</li>
+  </ul>
+
+  <div class="note okbox"><strong>Verified for this report (10 November 2026):</strong> backend <strong>499 passed</strong> (30.6 s) · frontend <strong>78 passed</strong> · typecheck <strong>0 errors / 0 warnings</strong> · lint <strong>clean</strong> · production build <strong>107 pages</strong> in 3.39 s → 7.4 MB · snapshot manifest hash matches.</div>
+
+  <h3>Honest limitations, stated plainly</h3>
+  <ul class="cols2">
+    <li>Nothing has been pushed to GitHub or deployed to a host.</li>
+    <li>Five equity indices and gold are explicitly illustrative — no licensed source is configured.</li>
+    <li>Three of eight signals are deliberately unavailable (no valid input series exists).</li>
+    <li>No release vintages, so the Time Machine cannot claim point-in-time truth.</li>
+    <li>Cloud TTS is not configured; narration falls back to the browser voice.</li>
+    <li>The GitHub workflows have never executed on GitHub.</li>
+  </ul>
+</section>
+
+<!-- 02 IDENTITY -->
+<section class="page section">
+  <div class="kicker">02 · Project identity</div>
+  <h2>What OTRA is</h2>
+  <p><strong>OTRA</strong> — branded “The Global Observatory” / “Global Financial Intelligence” — is an editorial financial research workstation. It combines cross-asset market intelligence, macro dossiers for six economies, thirteen historical crisis episodes, a comparison engine, eight macro signals, six analytical labs, a research workbench with an AI chat, and a five-edition newsroom.</p>
+
+  <p>Architecturally it is <strong>three components with deliberately separate lifecycles</strong>:</p>
+  <div class="flow">
+    <div class="box"><strong>Providers</strong><br><span class="tiny">7 official APIs</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Pipeline</strong><br><span class="tiny">Python · DuckDB</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Snapshot</strong><br><span class="tiny">JSON + SHA-256</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Static build</strong><br><span class="tiny">Astro → dist/</span></div><div class="arrow">→</div>
+    <div class="box"><strong>107 pages</strong><br><span class="tiny">no runtime API</span></div>
+  </div>
+  <div class="flow">
+    <div class="box"><strong>AI runtime</strong><br><span class="tiny">optional · :8787</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Same snapshot</strong><br><span class="tiny">grounded context</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Explain · Chat · TTS</strong><br><span class="tiny">SSE streaming</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Browser</strong><br><span class="tiny">fallback if no key</span></div>
+  </div>
+
+  <div class="note"><strong>Separation:</strong> there is no database service, no user account and no admin API. The pipeline is a scheduled batch job; the site is a static bundle; the AI runtime is optional and reads only the published snapshot. This keeps the attack surface and operational cost near zero.</div>
+
+  <h3>The design contract — two kinds of number, never mixed</h3>
+  <table>
+    <thead><tr><th style="width:24%">Kind</th><th>Meaning</th><th style="width:26%">How it is marked</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Sourced observation</strong></td><td>Fetched from an official provider, stored with provenance, revision state and provider-native frequency</td><td><span class="chip ok">observed</span> · <span class="chip info">revised</span> · <span class="chip inactive">provisional</span></td></tr>
+      <tr><td><strong>Illustrative reference</strong></td><td>Deterministic reference series used only where no verified source exists (Jan 2015 → Jun 2025)</td><td><span class="chip bad">illustrative</span> — labelled in the UI and on the Sources page</td></tr>
+    </tbody>
+  </table>
+  <p>There is no silent substitution, no zero-filled gap, and no synthetic value presented as a measurement. The backend publishes four states; the frontend loader passes all four through unchanged and never promotes an unknown state to <span class="mono">observed</span>.</p>
+
+  <h3>Technology stack</h3>
+  <table>
+    <thead><tr><th style="width:20%">Layer</th><th style="width:34%">Technology</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>Frontend</td><td>Astro 7.4 · Svelte 5.38 · TypeScript 5.9 · Highcharts 12.4</td><td>Static rendering, interactive islands, charts and maps</td></tr>
+      <tr><td>Typography</td><td>Newsreader variable serif · IBM Plex Sans</td><td>Bundled locally — no external font requests</td></tr>
+      <tr><td>Styling</td><td>Hand-built CSS design system (no UI framework)</td><td>Editorial grid, paper/ink/burgundy palette, 25 design tokens</td></tr>
+      <tr><td>Backend</td><td>Python 3.11+ · httpx · Pydantic · DuckDB</td><td>Fetch, validate, store, analyse, publish</td></tr>
+      <tr><td>AI runtime</td><td>FastAPI · httpx · OpenAI-compatible endpoints</td><td>Explain, SSE chat, TTS — optional, keyless by default</td></tr>
+      <tr><td>Storage</td><td>DuckDB (8.5 MB) + Parquet</td><td>Canonical observation store, revision-aware upserts</td></tr>
+      <tr><td>Delivery</td><td>Static <span class="mono">dist/</span> (7.4 MB)</td><td>No server process, no runtime data API</td></tr>
+      <tr><td>Automation</td><td>GitHub Actions (CI + daily refresh) · Dependabot</td><td>Secret scan, lint/typecheck/test/build, pipeline refresh</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Code footprint</h3>
+  <table style="width:70%">
+    <thead><tr><th>Area</th><th class="r">Lines of code</th></tr></thead>
+    <tbody>
+      <tr><td>Frontend source (<span class="mono">src/</span> — .ts, .svelte, .astro)</td><td class="r">11,045</td></tr>
+      <tr><td>Backend source (<span class="mono">backend/src/</span> — .py)</td><td class="r">7,894</td></tr>
+      <tr><td>Backend tests (<span class="mono">backend/tests/</span>)</td><td class="r">4,840</td></tr>
+      <tr><td>Frontend tests + browser harnesses (<span class="mono">tests/</span>)</td><td class="r">1,734</td></tr>
+      <tr><td><strong>Total</strong></td><td class="r"><strong>25,513</strong></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 03 GATES -->
+<section class="page section">
+  <div class="kicker">03 · Verification</div>
+  <h2> Gates re-run for this report</h2>
+  <p class="lead">Every command below was executed in this working tree on 10 November 2026. Results are copied from command output.</p>
+
+  <table>
+    <thead><tr><th style="width:22%">Gate</th><th style="width:30%">Command</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Backend tests</strong></td><td class="mono">python -m pytest -q</td><td><span class="chip ok">499 passed</span> in 30.57 s, exit 0</td></tr>
+      <tr><td><strong>Frontend tests</strong></td><td class="mono">npm test</td><td><span class="chip ok">78 passed</span>, 0 failed, 0 skipped</td></tr>
+      <tr><td><strong>Type checking</strong></td><td class="mono">npm run typecheck</td><td><span class="chip ok">0 errors, 0 warnings</span> (astro check + svelte-check)</td></tr>
+      <tr><td><strong>Linting</strong></td><td class="mono">npm run lint</td><td><span class="chip ok">Clean</span>, exit 0</td></tr>
+      <tr><td><strong>Production build</strong></td><td class="mono">npm run build</td><td><span class="chip ok">107 pages</span> built in 3.39 s → 7.4 MB <span class="mono">dist/</span></td></tr>
+      <tr><td><strong>Snapshot integrity</strong></td><td class="mono">manifest SHA-256</td><td><span class="chip ok">Matches</span> — <span class="mono">ebd30943a8d7ed48…</span></td></tr>
+      <tr><td><strong>Data sync gate</strong></td><td class="mono">prebuild → data:sync</td><td><span class="chip ok">Verified</span> before every build (60 series copied)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Historical gate record (from VALIDATION.md)</h3>
+  <p class="small">The project keeps a dated verification record. The most recent passes:</p>
+  <table>
+    <thead><tr><th style="width:16%">Date</th><th>What was verified</th></tr></thead>
+    <tbody>
+      <tr><td><strong>2026-10-30</strong></td><td>Keyless pipeline, snapshot publication, frontend integration</td></tr>
+      <tr><td><strong>2026-10-31</strong></td><td>FRED activation with a locally configured key; monthly CPI and fed-funds series; partial-refresh publication; the payload and alignment defects the new data exposed</td></tr>
+      <tr><td><strong>2026-11-03</strong></td><td>Full pipeline run: <strong>56/56 jobs ok, 88,921 observations, 47 gaps, 0 failures</strong>; four browser harnesses green (180 route×width loads, 41 hydration assertions); <span class="mono">doctor</span> 7/7; secret scan clean</td></tr>
+      <tr><td><strong>2026-11-09 (a–c)</strong></td><td>AI runtime integration → AI Brain repair → <strong>live NVIDIA NIM activation</strong>: streamed chat, 3-audience Explain 6/6 valid, numeric guard 0 violations, browser CDP 15/15</td></tr>
+      <tr><td><strong>2026-11-10</strong></td><td><em>This report</em> — 499 backend, 78 frontend, typecheck, lint, 107-page build</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note warn"><strong>Not verified (consistent across every record):</strong> nothing has been pushed to GitHub, so neither workflow has run there; response headers (CSP, HSTS, X-Frame-Options) have never been observed on a live host; there is no hosting, DNS or deployment; cloud TTS is unconfigured; and answer quality across all five AI models is unmeasured (<span class="mono">gpt_oss</span> never responded and <span class="mono">muse_glimmer</span> exceeded the request budget in testing).</div>
+
+  <h3>Browser verification (four dependency-free CDP harnesses)</h3>
+  <table>
+    <thead><tr><th style="width:30%">Harness</th><th style="width:34%">Scope</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">live-walkthrough.mjs</td><td>30 routes × 6 widths (1920 → 1024)</td><td><span class="chip ok">All checks pass</span> — no overflow, no console errors</td></tr>
+      <tr><td class="mono">gate-check.mjs</td><td>Responsive gate at 1024 / 1023 / 900 / 375 px</td><td><span class="chip ok">4/4</span></td></tr>
+      <tr><td class="mono">deep-interactions.mjs</td><td>Search, Time Machine, Chronoscape deep link, speech</td><td><span class="chip ok">10/10</span></td></tr>
+      <tr><td class="mono">hydration-check.mjs</td><td>8 signal pages, matrix, sources, replay labels, 404</td><td><span class="chip ok">41/41</span> — the DOM shows the published readings</td></tr>
+      <tr><td class="mono">AI browser check</td><td>Live research chat against the real AI service</td><td><span class="chip ok">15/15</span> — streamed answer quotes 3.71725 and 3.88</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">These are plain-Node Chrome DevTools Protocol scripts driving headless Chrome against <span class="mono">npm run preview</span>. Playwright is deliberately not a dependency.</p>
+</section>
+
+<!-- 04 PAGE INVENTORY -->
+<section class="page section">
+  <div class="kicker">04 · Product surface</div>
+  <h2>Complete page inventory — 107 pages</h2>
+  <p class="lead">The built site contains exactly 107 HTML pages, confirmed by counting <span class="mono">dist/**/*.html</span> after the build run for this report.</p>
+
+  <table>
+    <thead><tr><th style="width:22%">Area</th><th class="c" style="width:9%">Pages</th><th>Routes and purpose</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Observatory</strong></td><td class="c">1</td><td><span class="mono">/</span> — connected home: market strip, cross-asset chart with drawdown, macro matrix, growth/inflation quadrant, active signals, editorial lead, plain-English summary</td></tr>
+      <tr><td><strong>Markets</strong></td><td class="c">11</td><td><span class="mono">/markets</span> + 10 instrument dossiers across 5 asset classes (equity, commodity, FX, digital, rates)</td></tr>
+      <tr><td><strong>Economies</strong></td><td class="c">7</td><td><span class="mono">/economies</span> + 6 country dossiers (US, UK, Japan, China, India, Eurozone) with ten-dimensional Country DNA</td></tr>
+      <tr><td><strong>World / History</strong></td><td class="c">20</td><td><span class="mono">/world</span> (Chronoscape) + 13 event dossiers + 6 crisis replay pages</td></tr>
+      <tr><td><strong>OTRA Times</strong></td><td class="c">46</td><td><span class="mono">/times</span> + 5 edition indexes × 5 section pages + 15 authored articles</td></tr>
+      <tr><td><strong>Compare</strong></td><td class="c">1</td><td>Two/three-way comparison of markets, economies, periods or regimes on a shared scale</td></tr>
+      <tr><td><strong>Signals</strong></td><td class="c">9</td><td><span class="mono">/signals</span> matrix + 8 condition dossiers</td></tr>
+      <tr><td><strong>Research</strong></td><td class="c">1</td><td>Ask OTRA chat above the structured research workbench</td></tr>
+      <tr><td><strong>Labs</strong></td><td class="c">7</td><td><span class="mono">/labs</span> + 6 experiments</td></tr>
+      <tr><td><strong>Reference</strong></td><td class="c">4</td><td><span class="mono">/sources</span>, <span class="mono">/methodology</span>, <span class="mono">/showcase</span>, <span class="mono">404</span></td></tr>
+      <tr><td><strong>Total</strong></td><td class="c"><strong>107</strong></td><td class="tiny">Full route list in Appendix A</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Component library — 37 components in 13 groups</h3>
+  <table class="small">
+    <thead><tr><th style="width:20%">Group</th><th>Components</th></tr></thead>
+    <tbody>
+      <tr><td><strong>charts</strong></td><td class="mono">Chart.svelte</td></tr>
+      <tr><td><strong>economies</strong></td><td class="mono">CountryDNA · EconomyBoard · MacroMatrix · MacroTrends · Quadrant</td></tr>
+      <tr><td><strong>editorial</strong></td><td class="mono">Edition.astro</td></tr>
+      <tr><td><strong>explain</strong></td><td class="mono">DesktopRequiredGate · ExplainThis · ExplanationDepthSelector · ExplanationPanel · FinanceTerm · PlainEnglishSummary · SpeechControls</td></tr>
+      <tr><td><strong>history</strong></td><td class="mono">CausalGraph · Chronoscape · Replay</td></tr>
+      <tr><td><strong>labs</strong></td><td class="mono">CorrelationLab · DrawdownLab · MacroRelationships · RegimeLab · Scanner · YieldCurve</td></tr>
+      <tr><td><strong>maps</strong></td><td class="mono">WorldMap</td></tr>
+      <tr><td><strong>markets</strong></td><td class="mono">MarketAnalysis · MarketBoard · MarketChart · MarketQuote · MarketStrip</td></tr>
+      <tr><td><strong>navigation</strong></td><td class="mono">GlobalControls</td></tr>
+      <tr><td><strong>research</strong></td><td class="mono">Compare · ResearchChat · ResearchWorkbench</td></tr>
+      <tr><td><strong>shared</strong></td><td class="mono">Logo · SourceNote · ViewportPreview</td></tr>
+      <tr><td><strong>signals</strong></td><td class="mono">SignalDetail · SignalMatrix · SignalPreview</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Content inventory (read from the source registries)</h3>
+  <div class="metrics">
+    <div class="metric"><div class="n">10</div><div class="l">Market dossiers</div></div>
+    <div class="metric"><div class="n">6 × 10</div><div class="l">Economy dimensions</div></div>
+    <div class="metric"><div class="n">13 + 6</div><div class="l">Events + replays</div></div>
+    <div class="metric"><div class="n">5 / 15</div><div class="l">Editions / articles</div></div>
+    <div class="metric"><div class="n">8</div><div class="l">Signals</div></div>
+    <div class="metric"><div class="n">6</div><div class="l">Labs</div></div>
+    <div class="metric"><div class="n">34</div><div class="l">Explanations</div></div>
+    <div class="metric"><div class="n">23</div><div class="l">Glossary terms</div></div>
+  </div>
+</section>
+
+<!-- 05 OBSERVATORY -->
+<section class="page section">
+  <div class="kicker">05 · Observatory &amp; global features</div>
+  <h2>The home page and cross-cutting features</h2>
+
+  <h3>Observatory (<span class="mono">/</span>)</h3>
+  <p>The front door to the intelligence model. It combines:</p>
+  <ul class="cols2">
+    <li><strong>Market strip</strong> — live ticker of the ten instruments with source labelling</li>
+    <li><strong>Cross-asset performance chart</strong> — lines normalised to 100 at the window start so paths compare directly, with drawdown shading</li>
+    <li><strong>Global Macro Monitor</strong> — growth, inflation, policy rate and liquidity matrix across the six economies</li>
+    <li><strong>Growth / inflation quadrant</strong> — regime positioning of each economy</li>
+    <li><strong>Conditions / signals preview</strong> — the active thresholds with strength and duration</li>
+    <li><strong>Editorial lead + plain-English summary</strong> — the “current answer in one place” with links into the evidence</li>
+    <li><strong>Historical context strip</strong> — links into the Chronoscape</li>
+    <li><strong>Sourced vs illustrative labelling</strong> on every panel</li>
+  </ul>
+
+  <h3>Global Time Machine</h3>
+  <p>Every surface shares one as-of date context. The picker in <span class="mono">GlobalControls.svelte</span> filters observations through <span class="mono">available()</span>, hides retrospective prose in “Visible Then” mode, and is deep-linkable via <span class="mono">?t=</span>. Search, charts, signals and dossiers all honour it.</p>
+  <div class="note warn"><strong>Disclosed limitation:</strong> the dataset has no release vintages (ALFRED), so <span class="mono">availableAt</span> is a conservative period end rather than a true point-in-time release date. The “Visible Then” view therefore cannot claim point-in-time truth — the interface says so explicitly.</div>
+
+  <h3>Global search</h3>
+  <p>Keyboard-accessible search across markets, economies, events, signals, labs and articles, filtered by the Time Machine context.</p>
+
+  <h3>Explanation layer (Explain This)</h3>
+  <p>34 authored explanations, each available at three depths — <strong>Student / Teacher / Professional</strong> — surfaced as an inline panel on every major section. Each entry carries <span class="mono">whatShows</span>, <span class="mono">whyItMatters</span>, <span class="mono">whatToNotice</span>, linked glossary terms and a source context string. When the AI runtime is configured, the panel asks the service first and falls back to the authored reference text on any failure — it never shows a partial answer.</p>
+
+  <h3>Narration (speech)</h3>
+  <p>Optional text-to-speech. <span class="mono">src/services/speech.ts</span> calls <span class="mono">POST /api/v1/ai/speech</span> first; on a <span class="mono">503</span>, a non-audio response or any error it falls back to the browser's <span class="mono">SpeechSynthesis</span> voice, so listening always works locally with zero configuration. No provider key ever ships to the browser.</p>
+
+  <h3>Finance-term glossary</h3>
+  <p>23 terms with short definitions, surfaced inline through <span class="mono">FinanceTerm.svelte</span> — policy rate, real rate, yield curve, current account, fiscal balance, basis points, monetary policy, fiscal policy, percentile, regime, drawdown, volatility, correlation, normalized, GDP, inflation, credit, liquidity, recovery, inversion, and others.</p>
+
+  <h3>Responsive &amp; accessibility behaviour</h3>
+  <ul>
+    <li>Six responsive breakpoints; a desktop-required gate below 1024 px hides <span class="mono">#main</span> on the dense analytical pages (verified 4/4 widths).</li>
+    <li>Keyboard-accessible dialogs, focus states, and reduced-motion support.</li>
+    <li>Light and dark themes; the editorial design is intentionally preserved from the original frontend.</li>
+    <li>Fonts and geography bundled locally — no external requests at runtime.</li>
+  </ul>
+
+  <h3>Design system</h3>
+  <p>Warm paper (<span class="mono">#f4f1e9</span>), ink (<span class="mono">#263337</span>), burgundy (<span class="mono">#7f2d43</span>), gold and night surfaces; Newsreader serif headlines with IBM Plex Sans UI; 3 px radius; 25 design tokens; light/dark themes. Bespoke CSS — no UI framework.</p>
+</section>
+
+<!-- 06 MARKETS -->
+<section class="page section">
+  <div class="kicker">06 · Markets</div>
+  <h2>Ten instrument dossiers</h2>
+  <p class="lead">Five asset classes: equity, commodity, FX, digital and rates. Four instruments read published observations; six are explicitly illustrative.</p>
+
+  <h3>What the markets board offers</h3>
+  <ul class="cols2">
+    <li>Cross-asset board with table view and normalised trajectory view</li>
+    <li>Per-instrument dossier: price chart, performance horizons, drawdown, volatility, correlations</li>
+    <li>Policy links connecting the instrument to its macro driver economy</li>
+    <li>Asset-class and region filters</li>
+    <li>Source note on every chart — sourced or illustrative, never ambiguous</li>
+    <li>Editorial “focus” and analyst note per instrument</li>
+  </ul>
+
+  <h3>The ten instruments</h3>
+  <table>
+    <thead><tr><th style="width:17%">Instrument</th><th class="c" style="width:8%">Ticker</th><th class="c" style="width:13%">Class</th><th class="c" style="width:14%">Region</th><th class="c" style="width:16%">Data status</th><th>Published series</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Bitcoin</strong></td><td class="c mono">BTC</td><td class="c">Digital</td><td class="c">Global</td><td class="c"><span class="chip ok">Sourced</span></td><td class="mono small">crypto.bitcoin · CoinGecko daily</td></tr>
+      <tr><td><strong>US 10-year Treasury</strong></td><td class="c mono">US10Y</td><td class="c">Rates</td><td class="c">United States</td><td class="c"><span class="chip ok">Sourced</span></td><td class="mono small">mkt.us10y · FRED daily</td></tr>
+      <tr><td><strong>WTI Crude</strong></td><td class="c mono">WTI</td><td class="c">Commodity</td><td class="c">Global</td><td class="c"><span class="chip ok">Sourced</span></td><td class="mono small">mkt.wti · FRED DCOILWTICO</td></tr>
+      <tr><td><strong>US Dollar Index</strong></td><td class="c mono">DXY</td><td class="c">FX</td><td class="c">Global</td><td class="c"><span class="chip ok">Sourced</span></td><td class="mono small">mkt.dxy · FRED DTWEXBGS (broad index)</td></tr>
+      <tr><td><strong>Gold</strong></td><td class="c mono">XAU</td><td class="c">Commodity</td><td class="c">Global</td><td class="c"><span class="chip bad">Illustrative</span></td><td class="small">No licensed source — FRED LBMA ids 404, LBMA JSON unreachable (gap Q2)</td></tr>
+      <tr><td><strong>S&amp;P 500</strong></td><td class="c mono">SPX</td><td class="c">Equity</td><td class="c">United States</td><td class="c"><span class="chip bad">Illustrative</span></td><td class="small">FRED <span class="mono">SP500</span> verified reachable but not integrated (gap Q1)</td></tr>
+      <tr><td><strong>Nasdaq 100</strong></td><td class="c mono">NDX</td><td class="c">Equity</td><td class="c">United States</td><td class="c"><span class="chip bad">Illustrative</span></td><td class="small">NASDAQ Composite ≠ Nasdaq-100; no verified source for NDX</td></tr>
+      <tr><td><strong>NIFTY 50</strong></td><td class="c mono">NIFTY</td><td class="c">Equity</td><td class="c">India</td><td class="c"><span class="chip bad">Illustrative</span></td><td class="small">No verified free licensed source</td></tr>
+      <tr><td><strong>Nikkei 225</strong></td><td class="c mono">N225</td><td class="c">Equity</td><td class="c">Japan</td><td class="c"><span class="chip bad">Illustrative</span></td><td class="small">No verified free licensed source</td></tr>
+      <tr><td><strong>STOXX Europe 600</strong></td><td class="c mono">SXXP</td><td class="c">Equity</td><td class="c">Europe</td><td class="c"><span class="chip bad">Illustrative</span></td><td class="small">No verified free licensed source</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><strong>How illustrative series work:</strong> <span class="mono">makeSeries()</span> generates a deterministic reference path (drift + two sine cycles + a COVID gaussian + a tightening gaussian) over 126 monthly points from Jan 2015. Every point carries <span class="mono">sourceId: 'otra-reference'</span> and <span class="mono">status: 'illustrative'</span>, and the UI prints “Illustrative reference data · not live”. The series is never mixed with sourced data on the same line without that label.</div>
+
+  <div class="note okbox"><strong>Latest build consequence:</strong> payload optimisation reduced <span class="mono">/markets</span> from 456 KB → 48 KB and <span class="mono">/markets/wti-crude</span> from 419 KB → 38 KB, because components now import shared data modules instead of receiving whole datasets as inline props.</div>
+</section>
+
+<!-- 07 ECONOMIES -->
+<section class="page section">
+  <div class="kicker">07 · Economies</div>
+  <h2>Six dossiers, ten dimensions each</h2>
+  <p class="lead">Sixty economy-dimension slots (6 economies × 10 dimensions). Twenty-five are backed by published provider observations; thirty-five remain explicitly labelled illustrative.</p>
+
+  <h3>The ten Country DNA dimensions</h3>
+  <table style="width:78%">
+    <thead><tr><th style="width:20%">Key</th><th>Dimension</th><th class="c" style="width:16%">Unit</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">growth</td><td>Real GDP growth</td><td class="c">% YoY</td></tr>
+      <tr><td class="mono">inflation</td><td>Consumer inflation</td><td class="c">% YoY</td></tr>
+      <tr><td class="mono">policy</td><td>Policy rate</td><td class="c">%</td></tr>
+      <tr><td class="mono">labour</td><td>Unemployment</td><td class="c">%</td></tr>
+      <tr><td class="mono">credit</td><td>Private credit growth</td><td class="c">% YoY</td></tr>
+      <tr><td class="mono">liquidity</td><td>Money supply growth</td><td class="c">% YoY</td></tr>
+      <tr><td class="mono">housing</td><td>House-price growth</td><td class="c">% YoY</td></tr>
+      <tr><td class="mono">trade</td><td>Current account</td><td class="c">% GDP</td></tr>
+      <tr><td class="mono">fiscal</td><td>Fiscal balance</td><td class="c">% GDP</td></tr>
+      <tr><td class="mono">currency</td><td>Currency index</td><td class="c">index</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Sourcing by economy</h3>
+  <table>
+    <thead><tr><th style="width:18%">Economy</th><th class="c" style="width:12%">Sourced</th><th>Sourced dimensions → published series</th></tr></thead>
+    <tbody>
+      <tr><td><strong>United States</strong></td><td class="c"><span class="chip ok">6 of 10</span></td><td class="small">growth <span class="mono">us.gdp_growth</span> · inflation <span class="mono">us.cpi_yoy</span> (monthly FRED) · labour <span class="mono">us.unemployment</span> · policy <span class="mono">us.policy_rate</span> · trade <span class="mono">us.current_account</span> · fiscal <span class="mono">us.fiscal_balance</span></td></tr>
+      <tr><td><strong>United Kingdom</strong></td><td class="c"><span class="chip ok">5 of 10</span></td><td class="small">growth · inflation · labour · trade · fiscal (all World Bank annual)</td></tr>
+      <tr><td><strong>India</strong></td><td class="c"><span class="chip ok">5 of 10</span></td><td class="small">growth · inflation · labour · trade · fiscal (all World Bank annual)</td></tr>
+      <tr><td><strong>Japan</strong></td><td class="c"><span class="chip ok">4 of 10</span></td><td class="small">growth · inflation · labour · trade — World Bank publishes no general-government balance for Japan in this indicator set, so fiscal keeps its reference series</td></tr>
+      <tr><td><strong>China</strong></td><td class="c"><span class="chip ok">4 of 10</span></td><td class="small">growth · inflation · labour · trade</td></tr>
+      <tr><td><strong>Eurozone</strong></td><td class="c"><span class="chip active">1 of 10</span></td><td class="small">inflation only — <span class="mono">ea20.hicp_inflation</span> from Eurostat. Germany's national series is never used as a proxy.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>What the dossier shows</h3>
+  <ul class="cols2">
+    <li><strong>Macro board</strong> — the ten dimensions with level, direction and historical percentile</li>
+    <li><strong>Country DNA</strong> — standardised ten-dimensional position</li>
+    <li><strong>Macro matrix / trends / quadrant</strong> — cross-economy comparison views</li>
+    <li><strong>Regime label</strong> — e.g. “Late expansion”, “Disinflationary repair”, “Policy normalization”</li>
+    <li><strong>Analyst summary + vulnerability note</strong> per economy</li>
+    <li><strong>Related markets</strong> — linked instruments per economy</li>
+    <li><strong>Policy watch statement</strong> — the relationship to monitor</li>
+    <li><strong>Source note</strong> — “Published observations · world_bank, fred, bls · latest 2026-10-31” or the illustrative label</li>
+  </ul>
+
+  <div class="note"><strong>Unit discipline:</strong> the provider's own unit always wins. A World Bank level in % of GDP is never displayed as a year-over-year growth rate. Monthly CPI year-over-year is preferred over the annual World Bank figure for the US inflation dimension because it is the better measure of current inflation — both carry unit <span class="mono">% YoY</span>.</div>
+</section>
+
+<!-- 08 HISTORY -->
+<section class="page section">
+  <div class="kicker">08 · Chronoscape &amp; history</div>
+  <h2>Thirteen events, six crisis replays</h2>
+
+  <h3>Chronoscape (<span class="mono">/world</span>)</h3>
+  <p>The history surface combines a world map with a causal-transmission graph:</p>
+  <ul class="cols2">
+    <li><strong>World map</strong> — geography of each episode (Americas, Asia, Europe, Global)</li>
+    <li><strong>Causal graph</strong> — trigger → transmission → impact → response → legacy chain per event</li>
+    <li><strong>Event filters</strong> — by region, type and severity tier</li>
+    <li><strong>Timeline view</strong> — episodes ordered chronologically, 1929 → present</li>
+    <li><strong>Deep links</strong> — every event and replay is individually addressable</li>
+    <li><strong>Severity metrics</strong> — peak drawdown and duration in months per episode</li>
+  </ul>
+
+  <h3>The thirteen historical dossiers</h3>
+  <table>
+    <thead><tr><th style="width:24%">Event</th><th class="c" style="width:15%">Window</th><th class="c" style="width:12%">Region</th><th class="c" style="width:13%">Type</th><th class="c" style="width:9%">Tier</th><th class="c">Drawdown</th></tr></thead>
+    <tbody>
+      <tr><td><strong>The Great Depression</strong></td><td class="c">1929-10-24 → 1933-03-09</td><td class="c">Americas</td><td class="c">Financial</td><td class="c">1</td><td class="c">−74 %</td></tr>
+      <tr><td><strong>The oil shock</strong></td><td class="c">1973-10-17 → 1974-03-18</td><td class="c">Global</td><td class="c">Commodity</td><td class="c">1</td><td class="c">+45 %</td></tr>
+      <tr><td><strong>The Great Inflation</strong></td><td class="c">1970-01-01 → 1982-12-31</td><td class="c">Americas</td><td class="c">Inflation</td><td class="c">2</td><td class="c">−77 %</td></tr>
+      <tr><td><strong>The Volcker shock</strong></td><td class="c">1979-10-06 → 1982-11-30</td><td class="c">Americas</td><td class="c">Policy</td><td class="c">2</td><td class="c">−77 %</td></tr>
+      <tr><td><strong>Black Monday</strong></td><td class="c">1987-10-19 → 1987-12-31</td><td class="c">Americas</td><td class="c">Financial</td><td class="c">1</td><td class="c">−74 %</td></tr>
+      <tr><td><strong>Japan's balance-sheet recession</strong></td><td class="c">1989-12-29 → 2003-04-30</td><td class="c">Asia</td><td class="c">Financial</td><td class="c">2</td><td class="c">+139 %</td></tr>
+      <tr><td><strong>The Asian financial crisis</strong></td><td class="c">1997-07-02 → 1998-12-31</td><td class="c">Asia</td><td class="c">Currency</td><td class="c">2</td><td class="c">+101 %</td></tr>
+      <tr><td><strong>The dot-com reversal</strong></td><td class="c">2000-03-10 → 2002-10-09</td><td class="c">Americas</td><td class="c">Financial</td><td class="c">1</td><td class="c">−122 %</td></tr>
+      <tr><td><strong>Global financial crisis</strong></td><td class="c">2007-10-09 → 2009-03-09</td><td class="c">Global</td><td class="c">Financial</td><td class="c">1</td><td class="c">−56 %</td></tr>
+      <tr><td><strong>Eurozone debt crisis</strong></td><td class="c">2010-04-23 → 2012-07-26</td><td class="c">Europe</td><td class="c">Sovereign</td><td class="c">2</td><td class="c">−38 %</td></tr>
+      <tr><td><strong>The Covid crash</strong></td><td class="c">2020-02-19 → 2020-03-23</td><td class="c">Global</td><td class="c">Exogenous</td><td class="c">1</td><td class="c">−33 %</td></tr>
+      <tr><td><strong>The inflation cycle</strong></td><td class="c">2021-01-01 → 2023-12-31</td><td class="c">Global</td><td class="c">Inflation</td><td class="c">2</td><td class="c">—</td></tr>
+      <tr><td><strong>Banking stress</strong></td><td class="c">2023-03-08 → 2023-05-01</td><td class="c">Americas</td><td class="c">Financial</td><td class="c">3</td><td class="c">—</td></tr>
+    </tbody>
+  </table>
+  <p class="tiny muted">Severity tiers: 1 = full crisis replay available · 2 = dossier with deeper causal chain · 3 = dossier. Values read from <span class="mono">src/data/history.ts</span>.</p>
+
+  <h3>Six interactive crisis replays</h3>
+  <p>Tier-1 episodes advance frame by frame through the causal chain, with headline sequences, macro readings and layer toggles (all / macro / market). The six replayable episodes are: <strong>Great Depression, oil shock, Black Monday, dot-com reversal, global financial crisis, Covid crash</strong>.</p>
+  <div class="note warn"><strong>Labelled honestly:</strong> replay paths are <em>declared reconstructions</em>. The replay page renders “illustrative reconstruction, not actual historical prices” and the dossier renders “constructed values, not historical market observations”. This was verified in a real browser, not only in source.</div>
+
+  <h3>Per-event dossier contents</h3>
+  <ul class="cols2">
+    <li>Summary and five-stage causal narrative (trigger → transmission → impact → response → legacy)</li>
+    <li>Severity and duration metrics</li>
+    <li>Transmission / causal graph view</li>
+    <li>Links to related markets, economies and signals</li>
+    <li>Related historical analogues</li>
+    <li>Deep-linkable URL for sharing</li>
+  </ul>
+</section>
+
+<!-- 09 TIMES -->
+<section class="page section">
+  <div class="kicker">09 · OTRA Times</div>
+  <h2>Five editions, fifteen articles</h2>
+  <p class="lead">A built-in newsroom: five curated editions, each with a front page and five section pages, carrying fifteen authored long-form articles.</p>
+
+  <h3>The five editions</h3>
+  <table>
+    <thead><tr><th style="width:22%">Edition</th><th>Subtitle</th><th class="c" style="width:14%">Focus</th></tr></thead>
+    <tbody>
+      <tr><td><strong>The reference edition</strong><div class="tiny mono">current</div></td><td>Growth holds. The distribution of risk changes.</td><td class="c">Present day</td></tr>
+      <tr><td><strong>September 2008</strong><div class="tiny mono">september-2008</div></td><td>The week that rewrote the financial system.</td><td class="c">GFC</td></tr>
+      <tr><td><strong>March 2000</strong><div class="tiny mono">march-2000</div></td><td>Innovation is real. Valuation still matters.</td><td class="c">Dot-com peak</td></tr>
+      <tr><td><strong>October 1987</strong><div class="tiny mono">october-1987</div></td><td>A market discovers the limits of liquidity.</td><td class="c">Black Monday</td></tr>
+      <tr><td><strong>March 2020</strong><div class="tiny mono">march-2020</div></td><td>An economic sudden stop without a conventional precedent.</td><td class="c">Covid crash</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Page structure per edition</h3>
+  <div class="flow">
+    <div class="box"><strong>Front page</strong><br><span class="tiny">/times/[edition]</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Markets</strong><br><span class="tiny">section</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Macro</strong><br><span class="tiny">section</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Policy</strong><br><span class="tiny">section</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Regions</strong><br><span class="tiny">section</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Archive</strong><br><span class="tiny">section</span></div>
+  </div>
+  <p class="small">Five section pages per edition × 5 editions + 5 edition indexes + the <span class="mono">/times</span> hub + 15 article routes = <strong>46 pages</strong>.</p>
+
+  <h3>Articles</h3>
+  <ul>
+    <li><strong>15 authored articles</strong> — three per edition (a lead plus a policy and a data piece), generated from the edition's lead id.</li>
+    <li>Each article carries <strong>source citations</strong> drawn from a defined source set: OTRA reference, FRED, Fed history, IMF, BIS — plus signal references where relevant.</li>
+    <li>Revision notes are stated inline, e.g. “Estimates and projections are revised between editions.”</li>
+    <li>Article routes are individually addressable: <span class="mono">/times/article/[article]</span>.</li>
+  </ul>
+</section>
+
+<!-- 10 COMPARE + SIGNALS -->
+<section class="page section">
+  <div class="kicker">10 · Compare &amp; Signals</div>
+  <h2>Comparison engine and eight conditions</h2>
+
+  <h3>Compare (<span class="mono">/compare</span>)</h3>
+  <p>Five comparison modes on a shared scale:</p>
+  <table style="width:82%">
+    <thead><tr><th style="width:22%">Mode</th><th>What it compares</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">market</td><td>Two or three instruments rebased to a common start</td></tr>
+      <tr><td class="mono">economy</td><td>Economy dimensions across countries</td></tr>
+      <tr><td class="mono">period</td><td>Two historical windows side by side</td></tr>
+      <tr><td class="mono">regime</td><td>Growth/inflation regime positions</td></tr>
+      <tr><td class="mono">crisis</td><td>Crisis episodes aligned at their trigger date</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Outputs include normalised paths, similarity scoring and descriptive correlation. Correlation and similarity are always presented as <strong>descriptive, never causal or predictive</strong>. State is deep-linkable through query parameters.</p>
+
+  <h3>Signals — the eight conditions</h3>
+  <p>Each signal has an explicit threshold, an observable state, strength (percentile rank against its own history), direction and duration in months. Five are computed from real observations; three are unavailable because their inputs do not exist.</p>
+
+  <table>
+    <thead><tr><th style="width:19%">Signal</th><th class="c" style="width:13%">Economy</th><th class="c" style="width:11%">Status</th><th class="r" style="width:12%">Reading</th><th class="c" style="width:12%">As of</th><th class="c" style="width:9%">Duration</th><th>Caveat</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Restrictive real rates</strong><div class="tiny mono">restrictive-rates</div></td><td class="c">United States</td><td class="c"><span class="chip inactive">Inactive</span></td><td class="r">0.03 pp</td><td class="c">2026-09-30</td><td class="c">0</td><td class="small">An ex-post real rate is not a measure of the neutral rate.</td></tr>
+      <tr><td><strong>Disinflation pressure</strong><div class="tiny mono">disinflation</div></td><td class="c">Eurozone</td><td class="c"><span class="chip active">Active</span></td><td class="r">2.00 % YoY</td><td class="c">2025-12-31</td><td class="c">11</td><td class="small">A low level does not by itself establish a falling trend.</td></tr>
+      <tr><td><strong>Labour softening</strong><div class="tiny mono">labour-softening</div></td><td class="c">United States</td><td class="c"><span class="chip active">Active</span></td><td class="r">4.20 %</td><td class="c">2026-09-30</td><td class="c">20</td><td class="small">Participation and structural unemployment affect interpretation.</td></tr>
+      <tr><td><strong>Inflation persistence</strong><div class="tiny mono">inflation-persistence</div></td><td class="c">United Kingdom</td><td class="c"><span class="chip active">Active</span></td><td class="r">3.88 % YoY</td><td class="c">2025-12-31</td><td class="c">4</td><td class="small">Base effects can move annual inflation without a change in underlying pressure.</td></tr>
+      <tr><td><strong>External funding need</strong><div class="tiny mono">external-deficit</div></td><td class="c">United States</td><td class="c"><span class="chip active">Active</span></td><td class="r">−3.83 % GDP</td><td class="c">2025-12-31</td><td class="c">5</td><td class="small">Reserve-currency status and capital-flow composition change the risk.</td></tr>
+      <tr><td><strong>Credit expansion</strong><div class="tiny mono">credit-expansion</div></td><td class="c">India</td><td class="c"><span class="chip bad">Unavailable</span></td><td class="r">—</td><td class="c">—</td><td class="c">0</td><td class="small">The ingested credit series is a level (% of GDP), not a growth rate — publishing it under a growth label would be a mislabel.</td></tr>
+      <tr><td><strong>Housing contraction</strong><div class="tiny mono">housing-contraction</div></td><td class="c">China</td><td class="c"><span class="chip bad">Unavailable</span></td><td class="r">—</td><td class="c">—</td><td class="c">0</td><td class="small">No published house-price series. BIS source verified reachable but not integrated (gap Q5).</td></tr>
+      <tr><td><strong>Liquidity expansion</strong><div class="tiny mono">liquidity-expansion</div></td><td class="c">China</td><td class="c"><span class="chip bad">Unavailable</span></td><td class="r">—</td><td class="c">—</td><td class="c">0</td><td class="small">Requires China M2; US M2 is not a substitute (gap Q6).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><strong>How signal readings are reconciled:</strong> the pipeline computes and publishes every reading into the checksummed snapshot; the browser <em>adopts</em> those published scalars when the Time Machine date covers the reading and every input leg is genuinely sourced. Otherwise it recomputes as-of locally over the same sourced series — and returns <span class="mono">Unavailable</span> rather than a number derived from illustrative data. One screen never shows two contradictory answers.</div>
+
+  <h3>Signal detail pages</h3>
+  <ul class="cols2">
+    <li>Definition, threshold and operator</li>
+    <li>Current state with strength percentile and duration</li>
+    <li>Input series with their own provenance</li>
+    <li>Related market and economy links</li>
+    <li>Per-signal caveat text</li>
+    <li>Explain This panel at three depths</li>
+  </ul>
+</section>
+
+<!-- 11 LABS -->
+<section class="page section">
+  <div class="kicker">11 · The laboratory</div>
+  <h2>Six analytical experiments</h2>
+  <p class="lead">Each lab is an interactive instrument that interrogates the evidence, with an Explain This panel mounted alongside.</p>
+
+  <table>
+    <thead><tr><th class="c" style="width:6%">#</th><th style="width:20%">Lab</th><th style="width:30%">Question it answers</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td class="c">01</td><td><strong>Correlation Lab</strong><div class="tiny mono">/labs/correlation</div></td><td>When do markets move together?</td><td class="small">Rolling correlation windows across selected instruments; descriptive only — never presented as causal</td></tr>
+      <tr><td class="c">02</td><td><strong>Condition Scanner</strong><div class="tiny mono">/labs/condition-scanner</div></td><td>Which historical months meet my conditions?</td><td class="small">Filters historical months by market (level / drawdown / volatility) or macro conditions and lists matching periods</td></tr>
+      <tr><td class="c">03</td><td><strong>Drawdown Explorer</strong><div class="tiny mono">/labs/drawdowns</div></td><td>How deep and how long were market losses?</td><td class="small">Peak-to-trough depth, duration and recovery time for each instrument</td></tr>
+      <tr><td class="c">04</td><td><strong>Yield Curve Lab</strong><div class="tiny mono">/labs/yield-curve</div></td><td>What is the shape of policy expectations?</td><td class="small">Shows the <strong>observed US Treasury curve</strong> (9 tenors with 10Y–2Y and 10Y–3M spreads) <em>alongside</em> a constructed reference curve per economy, with inversion/steepness classification</td></tr>
+      <tr><td class="c">05</td><td><strong>Regime Lab</strong><div class="tiny mono">/labs/regimes</div></td><td>Which growth/inflation regime applies through time?</td><td class="small">Classifies economies into regimes across the historical window</td></tr>
+      <tr><td class="c">06</td><td><strong>Macro Relationships</strong><div class="tiny mono">/labs/macro-relationships</div></td><td>Are there leads and lags between series?</td><td class="small">Pairs two series by <strong>calendar month</strong> with a real month-lag shift, reports matched observations as a true count — never by array index</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note okbox"><strong>Yield Curve Lab — observed data:</strong> the lab now renders the live US Treasury par-yield curve published in the snapshot, not only a constructed reference. Latest published curve: as of <strong>2026-11-02</strong>, classification <strong>Upward sloping</strong>, 10Y–2Y spread <strong>+0.32 pp</strong>, 10Y–3M spread <strong>+0.70 pp</strong>, source <span class="mono">us_treasury</span>.</div>
+
+  <div class="note"><strong>Shared behaviour:</strong> every lab honours the global Time Machine date, carries its own explanation at three depths, and states whether its inputs are sourced or illustrative. The economy switch in the Yield Curve Lab changes the constructed curve while the published Treasury row stays economy-independent by design.</div>
+</section>
+
+<!-- 12 RESEARCH + AI -->
+<section class="page section">
+  <div class="kicker">12 · Research &amp; AI</div>
+  <h2>The research workbench and the AI runtime</h2>
+
+  <h3>Research page (<span class="mono">/research</span>)</h3>
+  <p>Two stacked surfaces:</p>
+  <ul>
+    <li><strong>Ask OTRA</strong> (<span class="mono">ResearchChat.svelte</span>) — a streaming chat that answers from the published snapshot. It cannot browse the web and cannot invent prices or sources the site does not publish.</li>
+    <li><strong>ResearchWorkbench</strong> — a natural-language question matched to a historical event, producing a structured report with source dialog and comparison.</li>
+  </ul>
+
+  <h3>The AI runtime (<span class="mono">backend/src/otra_ai/</span>)</h3>
+  <p>A separate Python service on <span class="mono">http://127.0.0.1:8787</span>, deliberately independent of the ingestion pipeline. It starts with <strong>zero credentials</strong> and stays up.</p>
+
+  <table>
+    <thead><tr><th style="width:26%">Endpoint</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">GET /healthz</td><td>HTTP-layer liveness — always 200, even with no providers</td></tr>
+      <tr><td class="mono">GET /readyz</td><td>Operational readiness — 200 only when snapshot + feature + ≥1 provider; otherwise 503 <span class="mono">degraded</span> with a reason</td></tr>
+      <tr><td class="mono">GET /api/v1/ai/status</td><td>Enabled flag, provider count, chat readiness, TTS state, per-slot circuit status — never a key or credential</td></tr>
+      <tr><td class="mono">POST /api/v1/ai/explain</td><td>Section explanation for an audience, machine-checked against the numeric context</td></tr>
+      <tr><td class="mono">POST /api/v1/ai/chat</td><td>SSE stream — events <span class="mono">meta · delta · reset · done · error</span></td></tr>
+      <tr><td class="mono">POST /api/v1/ai/speech</td><td>TTS audio, or an honest <span class="mono">503 tts_unavailable</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>How answers stay grounded</h3>
+  <div class="flow">
+    <div class="box"><strong>Browser sends</strong><br><span class="tiny">route · id · section · audience</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Runtime builds context</strong><br><span class="tiny">from the validated snapshot</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Provider chain</strong><br><span class="tiny">sequential, one at a time</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Numeric guard</strong><br><span class="tiny">every number checked</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Answer or fallback</strong><br><span class="tiny">never partial</span></div>
+  </div>
+  <ul>
+    <li>The browser never sends raw text, prices or series data — only a path and an id.</li>
+    <li>The runtime assembles the real evidence itself: requested ids, the route's mapped series, the signal record, or a six-indicator overview slice for <span class="mono">/research</span>.</li>
+    <li>Every number in an Explain response is checked against the validated context; a single ungrounded number rejects that response and moves to the next provider.</li>
+    <li>If every provider fails the check, the API returns <span class="mono">503 ai_unavailable</span> and the frontend shows its authored reference explanation.</li>
+    <li>Unavailable series keep <span class="mono">latest: null</span> — never coerced to zero.</li>
+  </ul>
+
+  <h3>Provider chain</h3>
+  <table class="small">
+    <thead><tr><th style="width:20%">Slot</th><th style="width:34%">Model</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">nemotron_bolt</td><td class="mono">nvidia/nemotron-3.5-bolt-e4b</td><td><span class="chip ok">Live — primary</span> 0.55–0.68 s to first byte</td></tr>
+      <tr><td class="mono">mistral_large</td><td class="mono">mistralai/mistral-large-4-1t-a52b</td><td><span class="chip ok">Live</span> fallback</td></tr>
+      <tr><td class="mono">step_preview</td><td class="mono">stepfun-ai/step-5-preview</td><td><span class="chip ok">Live</span> but slow (30.5 s)</td></tr>
+      <tr><td class="mono">gpt_oss</td><td class="mono">openai/gpt-oss-20b</td><td><span class="chip inactive">Timeout</span> — no body within 120 s in testing</td></tr>
+      <tr><td class="mono">muse_glimmer</td><td class="mono">meta/muse-glimmer-30b</td><td><span class="chip inactive">Over budget</span> — ~62 s for 64 tokens</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Execution is purely sequential: the first configured slot with a closed circuit gets the attempt; failures are classified, the slot cools down, the next is tried. A valid response stops the chain — partial responses from different providers are never merged. One rotated <span class="mono">NVIDIA_API_KEY</span> serves every slot.</p>
+
+  <div class="note okbox"><strong>Live verification (2026-11-09):</strong> streamed chat 65–67 deltas with no error event in 1.4–2.3 s, quoting <span class="mono">3.71725</span> % CPI and <span class="mono">3.88</span> % DFF exactly as published; a 4-turn follow-up; Explain 6/6 valid across Student/Teacher/Professional with distinct audience prompts; numeric guard at <span class="mono">PROMPT_VERSION 2026-11-09.1</span> → 0 violations; browser CDP 15/15 checks.</div>
+
+  <div class="note warn"><strong>Honest boundaries:</strong> chat is prompt-grounded but <em>not</em> numerically machine-validated (streaming makes retrospective rejection impossible) — use Explain when an exact figure matters. No conversation history, user profiles or analytics are stored. Rate, concurrency, session, per-IP, daily-request and daily-token caps are all configurable server-side.</div>
+</section>
+
+<!-- 13 EXPLANATIONS -->
+<section class="page section">
+  <div class="kicker">13 · Explanation layer</div>
+  <h2>Explanations, glossary and narration</h2>
+
+  <h3>34 authored explanations at three depths</h3>
+  <p>Every major section of the product has an explanation entry with three registered depths — visible to readers as <strong>Student / Teacher / Professional</strong> (internally <span class="mono">simple / student / analyst</span>, mapped to the API audiences <span class="mono">student / teacher / professional</span>).</p>
+  <table style="width:86%">
+    <thead><tr><th style="width:26%">Depth</th><th style="width:26%">Audience on the wire</th><th>Character</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Student</strong></td><td class="mono">student</td><td>Plain language — what the number means in one sentence</td></tr>
+      <tr><td><strong>Teacher</strong></td><td class="mono">teacher</td><td>Conceptual — how to read it, what to watch, common misreadings</td></tr>
+      <tr><td><strong>Professional</strong></td><td class="mono">professional</td><td>Technical — the exact formula, percentile method, source context and caveats</td></tr>
+    </tbody>
+  </table>
+
+  <p>Each explanation entry carries structured fields: <span class="mono">whatShows</span>, <span class="mono">whyItMatters</span>, <span class="mono">whatToNotice</span>, <span class="mono">glossaryTerms</span> and <span class="mono">sourceContext</span>. Coverage spans the Observatory, markets, economies, history, signals and all six labs.</p>
+
+  <div class="note"><strong>Authored vs sourced boundary:</strong> a frontend test suite (<span class="mono">explanations.test.ts</span>) asserts that authored explanatory prose never claims a sourced observation it does not have, and that the source-context strings match the data actually published. This keeps the AI layer and the authored layer from contradicting each other.</div>
+
+  <h3>The 23-term glossary</h3>
+  <div class="cols2 small">
+    <ul>
+      <li>Policy rate</li><li>Real rate</li><li>Yield curve</li><li>Current account</li>
+      <li>Fiscal balance</li><li>Basis points</li><li>Monetary policy</li><li>Fiscal policy</li>
+      <li>Percentile</li><li>Regime</li><li>Drawdown</li><li>Volatility</li>
+    </ul>
+    <ul>
+      <li>Correlation</li><li>Normalized</li><li>GDP</li><li>Inflation</li>
+      <li>Credit</li><li>Liquidity</li><li>Recovery</li><li>Inversion</li>
+      <li>Unemployment</li><li>Current-account deficit</li><li>Term premium</li>
+    </ul>
+  </div>
+  <p class="small">Terms are surfaced inline through <span class="mono">FinanceTerm.svelte</span> wherever they appear in prose, charts or signal definitions.</p>
+
+  <h3>Narration states</h3>
+  <table style="width:86%">
+    <thead><tr><th style="width:30%">State</th><th>Behaviour</th></tr></thead>
+    <tbody>
+      <tr><td><strong>AI TTS configured</strong></td><td>Audio streamed from <span class="mono">/api/v1/ai/speech</span></td></tr>
+      <tr><td><strong>No TTS config</strong></td><td>API returns <span class="mono">503 tts_unavailable</span>; the browser uses its platform <span class="mono">SpeechSynthesis</span> voice</td></tr>
+      <tr><td><strong>Browser unsupported</strong></td><td>“Audio is unavailable in this browser.” — stated, not hidden</td></tr>
+      <tr><td><strong>Context shift</strong></td><td>Stale speech is cleared automatically</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 14 REFERENCE -->
+<section class="page section">
+  <div class="kicker">14 · Reference surfaces</div>
+  <h2>Sources, methodology, showcase and 404</h2>
+
+  <h3>Sources (<span class="mono">/sources</span>) — “Know where it comes from.”</h3>
+  <p>The provenance page is <strong>generated from the snapshot's freshness block</strong>, not hand-maintained. It lists all 60 series with:</p>
+  <ul class="cols2">
+    <li>Provider / source attribution</li>
+    <li>Provider-native frequency (annual, monthly, daily)</li>
+    <li>Latest published period</li>
+    <li>Observation count</li>
+    <li>Unit</li>
+    <li>Status — available or unavailable, with the reason</li>
+    <li>Retrieval timestamp (<span class="mono">retrievedAt</span>)</li>
+    <li>A section stating what is <em>not</em> sourced, and why</li>
+  </ul>
+  <div class="note"><strong>Observation-level provenance:</strong> every published point carries its <span class="mono">sourceId</span>, <span class="mono">availableAt</span> and <span class="mono">revision</span>, so a reader can trace any number back to the provider that produced it.</div>
+
+  <h3>Methodology (<span class="mono">/methodology</span>)</h3>
+  <ul>
+    <li>Definitions of drawdown, correlation, regimes, normalization, percentiles and lag methods</li>
+    <li>The sourced-vs-illustrative contract and how each state is marked</li>
+    <li>The cadence contract: provider-native <span class="mono">frequency</span> vs the month-end <span class="mono">alignment</span> grid, and why nothing is interpolated mid-period</li>
+    <li>Signal threshold definitions and the meaning of strength/duration</li>
+    <li>Statement that correlation and similarity are descriptive, never causal or predictive</li>
+    <li>The Time Machine's point-in-time limitation (no release vintages)</li>
+  </ul>
+
+  <h3>Showcase (<span class="mono">/showcase</span>) — the product index</h3>
+  <p>A responsive index of every surface: Observatory, Markets overview, Market dossier, Economies board, Economy dossier, Chronoscape, Event dossier, OTRA Times, Compare, Signals, Laboratory and Research — each linking into the live page. Useful as a sitemap for review and acceptance.</p>
+
+  <h3>404 (<span class="mono">/404.html</span>)</h3>
+  <p>A designed not-found page. The deployment runbook requires the host to use <span class="mono">404.html</span> for its not-found handling.</p>
+</section>
+
+<!-- 15 BACKEND -->
+<section class="page section">
+  <div class="kicker">15 · Data pipeline</div>
+  <h2>The backend</h2>
+  <p class="lead">A production-shaped batch pipeline that preserves provenance from provider bytes to published JSON.</p>
+
+  <div class="flow">
+    <div class="box"><strong>Fetch</strong><br><span class="tiny">TLS · SSRF · caps</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Raw capture</strong><br><span class="tiny">verbatim + SHA-256</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Parse</strong><br><span class="tiny">validating adapters</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Store</strong><br><span class="tiny">DuckDB upserts</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Analyse</strong><br><span class="tiny">signals · curve</span></div><div class="arrow">→</div>
+    <div class="box"><strong>Publish</strong><br><span class="tiny">atomic + manifest</span></div>
+  </div>
+
+  <h3>Module map</h3>
+  <table class="small">
+    <thead><tr><th style="width:26%">Module</th><th>Responsibility</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">http.py</td><td>Single hardened fetcher: certifi TLS, URL/SSRF validation, DNS enumeration, redirect refusal, streaming size cap, bounded jittered retries, per-host pacing, content-type refusal</td></tr>
+      <tr><td class="mono">security/</td><td>URL policy, path confinement, sanitisation, SHA-256 hashing, constant-time token primitives</td></tr>
+      <tr><td class="mono">raw.py</td><td>Verbatim response capture with checksum before any parsing</td></tr>
+      <tr><td class="mono">adapters/</td><td>Seven providers: World Bank, US Treasury, BLS, ECB, Eurostat, CoinGecko, FRED</td></tr>
+      <tr><td class="mono">observations.py</td><td>Canonical observation schema with revision and status rules</td></tr>
+      <tr><td class="mono">store.py</td><td>DuckDB observation store, revision-aware keyed upserts, Parquet export, schema-version refusal</td></tr>
+      <tr><td class="mono">catalog.py · jobs.py</td><td>Concrete 56-job ingestion catalogue; keyed jobs are opt-in, never silent-skip</td></tr>
+      <tr><td class="mono">pipeline.py</td><td>Fetch → capture → parse → store with per-job failure isolation and a run report</td></tr>
+      <tr><td class="mono">analytics.py · signals.py · derived.py</td><td>Deterministic analytics mirroring the frontend math; signal readings; published signals, yield curve, freshness</td></tr>
+      <tr><td class="mono">snapshot.py</td><td>Single translation to the frozen frontend contract; native frequency; month-end alignment; atomic write + manifest</td></tr>
+      <tr><td class="mono">maintenance.py</td><td>Disk preflight, bounded log rotation, verified backup/restore, zip-slip defence</td></tr>
+      <tr><td class="mono">scheduling.py · config.py · logging_setup.py · cli.py</td><td>Advisory file lock, Pydantic settings, JSON logging with secret masking, CLI with explicit exit codes</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Providers</h3>
+  <table>
+    <thead><tr><th style="width:18%">Provider</th><th class="c" style="width:12%">Key</th><th>Series delivered</th><th class="c" style="width:14%">Series</th></tr></thead>
+    <tbody>
+      <tr><td><strong>World Bank</strong></td><td class="c">None</td><td>GDP growth, inflation, unemployment, current account, fiscal balance, credit/GDP across six economies + Germany</td><td class="c">36</td></tr>
+      <tr><td><strong>US Treasury</strong></td><td class="c">None</td><td>Daily par-yield curve — 14 tenors from 1.5-month to 30-year</td><td class="c">15</td></tr>
+      <tr><td><strong>FRED</strong></td><td class="c">Required</td><td>US CPI YoY, WTI, broad dollar index, fed funds (daily + monthly), M2, US 10-year</td><td class="c">6</td></tr>
+      <tr><td><strong>ECB</strong></td><td class="c">None</td><td>USD per EUR reference rate</td><td class="c">1</td></tr>
+      <tr><td><strong>Eurostat</strong></td><td class="c">None</td><td>Euro-area HICP inflation</td><td class="c">1</td></tr>
+      <tr><td><strong>CoinGecko</strong></td><td class="c">Optional</td><td>Bitcoin daily (365-day public API window, honoured not bypassed)</td><td class="c">1</td></tr>
+      <tr><td><strong>BLS</strong></td><td class="c">Optional</td><td>US unemployment rate</td><td class="c">1</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Fourteen sources are declared in <span class="mono">data_sources.json</span>; seven have adapters and jobs. BEA, GDELT, BIS, OECD, IMF, ONS and Stooq are declared but not integrated — they are reported as unavailable rather than fabricated.</p>
+
+  <h3>CLI</h3>
+  <p class="mono">otra-pipeline &nbsp;list-jobs · ingest · publish · run · verify · backup · restore · doctor</p>
+  <table style="width:70%">
+    <thead><tr><th class="c" style="width:14%">Exit</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td class="c mono">0</td><td>Success</td></tr>
+      <tr><td class="c mono">1</td><td>Partial failure or failed verification</td></tr>
+      <tr><td class="c mono">2</td><td>Usage / configuration error</td></tr>
+      <tr><td class="c mono">3</td><td>Lock held</td></tr>
+      <tr><td class="c mono">4</td><td>Disk preflight failed</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Publication guarantees</h3>
+  <ul>
+    <li>Snapshot written to a temp file, atomically renamed; the SHA-256 manifest is written <strong>last</strong> — a crash can never leave a manifest claiming unwritten files.</li>
+    <li><span class="mono">verify</span> and <span class="mono">npm run data:sync</span> both re-hash independently; a tampered or truncated snapshot <strong>fails the build</strong>.</li>
+    <li>Publication rejects any <em>undeclared</em> file in the snapshot directory.</li>
+    <li>A partial refresh (exit 1) still publishes healthy data; failed series keep their last valid observations and their old <span class="mono">retrievedAt</span>.</li>
+    <li>One failed job never aborts the rest and never deletes valid data; a run where <em>every</em> job failed publishes nothing.</li>
+    <li>Missing data yields <span class="mono">unavailable</span> — never zero, never a guess.</li>
+    <li>Month-end alignment withholds an unfinished calendar month, so no future-dated point is ever published.</li>
+  </ul>
+
+  <h3>Last full live run (2026-11-03)</h3>
+  <div class="metrics">
+    <div class="metric"><div class="n">56/56</div><div class="l">Jobs ok</div></div>
+    <div class="metric"><div class="n">88,921</div><div class="l">Observations fetched</div></div>
+    <div class="metric"><div class="n">47</div><div class="l">Gaps</div></div>
+    <div class="metric"><div class="n">0</div><div class="l">Failures</div></div>
+  </div>
+</section>
+
+<!-- 16 DATASET -->
+<section class="page section">
+  <div class="kicker">16 · The dataset</div>
+  <h2>Published snapshot and all 60 series</h2>
+  <p class="lead">Parsed directly from <span class="mono">backend/snapshots/snapshot.json</span> for this report.</p>
+
+  <div class="metrics">
+    <div class="metric"><div class="n">60</div><div class="l">Series</div></div>
+    <div class="metric"><div class="n">8,360</div><div class="l">Month-end points</div></div>
+    <div class="metric"><div class="n">58 / 2</div><div class="l">Available / unavailable</div></div>
+    <div class="metric"><div class="n">2026-10-31</div><div class="l">Latest point</div></div>
+  </div>
+
+  <table style="width:86%">
+    <thead><tr><th style="width:34%">Measure</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Generated at</td><td class="mono">2026-11-03T09:06:09+00:00</td></tr>
+      <tr><td>Schema version</td><td class="mono">1</td></tr>
+      <tr><td>Manifest SHA-256</td><td class="mono small">ebd30943a8d7ed48856d90fe56ca2efe50da558cc90b1eeb6cb648aa7f1c6de1</td></tr>
+      <tr><td>Snapshot file size</td><td>2.09 MB</td></tr>
+      <tr><td>Canonical store</td><td>88,925 observations · 60 series · 8.5 MB DuckDB</td></tr>
+      <tr><td>Historical range</td><td>1947-01 → 2026-11-03</td></tr>
+      <tr><td>Native frequencies</td><td>35 annual · 20 daily · 4 monthly · 1 mixed (annual + monthly)</td></tr>
+      <tr><td>Point status</td><td><span class="chip ok">8,360 observed</span> — 0 provisional, 0 illustrative, 0 revised in published data</td></tr>
+      <tr><td>Freshness entries</td><td>60 — one per series, driving the Sources page</td></tr>
+      <tr><td>Signals published</td><td>8 (5 computed, 3 unavailable)</td></tr>
+      <tr><td>Yield curve</td><td>Available · 9 tenors · as of 2026-11-02</td></tr>
+      <tr><td>Integrity</td><td><span class="chip ok">Verified</span> — manifest hash matches</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Series by source</h3>
+  <table style="width:60%">
+    <thead><tr><th>Source</th><th class="r">Series</th></tr></thead>
+    <tbody>
+      <tr><td>World Bank</td><td class="r">36</td></tr>
+      <tr><td>US Treasury</td><td class="r">15</td></tr>
+      <tr><td>FRED</td><td class="r">6</td></tr>
+      <tr><td>CoinGecko</td><td class="r">1</td></tr>
+      <tr><td>ECB</td><td class="r">1</td></tr>
+      <tr><td>Eurostat</td><td class="r">1</td></tr>
+      <tr><td>BLS</td><td class="r">1</td></tr>
+    </tbody>
+  </table>
+  <p class="tiny muted">US unemployment carries two sources (BLS monthly + World Bank annual), so source counts sum to 61 across 60 series.</p>
+
+  <h3>The complete series catalogue</h3>
+  <table class="small">
+    <thead><tr><th style="width:20%">Series ID</th><th style="width:36%">Label</th><th class="c" style="width:9%">Freq.</th><th class="c" style="width:11%">Status</th><th class="r" style="width:8%">Points</th><th class="mono" style="width:16%">Unit</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">cn.credit_to_gdp</td><td>Domestic credit to private sector</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">48</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">cn.current_account</td><td>Current account balance</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">44</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">cn.fiscal_balance</td><td>Net lending / net borrowing</td><td class="c">annual</td><td class="c"><span class="chip bad">unavailable</span></td><td class="r">0</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">cn.gdp_growth</td><td>GDP growth (annual %)</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">65</td><td class="mono">% YoY</td></tr>
+      <tr><td class="mono">cn.inflation</td><td>Inflation, consumer prices</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">39</td><td class="mono">%</td></tr>
+      <tr><td class="mono">cn.unemployment</td><td>Unemployment, total</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">35</td><td class="mono">%</td></tr>
+      <tr><td class="mono">crypto.bitcoin</td><td>Bitcoin (USD)</td><td class="c">daily</td><td class="c"><span class="chip ok">available</span></td><td class="r">13</td><td class="mono">USD</td></tr>
+      <tr><td class="mono">de.credit_to_gdp</td><td>Domestic credit to private sector</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">23</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">de.current_account</td><td>Current account balance</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">55</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">de.fiscal_balance</td><td>Net lending / net borrowing</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">53</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">de.gdp_growth</td><td>GDP growth (annual %)</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">65</td><td class="mono">% YoY</td></tr>
+      <tr><td class="mono">de.inflation</td><td>Inflation, consumer prices</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">66</td><td class="mono">%</td></tr>
+      <tr><td class="mono">de.unemployment</td><td>Unemployment, total</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">35</td><td class="mono">%</td></tr>
+      <tr><td class="mono">ea.usd_per_eur</td><td>USD per EUR reference rate</td><td class="c">daily</td><td class="c"><span class="chip ok">available</span></td><td class="r">334</td><td class="mono">USD/EUR</td></tr>
+      <tr><td class="mono">ea20.hicp_inflation</td><td>HICP inflation, all items</td><td class="c">monthly</td><td class="c"><span class="chip ok">available</span></td><td class="r">301</td><td class="mono">percent</td></tr>
+      <tr><td class="mono">gb.credit_to_gdp</td><td>Domestic credit to private sector</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">65</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">gb.current_account</td><td>Current account balance</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">56</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">gb.fiscal_balance</td><td>Net lending / net borrowing</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">53</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">gb.gdp_growth</td><td>GDP growth (annual %)</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">65</td><td class="mono">% YoY</td></tr>
+      <tr><td class="mono">gb.inflation</td><td>Inflation, consumer prices</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">66</td><td class="mono">%</td></tr>
+      <tr><td class="mono">gb.unemployment</td><td>Unemployment, total</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">35</td><td class="mono">%</td></tr>
+      <tr><td class="mono">in.credit_to_gdp</td><td>Domestic credit to private sector</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">66</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">in.current_account</td><td>Current account balance</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">51</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">in.fiscal_balance</td><td>Net lending / net borrowing</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">46</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">in.gdp_growth</td><td>GDP growth (annual %)</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">65</td><td class="mono">% YoY</td></tr>
+      <tr><td class="mono">in.inflation</td><td>Inflation, consumer prices</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">66</td><td class="mono">%</td></tr>
+      <tr><td class="mono">in.unemployment</td><td>Unemployment, total</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">35</td><td class="mono">%</td></tr>
+      <tr><td class="mono">jp.credit_to_gdp</td><td>Domestic credit to private sector</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">56</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">jp.current_account</td><td>Current account balance</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">30</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">jp.fiscal_balance</td><td>Net lending / net borrowing</td><td class="c">annual</td><td class="c"><span class="chip bad">unavailable</span></td><td class="r">0</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">jp.gdp_growth</td><td>GDP growth (annual %)</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">65</td><td class="mono">% YoY</td></tr>
+      <tr><td class="mono">jp.inflation</td><td>Inflation, consumer prices</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">66</td><td class="mono">%</td></tr>
+      <tr><td class="mono">jp.unemployment</td><td>Unemployment, total</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">35</td><td class="mono">%</td></tr>
+      <tr><td class="mono">mkt.dxy</td><td>Broad dollar index (DTWEXBGS)</td><td class="c">daily</td><td class="c"><span class="chip ok">available</span></td><td class="r">250</td><td class="mono">index</td></tr>
+      <tr><td class="mono">mkt.us10y</td><td>US Treasury 10-year par yield</td><td class="c">daily</td><td class="c"><span class="chip ok">available</span></td><td class="r">118</td><td class="mono">%</td></tr>
+      <tr><td class="mono">mkt.wti</td><td>WTI crude oil (DCOILWTICO)</td><td class="c">daily</td><td class="c"><span class="chip ok">available</span></td><td class="r">490</td><td class="mono">USD/bbl</td></tr>
+      <tr><td class="mono">us.cpi_yoy</td><td>CPI-U percent change from a year ago</td><td class="c">monthly</td><td class="c"><span class="chip ok">available</span></td><td class="r">944</td><td class="mono">% YoY</td></tr>
+      <tr><td class="mono">us.credit_to_gdp</td><td>Domestic credit to private sector</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">66</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">us.current_account</td><td>Current account balance</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">56</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">us.fiscal_balance</td><td>Net lending / net borrowing</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">53</td><td class="mono">% of GDP</td></tr>
+      <tr><td class="mono">us.gdp_growth</td><td>GDP growth (annual %)</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">65</td><td class="mono">% YoY</td></tr>
+      <tr><td class="mono">us.inflation</td><td>Inflation, consumer prices</td><td class="c">annual</td><td class="c"><span class="chip ok">available</span></td><td class="r">65</td><td class="mono">%</td></tr>
+      <tr><td class="mono">us.m2_level</td><td>M2 money stock (M2SL)</td><td class="c">monthly</td><td class="c"><span class="chip ok">available</span></td><td class="r">813</td><td class="mono">USD bn</td></tr>
+      <tr><td class="mono">us.policy_rate</td><td>Federal funds effective rate (DFF)</td><td class="c">daily</td><td class="c"><span class="chip ok">available</span></td><td class="r">868</td><td class="mono">%</td></tr>
+      <tr><td class="mono">us.policy_rate_monthly</td><td>Federal funds rate (FEDFUNDS)</td><td class="c">monthly</td><td class="c"><span class="chip ok">available</span></td><td class="r">868</td><td class="mono">%</td></tr>
+      <tr><td class="mono">us.unemployment</td><td>Unemployment rate</td><td class="c">annual+monthly</td><td class="c"><span class="chip ok">available</span></td><td class="r">142</td><td class="mono">percent</td></tr>
+      <tr><td class="mono">yc.us.1m · 2m · 3m · 4m · 6m</td><td>US Treasury par yields — short tenors</td><td class="c">daily</td><td class="c"><span class="chip ok">available</span></td><td class="r">21–118</td><td class="mono">%</td></tr>
+      <tr><td class="mono">yc.us.1_5m · 1y · 2y · 3y · 5y</td><td>US Treasury par yields — belly tenors</td><td class="c">daily</td><td class="c"><span class="chip ok">available</span></td><td class="r">21–118</td><td class="mono">%</td></tr>
+      <tr><td class="mono">yc.us.7y · 10y · 20y · 30y</td><td>US Treasury par yields — long tenors</td><td class="c">daily</td><td class="c"><span class="chip ok">available</span></td><td class="r">118</td><td class="mono">%</td></tr>
+    </tbody>
+  </table>
+  <p class="tiny muted">The 14 <span class="mono">yc.us.*</span> Treasury tenor series are grouped into three rows above; all other series are listed individually. Total: exactly 60 series objects.</p>
+</section>
+
+<!-- 17 READINGS -->
+<section class="page section">
+  <div class="kicker">17 · Live readings</div>
+  <h2>Signals, yield curve and freshness</h2>
+  <p class="lead">The current published values, read from the snapshot for this report.</p>
+
+  <h3>Signal readings</h3>
+  <table>
+    <thead><tr><th style="width:24%">Signal</th><th class="c" style="width:14%">Status</th><th class="r" style="width:16%">Value</th><th class="c" style="width:16%">observedAt</th><th>Inputs</th></tr></thead>
+    <tbody>
+      <tr><td><strong>restrictive-rates</strong></td><td class="c"><span class="chip inactive">Inactive</span></td><td class="r">0.03275 pp</td><td class="c">2026-09-30</td><td class="small">FEDFUNDS 3.75 % − CPI 3.72 % (both monthly, same period end)</td></tr>
+      <tr><td><strong>disinflation</strong></td><td class="c"><span class="chip active">Active</span></td><td class="r">2.00 % YoY</td><td class="c">2025-12-31</td><td class="small">Eurozone HICP (Eurostat)</td></tr>
+      <tr><td><strong>labour-softening</strong></td><td class="c"><span class="chip active">Active</span></td><td class="r">4.20 %</td><td class="c">2026-09-30</td><td class="small">US unemployment (BLS / World Bank)</td></tr>
+      <tr><td><strong>inflation-persistence</strong></td><td class="c"><span class="chip active">Active</span></td><td class="r">3.883 % YoY</td><td class="c">2025-12-31</td><td class="small">UK inflation (World Bank)</td></tr>
+      <tr><td><strong>external-deficit</strong></td><td class="c"><span class="chip active">Active</span></td><td class="r">−3.825 % GDP</td><td class="c">2025-12-31</td><td class="small">US current account (World Bank)</td></tr>
+      <tr><td><strong>credit-expansion</strong></td><td class="c"><span class="chip bad">Unavailable</span></td><td class="r">—</td><td class="c">—</td><td class="small">Input is a level, not a growth rate</td></tr>
+      <tr><td><strong>housing-contraction</strong></td><td class="c"><span class="chip bad">Unavailable</span></td><td class="r">—</td><td class="c">—</td><td class="small">No published house-price series</td></tr>
+      <tr><td><strong>liquidity-expansion</strong></td><td class="c"><span class="chip bad">Unavailable</span></td><td class="r">—</td><td class="c">—</td><td class="small">Requires China M2</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><strong>Why 0.03 pp matters:</strong> <span class="mono">restrictive-rates</span> previously reported a stale <span class="mono">1.38 pp @ 2024-12-31</span> because a daily policy rate had been paired with annual inflation. Both legs are now monthly series with identical period ends, so the reading dates itself honestly at the last matched month — and the value is <em>lower</em>, which is the correct result rather than a flattering one.</div>
+
+  <h3>US Treasury yield curve</h3>
+  <div class="split">
+    <div>
+      <table>
+        <thead><tr><th>Tenor</th><th class="r">Yield</th><th class="r">Maturity</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">3M</td><td class="r">4.21 %</td><td class="r">3 mo</td></tr>
+          <tr><td class="mono">6M</td><td class="r">4.25 %</td><td class="r">6 mo</td></tr>
+          <tr><td class="mono">1Y</td><td class="r">4.38 %</td><td class="r">12 mo</td></tr>
+          <tr><td class="mono">2Y</td><td class="r">4.59 %</td><td class="r">24 mo</td></tr>
+          <tr><td class="mono">5Y</td><td class="r">4.70 %</td><td class="r">60 mo</td></tr>
+          <tr><td class="mono">7Y</td><td class="r">4.79 %</td><td class="r">84 mo</td></tr>
+          <tr><td class="mono">10Y</td><td class="r">4.91 %</td><td class="r">120 mo</td></tr>
+          <tr><td class="mono">20Y</td><td class="r">5.31 %</td><td class="r">240 mo</td></tr>
+          <tr><td class="mono">30Y</td><td class="r">5.28 %</td><td class="r">360 mo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="flex:0 0 38%">
+      <div class="note">
+        <strong>Classification:</strong> Upward sloping<br>
+        <strong>As of:</strong> 2026-11-02<br>
+        <strong>10Y–2Y spread:</strong> +0.32 pp<br>
+        <strong>10Y–3M spread:</strong> +0.70 pp<br>
+        <strong>Tenors published:</strong> 9<br>
+        <strong>Source:</strong> <span class="mono">us_treasury</span><br>
+        <strong>Status:</strong> <span class="chip ok">available</span>
+      </div>
+      <p class="small">Stored daily across 14 tenors; the derived curve block publishes the nine standard tenors with both spreads and the shape classification.</p>
+    </div>
+  </div>
+  <div style="clear:both"></div>
+
+  <h3>Freshness block</h3>
+  <p>All 60 series carry a per-series recency record: <span class="mono">latestPeriod</span>, <span class="mono">observations</span>, <span class="mono">retrievedAt</span>, <span class="mono">nativeFrequency</span>, <span class="mono">sources</span> and <span class="mono">status</span>. This block is what generates the Sources page, so provenance and freshness cannot drift from the data.</p>
+
+  <div class="note warn"><strong>Provider-stale data is reported, not hidden:</strong> Eurostat HICP ends at 2025-12-31 while daily series run to the present. A provider check on 2026-11-03 confirmed the provider itself was last updated 2026-02-06 — a provider fact, not an OTRA defect. A provider that has not published the current month simply ends earlier, and OTRA stores that honestly instead of back-filling it.</div>
+</section>
+
+<!-- 18 SECURITY -->
+<section class="page section">
+  <div class="kicker">18 · Security</div>
+  <h2>Security model</h2>
+
+  <h3>Outbound controls — one choke point</h3>
+  <p>All provider traffic goes through <span class="mono">otra.http.Fetcher</span>, so no adapter can weaken the policy.</p>
+  <table class="small">
+    <thead><tr><th style="width:26%">Control</th><th>Implementation</th></tr></thead>
+    <tbody>
+      <tr><td><strong>TLS verification</strong></td><td>Explicit context from the <span class="mono">certifi</span> CA bundle; <strong>no parameter exists to disable it</strong>. Registry entries declare <span class="mono">https</span> + <span class="mono">verify_tls: true</span> and a validator rejects anything else</td></tr>
+      <tr><td><strong>URL / SSRF validation</strong></td><td>Requires HTTPS, rejects credentials in URLs, resolves DNS and rejects loopback / private / link-local / CGNAT / cloud-metadata addresses, with <strong>re-resolution at request time</strong> to defeat rebinding; redirects are <strong>never followed</strong></td></tr>
+      <tr><td><strong>Response size caps</strong></td><td><span class="mono">HTTP_MAX_BYTES</span> (50 MB default) enforced <em>while streaming</em>, so a hostile endpoint cannot exhaust memory</td></tr>
+      <tr><td><strong>Bounded retries</strong></td><td>3 retries (≤4 attempts) for 429/5xx only; jittered exponential backoff capped at 60 s; <span class="mono">Retry-After</span> honoured and capped</td></tr>
+      <tr><td><strong>Per-host pacing</strong></td><td>0.5 s minimum interval between requests to the <em>same</em> host, including retries; different hosts are never coupled</td></tr>
+      <tr><td><strong>Content-type refusal</strong></td><td>Refuses HTML, PDF, archives, protobuf, wasm, binary, image/audio/video bodies before any adapter sees the bytes</td></tr>
+      <tr><td><strong>Secret masking</strong></td><td>Applied to <strong>both</strong> the JSON file sink and the console sink — PEM blocks, Bearer/Basic tokens, AWS ids, <span class="mono">sk-</span>/<span class="mono">ghp_</span>-style keys and <span class="mono">api_key=…</span> assignments (last four kept); credential query params redacted from every logged URL</td></tr>
+      <tr><td><strong>Advisory file lock</strong></td><td>Non-blocking, cross-platform (<span class="mono">msvcrt</span>/<span class="mono">fcntl</span>), self-healing — a crashed run cannot leave a stale lock</td></tr>
+      <tr><td><strong>No HTTP service</strong></td><td>Deliberately: no CORS, admin-token or server rate-limit settings exist, because such settings would imply an API that does not exist. Tests assert their absence</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Frontend boundary</h3>
+  <p><span class="mono">src/data/snapshot.ts</span> is the only module that reads published data: it rejects non-finite numbers, requires ISO dates, strips control characters and <span class="mono">&lt;</span>/<span class="mono">&gt;</span>, caps string lengths and drops unknown fields. Astro and Svelte escape rendered text by default and no raw-HTML rendering is used for external data.</p>
+
+  <h3>Response headers and CSP</h3>
+  <ul>
+    <li>Astro generates a <strong>Content-Security-Policy meta tag per page</strong> with <span class="mono">script-src 'self'</span> plus SHA-256 hashes for its inline hydration scripts; <span class="mono">connect-src</span>/<span class="mono">media-src</span> allowlist the AI origin only.</li>
+    <li><span class="mono">public/_headers</span> provides HSTS, <span class="mono">X-Content-Type-Options</span>, <span class="mono">X-Frame-Options</span>, <span class="mono">Referrer-Policy</span> and <span class="mono">Permissions-Policy</span> for hosts that honour it.</li>
+    <li>The host <strong>must not</strong> add a second CSP header — it cannot carry the per-build hashes.</li>
+  </ul>
+
+  <h3>Supply chain</h3>
+  <ul>
+    <li><span class="mono">scripts/secret-scan.mjs</span> scans tracked files for credential shapes, with a rule-scoped allowlist; the <span class="mono">tracked-env-file</span> rule can never be allowlisted.</li>
+    <li>CI runs <span class="mono">npm audit --audit-level=high</span> and <span class="mono">pip-audit</span> — no high/critical findings, 3 low build-time findings accepted.</li>
+    <li>Dependabot weekly for github-actions, npm and pip, capped at 5 open PRs.</li>
+    <li>Key material lives only in the gitignored <span class="mono">backend/.env</span> — grep-verified absent from the snapshot, generated data, <span class="mono">dist/</span> and logs.</li>
+  </ul>
+
+  <div class="note"><strong>Known residual risk (A8, low):</strong> validated DNS addresses are not pinned into the socket — httpx resolves again when it dials — so a rebinding window exists. It is recorded in <span class="mono">SECURITY.md</span> with the mitigations: a fixed provider allowlist and no user-influenced URLs.</div>
+</section>
+
+<!-- 19 TESTING -->
+<section class="page section">
+  <div class="kicker">19 · Quality engineering</div>
+  <h2>Testing strategy</h2>
+  <table>
+    <thead><tr><th style="width:20%">Layer</th><th style="width:28%">Command</th><th>What it proves</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Backend unit/integration</strong></td><td class="mono">pytest</td><td><strong>499 tests</strong> across 17 files, fixtures only — <strong>no network and no credentials required</strong>. Covers URL/SSRF rejection, path traversal, secret masking, tamper detection, size caps, content-type refusal, retries, pacing, adapter schema guards, revision-aware upserts, NULL ≠ 0, alignment, point-status mapping, atomic publication, backup/restore, CLI exit codes, registry validation, signal maths, config fail-fast, and the AI runtime</td></tr>
+      <tr><td><strong>Frontend unit</strong></td><td class="mono">npm test</td><td><strong>78 tests</strong>: snapshot contract validation and sanitisation, four point states only, chronological gap-free points, <span class="mono">pointStatus</span> never invents <span class="mono">observed</span>, registry coverage of every market/economy/event/signal/lab, no registry source permitting plaintext HTTP, deterministic maths, authored-vs-sourced content boundaries, AI client behaviour</td></tr>
+      <tr><td><strong>Browser harnesses</strong></td><td class="mono">node tests/*.mjs</td><td>Four dependency-free CDP scripts driving headless Chrome against <span class="mono">npm run preview</span>: route sweep, responsive gate, interaction suite, hydration check — <strong>180 route×width loads and 41 hydration assertions, all green</strong></td></tr>
+      <tr><td><strong>Static gates</strong></td><td class="mono">typecheck · lint · build · secret-scan · verify · doctor</td><td>Types and lint clean; production build re-verifies the snapshot via <span class="mono">prebuild</span>; no credential-shaped strings in tracked files; snapshot integrity; operational preflight 7/7</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Test file inventory</h3>
+  <div class="split">
+    <div>
+      <h4>Backend (17 files)</h4>
+      <p class="small mono">test_adapters · test_cli · test_config · test_derived · test_fred · test_http · test_maintenance · test_pipeline · test_registry · test_security · test_signals · test_snapshot · test_store · test_ai · test_ai.py (40) …</p>
+    </div>
+    <div>
+      <h4>Frontend (9 files)</h4>
+      <p class="small mono">calculations.test.ts · explanations.test.ts · registry.test.ts · snapshot.test.ts · ai.test.ts + live-walkthrough.mjs · gate-check.mjs · deep-interactions.mjs · hydration-check.mjs</p>
+    </div>
+  </div>
+
+  <div class="note okbox"><strong>Defects found and fixed by verification.</strong> Live data exposed seven real defects, all now fixed with regression tests: case-sensitive API-key lookup that failed every FRED job; a December date bug (<span class="mono">month 13</span>); a discontinued FRED gold series; a real-rate reading dated by the newest policy print; series paired <em>by array index</em> crashing on unequal lengths; one provider outage aborting the whole publication; and economy islands serialising megabytes into inline props (3.93 MB → 47 KB).</div>
+</section>
+
+<!-- 20 REPO STATE -->
+<section class="page section">
+  <div class="kicker">20 · Repository state</div>
+  <h2>Git and working tree</h2>
+  <table style="width:88%">
+    <tbody>
+      <tr><td style="width:34%">Branch</td><td class="mono">main</td></tr>
+      <tr><td>HEAD</td><td class="mono">32ca8d4 — feat: current real-rate reading, resilient refresh, and lean page payloads</td></tr>
+      <tr><td>Commit count</td><td>14 commits (23 Sep 2026 → 31 Oct 2026)</td></tr>
+      <tr><td>Working tree</td><td><strong>Dirty:</strong> 64 modified + 20 untracked = 84 entries</td></tr>
+      <tr><td>Diff volume</td><td>64 files changed, 126,385 insertions(+), 50,863 deletions(−) — dominated by snapshot JSON</td></tr>
+      <tr><td>Source size</td><td>11,045 frontend LOC · 7,894 backend LOC · 6,574 test LOC</td></tr>
+      <tr><td>Upstream</td><td>Up to date with <span class="mono">origin/main</span> — but nothing has been pushed</td></tr>
+    </tbody>
+  </table>
+
+  <h3>What the uncommitted work contains</h3>
+  <p>The dirty tree is not noise — it is a coherent, verified body of work that has not yet been committed:</p>
+  <table>
+    <thead><tr><th style="width:24%">Area</th><th>Uncommitted work</th></tr></thead>
+    <tbody>
+      <tr><td><strong>AI runtime</strong></td><td>Entire <span class="mono">backend/src/otra_ai/</span> package (16 modules), <span class="mono">test_ai.py</span>, frontend <span class="mono">services/ai.ts</span>, <span class="mono">markdown.ts</span>, <span class="mono">ResearchChat.svelte</span>, AI docs</td></tr>
+      <tr><td><strong>CI / automation</strong></td><td>New <span class="mono">ci.yml</span>, <span class="mono">refresh.yml</span>, <span class="mono">dependabot.yml</span>, <span class="mono">secret-scan.mjs</span> + allowlist</td></tr>
+      <tr><td><strong>Backend</strong></td><td><span class="mono">maintenance.py</span>, <span class="mono">test_maintenance.py</span>, <span class="mono">test_ai.py</span> and fixes across snapshot, derived, store, http, config, logging, pipeline, CLI, catalog and security</td></tr>
+      <tr><td><strong>Frontend</strong></td><td>Time-Machine dates, signal reconciliation, chart labs, snapshot loader, types, economy mappings, home/market/research pages, new Logo and favicon assets</td></tr>
+      <tr><td><strong>Data</strong></td><td>Re-published 60-series snapshot and its checksummed manifest</td></tr>
+      <tr><td><strong>Docs</strong></td><td>The entire <span class="mono">docs/</span> tree: architecture, deployment, AI architecture, work log, series coverage, owner checklist, reports</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note warn"><strong>Recommended next action:</strong> review and commit this sprint in logical chunks (AI runtime · CI · backend hardening · frontend · data · docs), then tag a baseline. Leaving 84 entries uncommitted is the main reproducibility risk in the project today — a machine failure now would lose all of it.</div>
+
+  <h3>Commit history</h3>
+  <table class="small">
+    <thead><tr><th style="width:14%">Commit</th><th>Message</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">32ca8d4</td><td>feat: current real-rate reading, resilient refresh, and lean page payloads</td></tr>
+      <tr><td class="mono">c64f763</td><td>chore: republish snapshot from a full verified pipeline run</td></tr>
+      <tr><td class="mono">aa870c8</td><td>feat: activate FRED series and fix the defects live data exposed</td></tr>
+      <tr><td class="mono">bc1333e</td><td>feat: publish real observations to the frontend and harden delivery</td></tr>
+      <tr><td class="mono">ab74e98</td><td>feat(backend): snapshot publisher — frontend-shaped JSON, atomic + tamper-evident (Stage 5)</td></tr>
+      <tr><td class="mono">bbb038a</td><td>feat(backend): signal computation from real observations (Stage 4, part 2)</td></tr>
+      <tr><td class="mono">404a4bd</td><td>feat(backend): deterministic analytics engine mirroring the frontend math (Stage 4, part 1)</td></tr>
+      <tr><td class="mono">16241ac</td><td>feat(backend): ingestion pipeline — fetch → raw capture → parse → store (Stage 3, part 4)</td></tr>
+      <tr><td class="mono">ccf2b17</td><td>feat(backend): BLS, ECB, CoinGecko and Eurostat adapters (Stage 3, part 3)</td></tr>
+      <tr><td class="mono">95a88bc</td><td>feat(backend): Treasury + World Bank adapters on real fixtures (Stage 3, part 2)</td></tr>
+      <tr><td class="mono">a465f92</td><td>feat(backend): hardened outbound HTTP client (Stage 3, part 1)</td></tr>
+      <tr><td class="mono">4a5303e</td><td>feat(backend): canonical observation schema + DuckDB/Parquet storage (Stage 2)</td></tr>
+      <tr><td class="mono">2d9a457</td><td>docs(backend): repository audit + data-source blueprint (Stages 0–1)</td></tr>
+      <tr><td class="mono">240cc77</td><td>Initial commit: Otra full frontend source</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 21 CAPABILITIES -->
+<section class="page section">
+  <div class="kicker">21 · Capabilities</div>
+  <h2>What it can do today — and what it cannot</h2>
+
+  <h3><span class="chip active">Can</span> Fully working today, on this machine</h3>
+  <table>
+    <thead><tr><th style="width:30%">Capability</th><th>Detail</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Render the full product</strong></td><td><span class="mono">npm run dev</span> on :4173 or <span class="mono">npm run build</span> → 107-page static site; every surface is browsable offline</td></tr>
+      <tr><td><strong>Show real market and macro data</strong></td><td>Bitcoin, US 10-year, WTI, broad dollar, US CPI/policy/M2, unemployment, yield curve, six economies' growth/inflation/trade — all published observations with provenance</td></tr>
+      <tr><td><strong>Ingest fresh data live</strong></td><td><span class="mono">otra-pipeline run</span> — 56 jobs against 7 providers, last full run 56/56 ok with 0 failures</td></tr>
+      <tr><td><strong>Publish verifiably</strong></td><td>Atomic snapshot + SHA-256 manifest; the build refuses a tampered dataset</td></tr>
+      <tr><td><strong>Compute signals honestly</strong></td><td>Five signals computed from sourced inputs; three correctly report <span class="mono">Unavailable</span></td></tr>
+      <tr><td><strong>Explain at three depths</strong></td><td>34 authored explanations; when AI is keyed, live grounded answers with a numeric guard</td></tr>
+      <tr><td><strong>Stream AI chat</strong></td><td>Ask OTRA on /research — live against NVIDIA NIM, quoting exact published figures, 4-turn history</td></tr>
+      <tr><td><strong>Narrate</strong></td><td>Browser speech always works; cloud TTS when configured</td></tr>
+      <tr><td><strong>Compare, scan, replay</strong></td><td>Five comparison modes, six labs, six crisis replays, thirteen event dossiers</td></tr>
+      <tr><td><strong>Trace any number</strong></td><td>Sources page generated from the snapshot's freshness block — provider, frequency, latest period, count</td></tr>
+      <tr><td><strong>Verify itself</strong></td><td>499 + 78 tests, typecheck, lint, secret scan, <span class="mono">doctor</span> 7/7, four browser harnesses</td></tr>
+      <tr><td><strong>Back up and restore</strong></td><td>Verified archives with per-file SHA-256, zip-slip defence, rename-aside (never delete)</td></tr>
+      <tr><td><strong>Run keyless</strong></td><td>The whole site builds and runs with zero API keys; AI degrades to authored text</td></tr>
+    </tbody>
+  </table>
+
+  <h3><span class="chip bad">Cannot</span> Not possible in the current stage</h3>
+  <table>
+    <thead><tr><th style="width:30%">Limitation</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Show live equity indices or gold</strong></td><td>No licensed, redistribution-safe source is configured. S&amp;P 500 and NASDAQ Composite are verified reachable on FRED but not integrated; gold's LBMA series are discontinued or unreachable. The six dossiers are explicitly labelled illustrative</td></tr>
+      <tr><td><strong>Compute three signals</strong></td><td><span class="mono">credit-expansion</span> (input is a level, not a growth rate), <span class="mono">housing-contraction</span> (no house-price series), <span class="mono">liquidity-expansion</span> (needs China M2). Publishing a substitute would be a mislabel</td></tr>
+      <tr><td><strong>Claim point-in-time history</strong></td><td>No release vintages (ALFRED), so the Time Machine's “Visible Then” cannot assert what was known on a past date</td></tr>
+      <tr><td><strong>Serve anyone over the internet</strong></td><td>Nothing has been pushed, hosted or deployed; no domain, no DNS, no observed response headers</td></tr>
+      <tr><td><strong>Run CI on GitHub</strong></td><td>Both workflows are written, parsed and locally reproduced — but have never executed on GitHub</td></tr>
+      <tr><td><strong>Speak with cloud TTS</strong></td><td>No TTS provider/model/voice configured; the API honestly returns 503 and the browser voice takes over</td></tr>
+      <tr><td><strong>Answer from the open web</strong></td><td>Deliberate design: Ask OTRA cannot browse, and Explain is machine-checked against the snapshot. Chat is interpretation of cited data, not research</td></tr>
+      <tr><td><strong>Support user accounts or saved work</strong></td><td>No database service, no auth, no admin API — by design, to keep the attack surface near zero</td></tr>
+      <tr><td><strong>Guarantee answer quality on 2 of 5 models</strong></td><td><span class="mono">gpt_oss</span> never responded and <span class="mono">muse_glimmer</span> exceeded the budget during testing; both stay configured but out of the active chains</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note okbox"><strong>The through-line:</strong> everything OTRA <em>cannot</em> do is a deliberate, disclosed boundary rather than a broken feature. Every unavailable state is labelled with its reason, which is what makes the available data trustworthy.</div>
+</section>
+
+<!-- 22 GAPS -->
+<section class="page section">
+  <div class="kicker">22 · Remaining work</div>
+  <h2>Known gaps and what happens next</h2>
+
+  <h3>The nine registered gaps</h3>
+  <table class="small">
+    <thead><tr><th class="c" style="width:7%">ID</th><th style="width:30%">Gap</th><th>Detail</th><th class="c" style="width:13%">Owner</th></tr></thead>
+    <tbody>
+      <tr><td class="c"><strong>Q1</strong></td><td>Equity indices</td><td>S&amp;P 500 (<span class="mono">SP500</span>) and NASDAQ Composite (<span class="mono">NASDAQCOM</span>) verified reachable on FRED 2026-11-03 but not integrated — needs a catalog job, a data-source entry and a market-registry change. NIFTY, Nikkei, STOXX and Nasdaq-100 have no verified source</td><td class="c"><span class="chip inactive">Decision</span></td></tr>
+      <tr><td class="c"><strong>Q2</strong></td><td>Gold</td><td>FRED LBMA ids 404; LBMA JSON unreachable from this environment; <span class="mono">IQ12260</span> unit unestablished so deliberately not ingested</td><td class="c"><span class="chip inactive">Decision</span></td></tr>
+      <tr><td class="c"><strong>Q3</strong></td><td>IMF SDMX</td><td>Unreachable from the development environment — reported unavailable, never fabricated</td><td class="c"><span class="chip info">External</span></td></tr>
+      <tr><td class="c"><strong>Q4</strong></td><td>ONS beta API</td><td>Unreachable / bot-walled from the development environment</td><td class="c"><span class="chip info">External</span></td></tr>
+      <tr><td class="c"><strong>Q5</strong></td><td>House prices</td><td><strong>Source verified, integration not started:</strong> BIS dataflow <span class="mono">BIS:WS_SPP:1.0</span> answered HTTP 200 with quarterly YoY change. Needs an SDMX-CSV adapter, per-country jobs, a housing mapping and a full re-ingest</td><td class="c"><span class="chip inactive">Decision</span></td></tr>
+      <tr><td class="c"><strong>Q6</strong></td><td>China M2</td><td>Indicator ids returned 302; no verified China M2 growth series, so <span class="mono">liquidity-expansion</span> stays unavailable</td><td class="c"><span class="chip info">External</span></td></tr>
+      <tr><td class="c"><strong>Q7</strong></td><td>Frequency labelling</td><td><span class="chip ok">RESOLVED 2026-11-03</span> — every series now publishes its provider-native frequency alongside the alignment grid, and the frontend renders it</td><td class="c">—</td></tr>
+      <tr><td class="c"><strong>Q8</strong></td><td>No vintages</td><td>No ALFRED data → “Visible Then” cannot claim point-in-time truth; disclosed in the UI and methodology</td><td class="c"><span class="chip info">Accepted</span></td></tr>
+      <tr><td class="c"><strong>Q9</strong></td><td>BEA depth</td><td>Requires a free BEA UserID for quarterly US GDP depth; without it, US growth stays annual World Bank</td><td class="c"><span class="chip inactive">Owner</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Only the repository owner can do these</h3>
+  <table>
+    <thead><tr><th style="width:24%">Area</th><th>Action</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Credentials</strong></td><td>Set <span class="mono">FRED_API_KEY</span> as a GitHub Actions secret (keyed jobs skip without it, retaining previous observations); optionally <span class="mono">BEA_API_KEY</span>. BLS and CoinGecko work keyless at current depth</td></tr>
+      <tr><td><strong>Provider decisions</strong></td><td>Approve the FRED equity integration or keep the equity block illustrative; choose a licensed gold source; approve the BIS housing adapter; pick real series for credit growth and China M2</td></tr>
+      <tr><td><strong>GitHub</strong></td><td>Push the repository (the new CI files take effect only after the first push), add the FRED secret, trigger <span class="mono">refresh.yml</span> once, confirm permissions stay <span class="mono">contents: read</span>, approve Dependabot PRs</td></tr>
+      <tr><td><strong>Hosting</strong></td><td>Choose a static host for <span class="mono">dist/</span>, decide the domain/DNS, apply the header policy, inspect a real hosted response</td></tr>
+      <tr><td><strong>Acceptance</strong></td><td>Authorise the first deployment and do a visual/product pass — the browser checks Playwright would cover are already executed locally (180 route loads, 41 hydration assertions)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note"><strong>Nothing external has been started:</strong> no account created, no subscription purchased, nothing pushed, nothing deployed.</div>
+</section>
+
+<!-- 23 DEPLOYMENT -->
+<section class="page section">
+  <div class="kicker">23 · Deployment &amp; operations</div>
+  <h2>How it runs and ships</h2>
+
+  <h3>Local development</h3>
+  <table style="width:90%">
+    <thead><tr><th style="width:34%">Task</th><th>Command</th></tr></thead>
+    <tbody>
+      <tr><td>Install &amp; serve (port 4173)</td><td class="mono">npm ci && npm run dev</td></tr>
+      <tr><td>Typecheck / lint / test</td><td class="mono">npm run typecheck · npm run lint · npm test</td></tr>
+      <tr><td>Production build</td><td class="mono">npm run build &nbsp;(prebuild re-verifies the snapshot)</td></tr>
+      <tr><td>Serve the build</td><td class="mono">npm run preview</td></tr>
+      <tr><td>Backend setup</td><td class="mono">cd backend && pip install -e ".[dev]"</td></tr>
+      <tr><td>Refresh data</td><td class="mono">otra-pipeline run && cd .. && npm run data:sync && npm run build</td></tr>
+      <tr><td>Preflight &amp; integrity</td><td class="mono">python -m otra.cli doctor · otra-pipeline verify</td></tr>
+      <tr><td>Backup / restore</td><td class="mono">otra-pipeline backup · otra-pipeline restore &lt;archive&gt; --apply</td></tr>
+      <tr><td>AI runtime (no keys needed)</td><td class="mono">cd backend && PYTHONPATH=src python -m otra_ai &nbsp;→ :8787</td></tr>
+      <tr><td>Probe AI providers</td><td class="mono">PYTHONPATH=src python -m otra_ai.probe --live</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Automation</h3>
+  <table>
+    <thead><tr><th style="width:26%">Workflow</th><th>Behaviour</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">ci.yml</td><td>Push/PR gate with three independent jobs: <strong>secret-scan</strong> → <strong>frontend</strong> (lint → typecheck → test → build → audit) → <strong>backend</strong> (install → pytest → verify → doctor → pip-audit). <span class="mono">permissions: contents: read</span>; it never runs the pipeline and never reads a secret</td></tr>
+      <tr><td class="mono">refresh.yml</td><td>Daily pipeline → verify → build → upload <span class="mono">dist/</span> artifact. FRED key scoped to the ingestion step only; exit 1 (partial) continues to verify/build with a warning, exit 2/3/4 stay fatal; a scan rejects credential-like patterns in <span class="mono">dist/</span>. <strong>It does not deploy</strong></td></tr>
+      <tr><td class="mono">dependabot.yml</td><td>Weekly updates for github-actions, npm and pip; max 5 open PRs</td></tr>
+    </tbody>
+  </table>
+  <div class="note warn"><strong>Both workflows were written, parsed and every command reproduced locally — neither has run on GitHub</strong>, because nothing has been pushed.</div>
+
+  <h3>Deployment runbook (not yet executed)</h3>
+  <ol>
+    <li>Push to GitHub; confirm CI goes green on the first run.</li>
+    <li>Add the <span class="mono">FRED_API_KEY</span> repository secret; trigger <span class="mono">refresh.yml</span> once and confirm the artifact.</li>
+    <li>Choose a static host that serves <span class="mono">dist/</span> and supports a custom 404 page.</li>
+    <li>Apply the header policy from <span class="mono">public/_headers</span> at the host or reverse proxy — <strong>without</strong> adding a second CSP.</li>
+    <li>Point DNS; obtain TLS at the host.</li>
+    <li>Inspect a real hosted response: CSP, HSTS, X-Frame-Options, 404 behaviour.</li>
+    <li>Put the AI service behind your own proxy with rate limits, a CORS allowlist and a spend budget before exposing it — its base URL defaults to <span class="mono">127.0.0.1:8787</span> and it assumes it lives on this machine.</li>
+  </ol>
+
+  <h3>Operational safeguards already built</h3>
+  <ul class="cols2">
+    <li><strong>Disk preflight</strong> — refuses to start below 200 MiB free, exit 4 before any network call</li>
+    <li><strong>Rotating logs</strong> — 10 MiB × 9 generations, JSON lines, secrets masked in both sinks</li>
+    <li><strong><span class="mono">doctor</span></strong> — one line per check: space, log writability, schema version, lock, manifest — 7/7 passing</li>
+    <li><strong>Backup</strong> — verified zip with per-file SHA-256, excludes <span class="mono">.env</span> and the WAL</li>
+    <li><strong>Restore</strong> — verifies manifest, hashes and CRC before extracting; zip-slip defence; rename-aside, never delete</li>
+    <li><strong>Atomic writes</strong> — a crash mid-publication cannot corrupt the snapshot</li>
+  </ul>
+
+  <div class="note info"><strong>Performance after optimisation:</strong> whole <span class="mono">dist/</span> went from 33 MB → 6.9–7.4 MB; the largest page is now <span class="mono">/world</span> at 97 KB (was: <span class="mono">/economies/united-states</span> at 3.93 MB). Shared data lives once in a cacheable JS chunk instead of being repeated per island.</div>
+</section>
+
+<!-- APPENDIX A -->
+<section class="page section">
+  <div class="kicker">Appendix A</div>
+  <h2>Full route list (107 pages)</h2>
+
+  <h4>Core (1)</h4>
+  <div class="routes"><span class="route">/</span></div>
+
+  <h4>Markets (11)</h4>
+  <div class="routes">
+    <span class="route">/markets</span>
+    <span class="route">/markets/sp-500</span>
+    <span class="route">/markets/nasdaq-100</span>
+    <span class="route">/markets/nifty-50</span>
+    <span class="route">/markets/nikkei-225</span>
+    <span class="route">/markets/stoxx-600</span>
+    <span class="route">/markets/gold</span>
+    <span class="route">/markets/wti-crude</span>
+    <span class="route">/markets/dxy</span>
+    <span class="route">/markets/bitcoin</span>
+    <span class="route">/markets/us-10y</span>
+  </div>
+
+  <h4>Economies (7)</h4>
+  <div class="routes">
+    <span class="route">/economies</span>
+    <span class="route">/economies/united-states</span>
+    <span class="route">/economies/united-kingdom</span>
+    <span class="route">/economies/japan</span>
+    <span class="route">/economies/china</span>
+    <span class="route">/economies/india</span>
+    <span class="route">/economies/eurozone</span>
+  </div>
+
+  <h4>World / history (20)</h4>
+  <div class="routes">
+    <span class="route">/world</span>
+    <span class="route">/history/great-depression</span>
+    <span class="route">/history/great-depression/replay</span>
+    <span class="route">/history/oil-shock</span>
+    <span class="route">/history/oil-shock/replay</span>
+    <span class="route">/history/great-inflation</span>
+    <span class="route">/history/volcker-shock</span>
+    <span class="route">/history/black-monday</span>
+    <span class="route">/history/black-monday/replay</span>
+    <span class="route">/history/japan-bubble</span>
+    <span class="route">/history/asian-crisis</span>
+    <span class="route">/history/dot-com</span>
+    <span class="route">/history/dot-com/replay</span>
+    <span class="route">/history/global-financial-crisis</span>
+    <span class="route">/history/global-financial-crisis/replay</span>
+    <span class="route">/history/eurozone-debt</span>
+    <span class="route">/history/covid-crash</span>
+    <span class="route">/history/covid-crash/replay</span>
+    <span class="route">/history/inflation-cycle</span>
+    <span class="route">/history/banking-stress</span>
+  </div>
+
+  <h4>Signals (9)</h4>
+  <div class="routes">
+    <span class="route">/signals</span>
+    <span class="route">/signals/restrictive-rates</span>
+    <span class="route">/signals/disinflation</span>
+    <span class="route">/signals/labour-softening</span>
+    <span class="route">/signals/credit-expansion</span>
+    <span class="route">/signals/housing-contraction</span>
+    <span class="route">/signals/liquidity-expansion</span>
+    <span class="route">/signals/inflation-persistence</span>
+    <span class="route">/signals/external-deficit</span>
+  </div>
+
+  <h4>Labs (7)</h4>
+  <div class="routes">
+    <span class="route">/labs</span>
+    <span class="route">/labs/correlation</span>
+    <span class="route">/labs/condition-scanner</span>
+    <span class="route">/labs/drawdowns</span>
+    <span class="route">/labs/yield-curve</span>
+    <span class="route">/labs/regimes</span>
+    <span class="route">/labs/macro-relationships</span>
+  </div>
+
+  <h4>Single pages (3)</h4>
+  <div class="routes">
+    <span class="route">/compare</span>
+    <span class="route">/research</span>
+    <span class="route">/showcase</span>
+  </div>
+
+  <h4>Reference (3)</h4>
+  <div class="routes">
+    <span class="route">/sources</span>
+    <span class="route">/methodology</span>
+    <span class="route">/404.html</span>
+  </div>
+
+  <h4>OTRA Times (46)</h4>
+  <div class="routes">
+    <span class="route">/times</span>
+    <span class="route">/times/current</span>
+    <span class="route">/times/current/markets</span>
+    <span class="route">/times/current/macro</span>
+    <span class="route">/times/current/policy</span>
+    <span class="route">/times/current/regions</span>
+    <span class="route">/times/current/archive</span>
+    <span class="route">/times/september-2008</span>
+    <span class="route">/times/september-2008/markets</span>
+    <span class="route">/times/september-2008/macro</span>
+    <span class="route">/times/september-2008/policy</span>
+    <span class="route">/times/september-2008/regions</span>
+    <span class="route">/times/september-2008/archive</span>
+    <span class="route">/times/march-2000</span>
+    <span class="route">/times/march-2000/markets</span>
+    <span class="route">/times/march-2000/macro</span>
+    <span class="route">/times/march-2000/policy</span>
+    <span class="route">/times/march-2000/regions</span>
+    <span class="route">/times/march-2000/archive</span>
+    <span class="route">/times/october-1987</span>
+    <span class="route">/times/october-1987/markets</span>
+    <span class="route">/times/october-1987/macro</span>
+    <span class="route">/times/october-1987/policy</span>
+    <span class="route">/times/october-1987/regions</span>
+    <span class="route">/times/october-1987/archive</span>
+    <span class="route">/times/march-2020</span>
+    <span class="route">/times/march-2020/markets</span>
+    <span class="route">/times/march-2020/macro</span>
+    <span class="route">/times/march-2020/policy</span>
+    <span class="route">/times/march-2020/regions</span>
+    <span class="route">/times/march-2020/archive</span>
+    <span class="route">/times/article/[lead]</span>
+    <span class="route">/times/article/[lead-policy]</span>
+    <span class="route">/times/article/[lead-data]</span>
+    <span class="route">… 15 articles across 5 editions</span>
+  </div>
+  <div class="note"><strong>Count check:</strong> 1 + 11 + 7 + 20 + 9 + 7 + 3 + 3 + 46 = <strong>107</strong> — matching the built page count exactly.</div>
+</section>
+
+<!-- APPENDIX B -->
+<section class="page section">
+  <div class="kicker">Appendix B</div>
+  <h2>Commands and gates</h2>
+
+  <h3>Every gate, with the result observed for this report</h3>
+  <table>
+    <thead><tr><th style="width:30%">Gate</th><th style="width:34%">Command</th><th>Result (2026-11-10)</th></tr></thead>
+    <tbody>
+      <tr><td>Backend tests</td><td class="mono">cd backend &amp;&amp; python -m pytest -q</td><td><span class="chip ok">499 passed</span> · 30.57 s</td></tr>
+      <tr><td>Frontend tests</td><td class="mono">npm test</td><td><span class="chip ok">78 passed</span> · 0 failed</td></tr>
+      <tr><td>Type checking</td><td class="mono">npm run typecheck</td><td><span class="chip ok">0 errors, 0 warnings</span></td></tr>
+      <tr><td>Linting</td><td class="mono">npm run lint</td><td><span class="chip ok">Clean</span> · exit 0</td></tr>
+      <tr><td>Production build</td><td class="mono">npm run build</td><td><span class="chip ok">107 pages</span> · 3.39 s · 7.4 MB</td></tr>
+      <tr><td>Snapshot verify</td><td class="mono">otra-pipeline verify</td><td><span class="chip ok">snapshot verified</span></td></tr>
+      <tr><td>Data sync</td><td class="mono">npm run data:sync</td><td><span class="chip ok">hash matches</span> · 60 series</td></tr>
+      <tr><td>Operational preflight</td><td class="mono">python -m otra.cli doctor</td><td><span class="chip ok">7 of 7 checks</span></td></tr>
+      <tr><td>Secret scan</td><td class="mono">node scripts/secret-scan.mjs</td><td><span class="chip ok">Clean</span> · exit 0</td></tr>
+      <tr><td>Python audit</td><td class="mono">pip-audit</td><td><span class="chip ok">No known vulnerabilities</span></td></tr>
+      <tr><td>Node audit (CI)</td><td class="mono">npm audit --audit-level=high</td><td><span class="chip ok">exit 0</span> · nothing at high/critical</td></tr>
+      <tr><td>Route sweep</td><td class="mono">node tests/live-walkthrough.mjs</td><td><span class="chip ok">30 routes × 6 widths</span> pass</td></tr>
+      <tr><td>Hydration</td><td class="mono">node tests/hydration-check.mjs</td><td><span class="chip ok">41 / 41</span></td></tr>
+      <tr><td>Responsive gate</td><td class="mono">node tests/gate-check.mjs</td><td><span class="chip ok">4 / 4</span> widths</td></tr>
+      <tr><td>Interactions</td><td class="mono">node tests/deep-interactions.mjs</td><td><span class="chip ok">10 / 10</span></td></tr>
+      <tr><td>AI live probe</td><td class="mono">python -m otra_ai.probe --live</td><td><span class="chip ok">3 ok</span> · 2 over budget</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Full pipeline lifecycle</h3>
+  <div class="flow">
+    <div class="box"><strong>list-jobs</strong><br><span class="tiny">inspect</span></div><div class="arrow">→</div>
+    <div class="box"><strong>ingest</strong><br><span class="tiny">fetch → store</span></div><div class="arrow">→</div>
+    <div class="box"><strong>publish</strong><br><span class="tiny">snapshot + manifest</span></div><div class="arrow">→</div>
+    <div class="box"><strong>verify</strong><br><span class="tiny">re-hash</span></div><div class="arrow">→</div>
+    <div class="box"><strong>data:sync</strong><br><span class="tiny">copy to src/</span></div><div class="arrow">→</div>
+    <div class="box"><strong>build</strong><br><span class="tiny">dist/</span></div>
+  </div>
+  <p class="small">Composable subcommands: <span class="mono">run</span> = ingest + publish under the advisory lock; also <span class="mono">backup</span>, <span class="mono">restore</span>, <span class="mono">doctor</span>. Exit codes 0/1/2/3/4 distinguish success, partial failure, usage error, lock held and disk preflight failure.</p>
+
+  <h3>Environment variables</h3>
+  <table style="width:92%">
+    <thead><tr><th style="width:30%">Variable</th><th style="width:16%">Required</th><th>Enables</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">FRED_API_KEY</td><td>For live US series</td><td>WTI, broad dollar, fed funds (daily + monthly), US CPI YoY, US M2, US 10-year</td></tr>
+      <tr><td class="mono">BLS_API_KEY</td><td>Optional</td><td>US unemployment at greater depth (works keyless at current depth)</td></tr>
+      <tr><td class="mono">COINGECKO_API_KEY</td><td>Optional</td><td>Bitcoin at greater depth (works keyless at current depth)</td></tr>
+      <tr><td class="mono">BEA_API_KEY</td><td>Optional</td><td>Quarterly US GDP depth (no adapter yet — gap Q9)</td></tr>
+      <tr><td class="mono">NVIDIA_API_KEY</td><td>For AI</td><td>All five model slots — one rotated key serves every slot</td></tr>
+      <tr><td class="mono">PUBLIC_AI_API_URL</td><td>For AI in the browser</td><td>Frontend → AI runtime origin (must match <span class="mono">AI_CORS_ORIGINS</span>)</td></tr>
+      <tr><td class="mono">TTS_PROVIDER / _API_KEY / _BASE_URL / _MODEL / _VOICE_ID</td><td>Optional</td><td>Cloud narration; absent → browser speech</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">The site builds and runs with <strong>none</strong> of them. Every value is empty in <span class="mono">.env.example</span>; real keys live only in the gitignored <span class="mono">backend/.env</span>.</p>
+</section>
+
+<!-- APPENDIX C -->
+<section class="section">
+  <div class="kicker">Appendix C</div>
+  <h2>Documentation index</h2>
+  <table>
+    <thead><tr><th style="width:38%">Document</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">README.md</td><td>Project overview, run locally, data contract, product surfaces, engineering gates, deployment, doc index</td></tr>
+      <tr><td class="mono">docs/ARCHITECTURE.md</td><td>How a provider row becomes a rendered number — storage, snapshot contract, cadence, signal reconciliation, security controls, operational safeguards, testing, known limits</td></tr>
+      <tr><td class="mono">docs/AI_ARCHITECTURE.md</td><td>The AI runtime: endpoints, grounding, numeric integrity, provider chains, audiences, chat, TTS, limits, cache, error strategy</td></tr>
+      <tr><td class="mono">docs/DEPLOYMENT.md</td><td>Deployment runbook, header policy, backup/restore, and the checks unverified until a real host exists</td></tr>
+      <tr><td class="mono">SECURITY.md</td><td>Threat model, controls, accepted-risk register (incl. A8 DNS pinning), incident response, verified checks</td></tr>
+      <tr><td class="mono">VALIDATION.md</td><td>The dated verification record — every gate, its command and its output, plus defects found by live data</td></tr>
+      <tr><td class="mono">backend/README.md</td><td>Backend setup, architecture, schema, analytics, refresh, troubleshooting, data limitations</td></tr>
+      <tr><td class="mono">docs/implementation/SERIES_COVERAGE.md</td><td>Every series, wired and unwired, with the source research behind each gap</td></tr>
+      <tr><td class="mono">docs/implementation/OWNER_ACTION_CHECKLIST.md</td><td>The short list of things only the repository owner can do</td></tr>
+      <tr><td class="mono">docs/implementation/REMAINING_WORK_LOG.md</td><td>What was done, in order, with the phase log</td></tr>
+      <tr><td class="mono">BACKEND_00_REPOSITORY_AUDIT.md</td><td>Repository audit</td></tr>
+      <tr><td class="mono">BACKEND_01_DATA_SOURCE_BLUEPRINT.md</td><td>Per-metric source mapping</td></tr>
+      <tr><td class="mono">docs/reports/</td><td>Project status report (8 Nov 2026) and this report</td></tr>
+    </tbody>
+  </table>
+
+  <div class="rule"></div>
+  <p class="lead center" style="font-family:Georgia,serif">OTRA — Global Financial Intelligence</p>
+  <p class="center small muted">Complete feature, page and status report · generated 10 November 2026 · repository <span class="mono">Otra</span>, branch <span class="mono">main</span>, HEAD <span class="mono">32ca8d4</span></p>
+  <p class="center tiny muted">All figures re-read from the working tree for this report. Test, typecheck, lint and build gates were executed on 2026-11-10. Nothing has been pushed or deployed.</p>
+  <div class="footer-note">Figures that come from the published snapshot (<span class="mono">generated_at 2026-11-03T09:06:09Z</span>) describe the dataset as last published; freshness is stated per series on the Sources page.</div>
+</section>
+
+</body>
+</html>

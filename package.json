@@ -4,7 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev --host 0.0.0.0 --port 4173",
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "node scripts/dev.mjs --web-only",
+    "dev:ai": "node scripts/dev.mjs --ai-only",
+    "ai:status": "node scripts/ai-status.mjs",
+    "ai:probe": "node scripts/ai-status.mjs --probe",
     "data:sync": "node scripts/sync-snapshot.mjs",
     "prebuild": "node scripts/sync-snapshot.mjs",
     "build": "astro build",

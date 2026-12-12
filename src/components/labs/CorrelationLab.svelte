@@ -1,12 +1,20 @@
 <script lang="ts">
   import { markets } from '../../data/markets';
   import { context } from '../../services/context';
-  import { available, correlation, returns, rollingCorrelation, fmt, percentile } from '../../calculations';
+  import {
+    available,
+    correlation,
+    returns,
+    rollingCorrelation,
+    fmt,
+    percentile,
+    AS_OF,
+  } from '../../calculations';
   import Chart from '../charts/Chart.svelte';
   let a = 'sp-500',
     b = 'gold',
     start = '2015-01-01',
-    end = '2025-06-30',
+    end = AS_OF,
     frequency = 1,
     window = 12;
   $: ma = markets.find((m) => m.id === a)!;
@@ -31,7 +39,7 @@
     a = 'sp-500';
     b = 'gold';
     start = '2015-01-01';
-    end = '2025-06-30';
+    end = AS_OF;
     frequency = 1;
     window = 12;
   }

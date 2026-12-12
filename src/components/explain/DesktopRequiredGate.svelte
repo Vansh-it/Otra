@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { snapshotMeta } from '../../data/snapshot';
+  import { snapshotMeta } from '../../data/snapshot-summary';
   let gated = false;
   function check() {
     gated = window.matchMedia('(max-width: 1023.5px)').matches;

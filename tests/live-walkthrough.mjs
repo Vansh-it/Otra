@@ -26,6 +26,11 @@ const ROUTES = [
   { path: '/times/september-2008', name: 'Edition 2008' },
   { path: '/times/september-2008/policy', name: 'Edition 2008 policy' },
   { path: '/times/article/when-trust-broke', name: 'Article' },
+  { path: '/times/archive', name: 'Times year archive' },
+  { path: '/times/archive/1900', name: 'Archive: 1900' },
+  { path: '/times/archive/2026', name: 'Archive: 2026' },
+  { path: '/times/section/data-desk', name: 'Times Data Desk' },
+  { path: '/times/current', name: 'Authored edition' },
   { path: '/compare', name: 'Compare' },
   { path: '/signals', name: 'Signals' },
   { path: '/signals/restrictive-rates', name: 'Signal detail' },
@@ -144,7 +149,8 @@ const PROBES = {
         const opened = !!dlg && dlg.open;
         const text = dlg ? (dlg.textContent || '') : '';
         dlg?.close();
-        res(opened && /simple|Simple/.test(text) ? 'yes' : 'no:' + (opened ? 'empty' : 'closed'));
+        res(opened && text.trim().length > 80 && /explanation/i.test(text)
+          ? 'yes' : 'no:' + (opened ? 'empty' : 'closed'));
       }, 250));
     })()`);
     out.timeMachine = await b.eval(`(() => {
@@ -333,10 +339,14 @@ const PROBES = {
     out.charts = await b.eval(`document.querySelectorAll('.chart svg, .chart .highcharts-container').length`);
     out.countryChange = await b.eval(`(() => {
       const s = document.querySelector('.filters select'); if (!s) return 'missing';
-      const before = document.querySelectorAll('.stat-row strong')[0]?.textContent;
+      // The FIRST .stat-row on this page is the published US Treasury curve,
+      // which is economy-independent by design; the constructed reference
+      // curve's stats are the row that directly follows the filter bar.
+      const stat = () => s.closest('.filters')?.nextElementSibling?.querySelector('strong')?.textContent;
+      const before = stat();
       s.value = 'japan'; s.dispatchEvent(new Event('change', { bubbles: true }));
       return new Promise((r) => setTimeout(() => {
-        const after = document.querySelectorAll('.stat-row strong')[0]?.textContent;
+        const after = stat();
         r(before !== after ? 'updates' : 'static');
       }, 250));
     })()`);

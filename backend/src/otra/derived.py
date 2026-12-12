@@ -128,7 +128,15 @@ def _rows(store: Any, series_id: str) -> list[Observation]:
 
 
 def build_signals(store: Any, registry: Any | None = None) -> list[dict[str, Any]]:
-    """Evaluate every configured signal over real observations."""
+    """Evaluate every configured signal over real observations.
+
+    Chronology is the contract: observations are ordered by their period end
+    (oldest to newest) **before** any reading is computed, so ``value`` is the
+    most recent observation in time, ``direction`` compares the last two
+    periods in time, and ``duration`` counts consecutive trailing periods in
+    time. A numerically-sorted list would promote the historical maximum to
+    "latest" and is never used here.
+    """
     if registry is None:
         from otra.registry import load_registry
 
@@ -141,20 +149,22 @@ def build_signals(store: Any, registry: Any | None = None) -> list[dict[str, Any
 
         if rule.indicator == "real" and len(series_ids) == 2:
             pairs = real_rate_series(inputs[series_ids[0]], inputs[series_ids[1]])
+            # real_rate_series already returns period-ordered pairs.
             values = [value for _period, value in pairs]
             # The reading is dated by the period both legs actually cover: a
             # daily policy rate minus annual inflation is observed at the last
             # matched period, not at today's policy print.
             latest = max((period for period, _value in pairs), default=None)
         else:
-            values = []
-            for sid in series_ids:
-                for observation in inputs[sid]:
-                    number = finite(observation.value)
-                    if number is not None:
-                        values.append(number)
-            values.sort()
-            latest = _latest_period([o for rows in inputs.values() for o in rows])
+            # Chronological order, gaps dropped. A single consolidated series
+            # (the non-``real`` case always maps to exactly one series id) is
+            # sorted by period end; never by value.
+            observations = [
+                o for rows in inputs.values() for o in rows if finite(o.value) is not None
+            ]
+            observations.sort(key=lambda o: o.period_end)
+            values = [float(o.value) for o in observations]
+            latest = observations[-1].period_end if observations else None
 
         reading = signal_reading(values, threshold=rule.threshold, operator=rule.operator)
         sources = sorted({o.source_id for rows in inputs.values() for o in rows if o.source_id})

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import logging.handlers
 import re
 import sys
 from datetime import datetime, timezone
@@ -37,6 +38,11 @@ _SECRET_KEY_RE = re.compile(
 )
 
 MAX_FIELD_LEN = 400
+
+#: Bound the log file so repeated runs cannot fill the disk: rotate at 10 MiB
+#: and keep the nine previous generations (100 MiB total, worst case).
+MAX_LOG_BYTES = 10 * 1024 * 1024
+LOG_BACKUP_COUNT = 9
 
 
 def is_secret_key(name: str) -> bool:
@@ -109,8 +115,36 @@ class JsonFormatter(logging.Formatter):
         return json.dumps(payload, ensure_ascii=False)
 
 
+class MaskingFormatter(logging.Formatter):
+    """Console formatter with the same credential masking as the JSON sink.
+
+    The default ``%(message)s`` formatter prints ``record.getMessage()``
+    verbatim, so a stray ``logger.info(f"api_key={key}")`` would be masked in
+    the log file and printed in full on the terminal. This formatter masks the
+    message and the rendered traceback on a *shallow copy* of the record, so
+    mutating it here can never change what another handler sees.
+    """
+
+    def format(self, record: logging.LogRecord) -> str:  # noqa: A003
+        import copy
+
+        masked = copy.copy(record)
+        masked.msg = _mask_text(record.getMessage())
+        masked.args = ()
+        masked.exc_text = None
+        return super().format(masked)
+
+    def formatException(self, exc_info: Any) -> str:  # noqa: N802
+        return _mask_text(super().formatException(exc_info))
+
+
 def configure_logging(log_dir: Path | str, level: str = "INFO", console: bool = True) -> None:
-    """Install JSON file logging plus an optional human-readable console sink."""
+    """Install bounded JSON file logging plus an optional masked console sink.
+
+    The file handler rotates at ``MAX_LOG_BYTES`` and keeps ``LOG_BACKUP_COUNT``
+    generations, so a long-running or repeatedly-scheduled pipeline cannot fill
+    the disk with logs. Nothing is ever deleted outside that rotated set.
+    """
     log_path = Path(log_dir)
     log_path.mkdir(parents=True, exist_ok=True)
 
@@ -118,14 +152,20 @@ def configure_logging(log_dir: Path | str, level: str = "INFO", console: bool = 
     root.setLevel(level.upper())
     for handler in list(root.handlers):
         root.removeHandler(handler)
+        handler.close()
 
-    file_handler = logging.FileHandler(log_path / "otra.log", encoding="utf-8")
+    file_handler = logging.handlers.RotatingFileHandler(
+        log_path / "otra.log",
+        encoding="utf-8",
+        maxBytes=MAX_LOG_BYTES,
+        backupCount=LOG_BACKUP_COUNT,
+    )
     file_handler.setFormatter(JsonFormatter())
     root.addHandler(file_handler)
 
     if console:
         console_handler = logging.StreamHandler(sys.stderr)
-        console_handler.setFormatter(logging.Formatter("%(levelname)-7s %(name)s: %(message)s"))
+        console_handler.setFormatter(MaskingFormatter("%(levelname)-7s %(name)s: %(message)s"))
         root.addHandler(console_handler)
 
     logging.getLogger("httpx").setLevel(logging.WARNING)

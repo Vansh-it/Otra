@@ -1,18 +1,19 @@
 <script lang="ts">
   import { explanationDepth, setDepth } from '../../services/explanations';
   import type { ExplanationDepth } from '../../types/explanations';
-  const options: { id: ExplanationDepth; label: string }[] = [
-    { id: 'simple', label: 'Simple' },
-    { id: 'student', label: 'Student' },
-    { id: 'analyst', label: 'Analyst' },
+  const options: { id: ExplanationDepth; label: string; title: string }[] = [
+    { id: 'student', label: 'Student', title: 'Plain definitions, analogies and a takeaway' },
+    { id: 'simple', label: 'Teacher', title: 'A structured lesson with an example and a check question' },
+    { id: 'analyst', label: 'Professional', title: 'Quantitative interpretation, transmission and caveats' },
   ];
 </script>
 
-<div class="depth-selector" role="radiogroup" aria-label="Explanation depth">
+<div class="depth-selector" role="radiogroup" aria-label="Explanation audience">
   {#each options as o (o.id)}
     <button
       role="radio"
       aria-checked={$explanationDepth === o.id}
+      title={o.title}
       class:selected={$explanationDepth === o.id}
       onclick={() => setDepth(o.id)}
     >

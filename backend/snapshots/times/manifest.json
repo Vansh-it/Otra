@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02T14:19:34.745356+00:00",
+  "files": {
+    "archive.json": "c171debc2bd4d0175851d014fabe9b66fb8a03d6aa8be434240f206c60fcf195",
+    "editions/2026-11-15T133406Z.json": "f5d7b00a6b6415535055576c9f575bbe4a58d3a9ba35aa4146cc25a63fa5abba",
+    "editions/2026-12-02T132351Z.json": "9605dce52d1fd838b56c5b3c4d2ce8f58d6450a596ad14231ac57558b3d53a4e",
+    "editions/2026-12-02T141735Z.json": "ce2b91db56e1d6b56024af4c1eee3610fd98d7bc5de5fdea0be8c24eea3f692c",
+    "history.json": "69400e0f9ffdffbf814e96b8c0c6024b472c90523dfd18267709b5921310b254",
+    "images/cache.json": "c60db1f018deaed4af3de38a9fc5fa87cb6b7c429e4ccd2ef5a3285cd6b68918",
+    "latest.json": "ce2b91db56e1d6b56024af4c1eee3610fd98d7bc5de5fdea0be8c24eea3f692c",
+    "status.json": "2bcb7a05c2d9fa304a82e9ed2ad6b0e8c0b7249898f1482de5d021bb6341f69c"
+  }
+}

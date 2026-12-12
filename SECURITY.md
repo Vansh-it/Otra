@@ -34,15 +34,25 @@ The deployed product is a **static site with no API and no write endpoints**.
 There is nothing to authenticate against, and no unauthenticated admin surface
 exists.
 
-The backend ships the primitives for a future service because the pipeline can
-already be triggered locally:
+The backend ships `backend/src/otra/security/auth.py` as a **tested
+primitive** for a possible future service — nothing in the running product
+calls it:
 
-- `backend/src/otra/security/auth.py` — bearer-token validation with
-  `hmac.compare_digest` (constant time), `OTRA_ADMIN_TOKEN` gated, and an empty
-  token **disables** admin operations rather than opening them.
-- `Settings.admin_enabled` is false when the token is unset.
-- Rate-limit and CORS allowlist settings exist (`RATE_LIMIT_READ_RPM`,
-  `RATE_LIMIT_ADMIN_RPM`, `CORS_ORIGINS`; `*` is rejected at load time).
+- `TokenValidator` — bearer-token validation with `hmac.compare_digest`
+  (constant time); when no token is configured the endpoint is *disabled*
+  rather than open.
+- `generate_token()` — 32-byte URL-safe token generation, and
+  `extract_bearer()` for the header.
+
+`OTRA_ADMIN_TOKEN`, `Settings.admin_enabled`, the rate-limit settings
+(`RATE_LIMIT_READ_RPM`, `RATE_LIMIT_ADMIN_RPM`) and the CORS settings
+(`CORS_ORIGINS`) were **removed** in the November 2026 configuration cleanup.
+OTRA runs as a static frontend plus a scheduled pipeline: there is no HTTP
+service to authenticate, no rate-limit to enforce and no cross-origin surface
+to allow-list, and keeping settings for a service that does not exist invites
+someone to switch it on by accident. The only pacing in the product is
+*outbound* — `HTTP_HOST_MIN_INTERVAL_SECONDS` spaces requests per provider
+host.
 
 **No HTTP service is implemented in this repository**, so no endpoint currently
 authenticates or rate-limits. This is stated plainly rather than implied.
@@ -55,10 +65,16 @@ Validation happens at four boundaries:
    malformed responses (wrong shape, unknown indicator, unparseable number,
    empty array). Provider strings are never interpolated into SQL: DuckDB writes
    use parameter binding, and table/column names are constants.
-2. **Outbound URLs** — `security/urls.py` enforces HTTPS, rejects credentials in
-   URLs, resolves DNS and rejects loopback/private/link-local/CGNAT/metadata
-   ranges (SSRF and DNS-rebinding defence). `Fetcher` additionally caps response
-   size and refuses redirects.
+2. **Outbound URLs** — `security/urls.py` enforces HTTPS, rejects credentials
+   in URLs, enumerates *every* DNS answer and rejects loopback/private/
+   link-local/CGNAT/metadata ranges (SSRF defence), and can restrict hosts to a
+   code-reviewed allowlist. `Fetcher` additionally caps response size, refuses
+   redirects, spaces requests per provider host
+   (`HTTP_HOST_MIN_INTERVAL_SECONDS`), and refuses bodies whose `Content-Type`
+   is HTML, XHTML or any binary type **before** an adapter parses them — a
+   provider that starts serving an error page cannot be mistaken for data.
+   The DNS check runs at validation time and is not pinned into the socket;
+   see §12 A8.
 3. **Filesystem paths** — `security/paths.py:safe_join` confines reads/writes to
    a declared root and rejects `..`, absolute paths, drive letters, NUL bytes.
 4. **Frontend snapshot** — `src/data/snapshot.ts` is the only module that reads
@@ -85,9 +101,9 @@ a metric cannot claim "verified" without a verified source tier.
   echoed.
 - **Rotation:** keys are read at process start. To rotate without downtime,
   write the new value to the secret store, run one pipeline cycle to confirm,
-  then remove the old value. `FRED_API_KEY` and `OTRA_ADMIN_TOKEN` are
-  independent, so rotating one does not affect the other. There is no persisted
-  copy to invalidate.
+  then remove the old value. Provider keys are independent of one another, so
+  rotating one does not affect the others. There is no persisted copy to
+  invalidate.
 - **If a key leaks:** revoke it at the provider first, then redeploy with a new
   value; see §10.
 
@@ -115,7 +131,7 @@ no `'unsafe-inline'` is required:
 ```
 Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https:;
   font-src 'self' data:; connect-src 'self'; object-src 'none';
-  frame-ancestors 'none'; base-uri 'self'; form-action 'self';
+  base-uri 'self'; form-action 'self';
   worker-src 'self' blob:; script-src 'self' 'sha256-…' 'sha256-…' …;
   style-src 'self' 'unsafe-inline'
 ```
@@ -133,8 +149,8 @@ Rationale:
   carries no CSP; it sets the headers a `<meta>` tag cannot express.
 - `style-src 'unsafe-inline'` — required by Highcharts, which sets element
   styles directly. Styles cannot execute script, so the residual risk is
-  limited to CSS-based UI redressing, which `frame-ancestors 'none'` also
-  constrains.
+  limited to CSS-based UI redressing; clickjacking is controlled by
+  `X-Frame-Options: DENY` from `public/_headers` (or the proxy).
 - `object-src 'none'`, `base-uri 'self'`, `form-action 'self'` — block plugin
   content, `<base>` hijacking and form exfiltration.
 - `connect-src 'self'` — the site makes no runtime network calls. If a live API
@@ -160,7 +176,7 @@ add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" alway
 **Known limitations:** the current static hosting configuration
 (`.openai/hosting.json`) only declares a directory to upload. It does not apply
 response headers. Until the host or proxy is configured, the `<meta>` CSP is the
-only enforced policy, and `frame-ancestors` is ignored in a meta CSP — so
+only enforced policy; it cannot express `frame-ancestors`, so
 `X-Frame-Options: DENY` must be set by the host. This is recorded as an accepted
 risk (A1) in §12.
 
@@ -210,8 +226,10 @@ gitignored. Logs contain no user data because there are no users.
 
 **Suspected secret leak**
 1. Revoke the key at the provider (FRED / BEA / CoinGecko / LLM).
-2. Remove it from the environment or secret store; rotate `OTRA_ADMIN_TOKEN` if
-   it was exposed.
+2. Remove it from the environment or secret store; if the leak exposed a machine
+   or file holding several credentials, rotate every key stored alongside it.
+   (There is no admin token in this product — `OTRA_ADMIN_TOKEN` was removed in
+   the November 2026 configuration cleanup.)
 3. Run `otra-pipeline run` to confirm every keyless source still works.
 4. Grep the repository and `dist/` for the value and for key patterns; if it was
    committed, rewrite history only after the key is revoked (never before).
@@ -249,8 +267,8 @@ Verified in this environment:
 
 | Check | Command | Result |
 |---|---|---|
-| Backend tests | `pytest` (in `backend/`) | **401 passed** |
-| Frontend tests | `npm test` | **59 passed** |
+| Backend tests | `pytest` (in `backend/`) | **459 passed** |
+| Frontend tests | `npm test` | **72 passed** |
 | Lint / types | `npm run lint`, `npm run typecheck` | clean, 0 errors |
 | Production build | `npm run build` | 107 pages |
 | Python audit | `pip-audit` | no known vulnerabilities |
@@ -262,18 +280,26 @@ Verified in this environment:
 | Secrets in logs | grep key patterns | none |
 | `.env` committed | `ls backend/.env` | absent (gitignored) |
 | Snapshot integrity | `otra-pipeline verify` | verified |
+| Content-type refusal | `test_http.py` content-type cases | HTML, XHTML and binary bodies refused; a missing header falls through to adapter validation |
+| Outbound pacing | `test_http.py` pacing cases | per-host minimum interval enforced on every retry attempt |
+| Log masking | `test_security.py::TestLogSinksAreMasked` | console message, console traceback and file sinks all masked; rotation bounds hold |
+| Publish lock | `test_cli.py` lock cases | a standalone `publish` returns exit 3 while a run holds the lock |
+| Backup / restore | `test_maintenance.py` (13 cases) | archives carry a SHA-256 per file and verify; zip-slip paths refused; restore renames the old copy aside instead of deleting |
+| Disk preflight | `test_maintenance.py`, `test_cli.py` | a run below the free-space floor exits 4 before any network call |
+| Secret scan | `node scripts/secret-scan.mjs` | clean; the 4 synthetic masking fixtures print as `[allowlisted]` and the allowlist is rule-scoped |
 
 ## 12. Known limitations and accepted risks
 
 | # | Risk | Severity | Handling |
 |---|---|---|---|
-| A1 | Static host may not apply response headers; `<meta>` CSP is enforced but HSTS/X-Frame-Options are not | Medium | Configure host/reverse proxy; documented in §6 |
+| A1 | Static host may not apply response headers; `<meta>` CSP is enforced but HSTS/X-Frame-Options are not, so clickjacking protection depends on the host | Medium | Configure host/reverse proxy; documented in §6 |
 | A2 | `style-src 'unsafe-inline'` required by Highcharts | Low | No script execution path; revisit if Highcharts drops inline styles |
 | A3 | 3 low npm advisories (build-time `deepmerge`) | Low | Accepted; fix requires breaking downgrade |
 | A4 | No authentication because no API exists | Informational | Auth primitives + settings are ready if a service is added; never expose admin routes without them |
 | A5 | No release vintages; `availableAt` equals the period (bounded conservatively at month-end) | Medium | Disclosed in the UI and methodology; Time Machine cannot claim point-in-time truth |
 | A6 | BEA has no adapter; GDELT has no adapter | Low | Registry entries only, reported as unavailable rather than fabricated |
 | A7 | A local `backend/.env` holds a live FRED key | Low | Ignored by Git, never logged (query credentials are redacted as `[REDACTED]`), never copied into snapshots or `dist/`. Rotate it if the machine or the file is exposed. GitHub Actions needs its own repository secret |
+| A8 | Outbound DNS is validated before the request but not pinned into the socket, so a name whose answer changes between the check and the dial could still reach an internal address | Low | Fixed, code-reviewed provider allowlist; no request URL is influenced by user input; HTTPS only, redirects refused, response size capped, HTML/binary bodies refused. Reviewed 2026-11-03 — see `security/urls.py` |
 
 ## 13. Reporting a vulnerability
 

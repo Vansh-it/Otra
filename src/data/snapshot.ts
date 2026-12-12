@@ -106,11 +106,23 @@ function toPoints(raw: unknown): Point[] {
       availableAt: isoDate(item.availableAt) ?? date,
       sourceId: cleanText(item.sourceId, 60) || 'unknown',
       unit: cleanText(item.unit, 40) || '',
-      // Published points are provider observations, never 'illustrative'.
-      status: item.status === 'revised' ? 'revised' : 'observed',
+      // The four published states are preserved exactly. An unrecognised or
+      // missing status is never promoted to 'observed': 'provisional' is the
+      // honest reading for a sourced point whose state we cannot confirm.
+      status: pointStatus(item.status),
+      revision: Number.isFinite(item.revision as number) ? Math.trunc(item.revision as number) : 0,
     });
   }
   return points.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+const POINT_STATUSES = ['observed', 'revised', 'provisional', 'illustrative'] as const;
+
+/** Pass a published point state through unchanged; never over-claim observed. */
+export function pointStatus(raw: unknown): Point['status'] {
+  return (POINT_STATUSES as readonly string[]).includes(String(raw))
+    ? (raw as Point['status'])
+    : 'provisional';
 }
 
 function toSeries(raw: RawSeries): Series | null {
@@ -127,7 +139,11 @@ function toSeries(raw: RawSeries): Series | null {
     id,
     label: cleanText(raw.label, 160) || id,
     unit: cleanText(raw.unit, 40) || '',
-    frequency: 'monthly',
+    // The provider's own cadence as published. Only a snapshot that predates
+    // the native-frequency contract (or no snapshot at all) falls back to the
+    // alignment grid, and `alignment` then says so explicitly.
+    frequency: cleanText(raw.frequency, 20) || cleanText(raw.alignment, 20) || 'monthly',
+    alignment: cleanText(raw.alignment, 20) || 'monthly',
     points,
     sourceIds,
     nativeFrequency,

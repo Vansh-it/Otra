@@ -15,14 +15,13 @@ CREDENTIAL_VARS = (
     "NEWSAPI_KEY",
     "LLM_API_KEY",
     "LLM_BASE_URL",
-    "OTRA_ADMIN_TOKEN",
 )
 
 
 @pytest.fixture(autouse=True)
 def clean_env(monkeypatch: pytest.MonkeyPatch):
     """Isolate tests from the developer's shell environment."""
-    for var in CREDENTIAL_VARS + ("OTRA_ENV", "CORS_ORIGINS", "HTTP_TIMEOUT_SECONDS", "HTTP_RETRIES"):
+    for var in CREDENTIAL_VARS + ("OTRA_ENV", "HTTP_TIMEOUT_SECONDS", "HTTP_RETRIES"):
         monkeypatch.delenv(var, raising=False)
     for var in CREDENTIAL_VARS:
         monkeypatch.setenv(var, "")
@@ -68,27 +67,38 @@ def test_rejects_unknown_environment() -> None:
         _settings(OTRA_ENV="production-ish")
 
 
-def test_cors_rejects_wildcard() -> None:
-    with pytest.raises(ValueError):
-        _settings(CORS_ORIGINS="*").cors_origin_list
+def test_server_only_settings_do_not_exist() -> None:
+    """OTRA ships no HTTP service, so no server settings may imply one.
+
+    The product is a static frontend plus a data pipeline. CORS, an admin
+    bearer token, an admin-enabled flag and server-side read/admin rate limits
+    only make sense behind an API that does not exist here; keeping them would
+    misdescribe the architecture (and invite someone to "enable" an endpoint
+    that is never served).
+    """
+    settings = _settings()
+    for attribute in (
+        "cors_origins",
+        "cors_origin_list",
+        "admin_enabled",
+        "otra_admin_token",
+        "rate_limit_read_rpm",
+        "rate_limit_admin_rpm",
+        "pipeline_lock_timeout_seconds",
+    ):
+        assert not hasattr(settings, attribute), attribute
 
 
-def test_cors_rejects_wildcard_mixed_with_real_origins() -> None:
-    with pytest.raises(ValueError):
-        _settings(CORS_ORIGINS="https://a.example,*").cors_origin_list
-
-
-def test_cors_parses_explicit_allowlist() -> None:
-    s = _settings(CORS_ORIGINS="https://a.example, https://b.example ,")
-    assert s.cors_origin_list == ["https://a.example", "https://b.example"]
-
-
-def test_admin_is_disabled_when_token_absent() -> None:
-    assert not _settings().admin_enabled
-
-
-def test_admin_enabled_with_token() -> None:
-    assert _settings(OTRA_ADMIN_TOKEN="a-long-random-token-value").admin_enabled
+def test_server_environment_variables_are_ignored_not_loaded() -> None:
+    """Leftover server env vars must not re-introduce phantom settings."""
+    settings = _settings(
+        CORS_ORIGINS="*",
+        OTRA_ADMIN_TOKEN="a-long-random-token-value",
+        RATE_LIMIT_READ_RPM="60",
+    )
+    assert not hasattr(settings, "cors_origins")
+    assert not hasattr(settings, "admin_enabled")
+    assert "a-long-random-token-value" not in repr(settings)
 
 
 def test_numeric_bounds_are_enforced() -> None:

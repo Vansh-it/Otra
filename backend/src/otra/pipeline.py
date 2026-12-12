@@ -144,7 +144,7 @@ class Pipeline:
                     f"job {job.job_id}: missing API key in {job.auth_env_var}"
                 )
 
-        result = self._fetcher.get(url)
+        result = self._fetcher.get(url, expect_content_types=job.content_types)
         retrieved_at = datetime.now(timezone.utc)
 
         capture = self._raw_store.store(

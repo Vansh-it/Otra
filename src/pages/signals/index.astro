@@ -26,7 +26,12 @@ import { signals } from '../../data/editorial';
     text="These are measurable economic conditions. They are not buy or sell recommendations."
   />
   <div class="section-actions">
-    <ExplainThis id="signals.reading" client:load />
+    <ExplainThis
+      id="signals.reading"
+      subject="Signal desk — methodology, readings and limitations"
+      details={{ view: 'signal matrix' }}
+      client:load
+    />
   </div>
   <SignalMatrix {signals} client:load />
   <SourceNote />

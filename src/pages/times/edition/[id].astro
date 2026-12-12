@@ -1,0 +1,40 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import EditionView from '../../../components/times/EditionView.astro';
+import { editionById, editions, formatDate } from '../../../data/times';
+
+export function getStaticPaths() {
+  return editions.map((edition) => ({ params: { id: edition.id }, props: { id: edition.id } }));
+}
+
+const { id } = Astro.props;
+const edition = editionById(id)!;
+---
+
+<Layout
+  title={`OTRA Times — ${formatDate(edition.coverageDate)} edition`}
+  section="Times"
+  description={`The complete edition published ${formatDate(edition.coverageDate)}: ${edition.stats.stories} reports.`}
+>
+  <div class="edition-bar">
+    <a href="/times">← Today's edition</a>
+    <span>Immutable archive copy · published {formatDate(edition.publishedAt)}</span>
+    <a href={`/times/archive/${edition.coverageDate.slice(0, 4)}`}>More from {edition.coverageDate.slice(0, 4)}</a>
+  </div>
+  <EditionView {edition} mode="full" />
+</Layout>
+
+<style>
+  .edition-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+    font-size: 0.6875rem;
+    color: var(--muted);
+    padding: 16px 0 0;
+  }
+  .edition-bar a {
+    color: var(--accent);
+  }
+</style>

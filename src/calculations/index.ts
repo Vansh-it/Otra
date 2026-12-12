@@ -1,5 +1,25 @@
 import type { Point, TimeContext } from '../types/index.ts';
-export const AS_OF = '2025-06-30';
+import { snapshotMeta } from '../data/snapshot-summary.ts';
+
+/**
+ * The end of the deterministic illustrative reference dataset. Used **only**
+ * as the fallback ceiling when no published snapshot is bundled (a fresh
+ * clone keeps its explicit empty placeholder). It is not the product's
+ * current date.
+ */
+export const REFERENCE_DATE = '2025-06-30';
+
+/**
+ * The latest date the published snapshot actually supports, derived from the
+ * checksum-verified snapshot metadata — never from the machine's clock.
+ *
+ * This is the maximum of every series' own last point, so a user can select
+ * any date through the newest verified observation. Each series still shows
+ * only the points it genuinely has: a series whose data ends earlier simply
+ * displays its own last available observation, it never borrows another
+ * series' recency.
+ */
+export const AS_OF: string = snapshotMeta.asOf ?? REFERENCE_DATE;
 export const round = (n: number, d = 2) => Number(n.toFixed(d));
 export const mean = (a: number[]) => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0);
 export function stdev(a: number[]) {
@@ -54,7 +74,7 @@ export function readContext(search = ''): TimeContext {
     /^\d{4}-\d{2}-\d{2}$/.test(t) &&
     !Number.isNaN(Date.parse(t)) &&
     new Date(t).toISOString().slice(0, 10) === t &&
-    t <= '2025-06-30' &&
+    t <= AS_OF &&
     t >= '1929-01-01';
   return { date: valid ? t : AS_OF, mode: q.get('mode') === 'then' ? 'then' : 'later', active: valid };
 }

@@ -10,6 +10,10 @@
     --positive: #376e5e;
     --negative: #a25245;
     --gold: #ac8d51;
+    /* OTRA wordmark lockup (src/assets/logo.svg) */
+    --logo-from: #7f2d43;
+    --logo-to: #770020;
+    --logo-rule: #000;
     --night: #17272e;
     --serif: 'Newsreader Variable', Georgia, serif;
     --sans: 'IBM Plex Sans', Arial, sans-serif;
@@ -209,13 +213,18 @@
   }
   .wordmark {
     display: flex;
-    gap: 12px;
     align-items: center;
-    color: var(--accent);
-    font-family: var(--serif);
-    font-size: 2.4rem;
-    letter-spacing: -0.06em;
-    font-weight: 650;
+    color: var(--logo-rule);
+    transition: opacity 0.15s ease;
+  }
+  .wordmark:hover {
+    opacity: 0.72;
+  }
+  .wordmark svg {
+    display: block;
+    height: 48px;
+    width: auto;
+    aspect-ratio: 114 / 49;
   }
   .brand-caption {
     font-size: 0.625rem;
@@ -260,26 +269,6 @@
     color: white;
     padding: 3px;
   }
-  .nav-row {
-    display: flex;
-    gap: 30px;
-    align-items: center;
-    min-height: 49px;
-    font-size: 0.875rem;
-  }
-  .nav-row > a {
-    padding: 17px 0 13px;
-    border-bottom: 3px solid transparent;
-  }
-  .nav-row > a.active {
-    color: var(--accent);
-    border-color: var(--accent);
-    font-weight: 600;
-  }
-  .nav-secondary {
-    margin-left: auto;
-    color: var(--muted);
-  }
   .menu-trigger {
     display: none;
   }
@@ -307,10 +296,19 @@
     color: var(--muted);
   }
   .footer-mark {
-    font-family: var(--serif);
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    color: var(--logo-rule);
+    transition: opacity 0.15s ease;
+  }
+  .footer-mark:hover {
+    opacity: 0.72;
+  }
+  .footer-mark svg {
+    display: block;
+    height: 32px;
+    width: auto;
+    aspect-ratio: 114 / 49;
   }
   .site-footer > div {
     margin-left: auto;
@@ -1083,9 +1081,9 @@
     --paper: #17272e;
     --ink: #e7e7df;
     --accent: #cfab74;
-  }
-  .lab-surface .wordmark {
-    color: #e8d5ad;
+    --logo-from: #e8d5ad;
+    --logo-to: #cfab74;
+    --logo-rule: #e8d5ad;
   }
   .lab-surface .button.primary {
     color: #17272e;
@@ -1116,9 +1114,6 @@
     .wrap {
       width: calc(100% - 48px);
     }
-    .nav-row {
-      gap: 22px;
-    }
     .analysis-grid {
       grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr);
     }
@@ -1144,13 +1139,6 @@
     }
   }
   @media (max-width: 900px) {
-    .nav-row {
-      gap: 18px;
-      font-size: 0.8125rem;
-    }
-    .nav-secondary {
-      display: none;
-    }
     .analysis-grid {
       grid-template-columns: minmax(0, 1.5fr) minmax(245px, 1fr);
       gap: 22px;
@@ -1191,12 +1179,11 @@
       min-height: 68px;
       gap: 10px;
     }
-    .wordmark {
-      font-size: 2rem;
-      gap: 8px;
-    }
     .wordmark svg {
-      width: 25px;
+      height: 34px;
+    }
+    .footer-mark svg {
+      height: 26px;
     }
     .global-controls {
       gap: 10px;
@@ -1224,22 +1211,6 @@
       height: 1px;
       width: 22px;
       background: var(--ink);
-    }
-    .nav-row {
-      display: none;
-    }
-    .nav-row.open {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 3px 20px;
-      padding: 8px 0 18px;
-    }
-    .nav-row > a {
-      padding: 12px 0;
-      font-size: 0.875rem;
-    }
-    .nav-row .nav-secondary {
-      display: block;
     }
     .page-heading {
       padding-top: 26px;
@@ -1427,6 +1398,17 @@
     }
     .section {
       break-inside: avoid;
+    }
+  }
+  /* Narrow phones: drop the utility wordmark, keep the icon and the shortcut
+     key, so the Time Machine control fits on one line beside the menu. */
+  @media (max-width: 480px) {
+    .help-trigger > span {
+      display: none;
+    }
+    .time-trigger {
+      white-space: nowrap;
+      font-size: 0.6875rem;
     }
   }
 }

@@ -6,17 +6,22 @@ This module is the only place that translates OTRA's canonical
 translation rules live in one auditable spot rather than being scattered across
 pages.
 
-Three things it guarantees:
+Four things it guarantees:
 
-* **Month-end alignment.** The frontend pins ``frequency: 'monthly'``, but real
-  sources are not all monthly - World Bank growth/credit/trade/fiscal are annual
-  and Treasury/CoinGecko/ECB are daily. Rather than lie about the cadence or
-  force the frontend to widen its frozen type, this publisher resamples every
-  series onto calendar month-ends and records each series' **native**
-  frequency in its metadata. A point's ``date`` is therefore the month-end its
-  period belongs to, never an interpolated mid-month value. The alignment
-  choice (how an annual figure maps onto a month) is documented, deterministic
-  and disclosed - see :func:`align_to_month_ends`.
+* **Native cadence, stated honestly.** A series' ``frequency`` is the cadence
+  the *provider* publishes at (World Bank growth is ``annual``, Treasury and
+  CoinGecko are ``daily``, CPI is ``monthly``). Month-end alignment is a
+  separate, explicitly published choice (``alignment: 'monthly'``): points are
+  dated on calendar month-ends so cross-series comparison has one shared grid.
+  The alignment choice - how an annual figure maps onto a month - is
+  documented, deterministic and disclosed - see :func:`align_to_month_ends`.
+  Alignment never rewrites the declared cadence, and a consumer can always
+  recover the provider's own frequency from ``frequency``/``nativeFrequency``.
+
+* **Exact provenance.** The observation that *wins* a month-end slot is the
+  single source of that point's ``value``, ``availableAt``, ``sourceId``,
+  ``status`` and ``revision``. Metadata is never taken from a different row
+  than the value it describes.
 
 * **No invented data.** A genuine missing observation (``value is None``) is
   dropped, never published as ``0`` and never forward-filled. If a series has
@@ -29,12 +34,23 @@ Three things it guarantees:
   written last. :func:`verify_snapshot` re-hashes every file so a consumer can
   detect any post-publication edit.
 
-Point status mapping: an observation that is ``final`` and ``validated`` is
-published as ``'revised'`` (the frontend's "real, settled data" state);
-``provisional``/``illustrative``/unvalidated observations are published as
-``'illustrative'``. This mirrors the frontend's own distinction between settled
-and not-yet-settled data, and never lets an unvalidated figure masquerade as
-final.
+Point status mapping (see :func:`point_status`), derived from the canonical
+observation schema - ``status`` x ``validation`` x ``revision``:
+
+=========================  ==========  ==========  ==================
+Canonical observation       ``revision``           Published point
+=========================  ==========  ==========  ==================
+``illustrative``            any                     ``illustrative``
+``provisional``             any                     ``provisional``
+``final`` + validation bad  0                       ``provisional``
+``final``                   > 0                     ``revised``
+``final``                   0                       ``observed``
+=========================  ==========  ==========  ==================
+
+Every point that is settled and never revised reads ``observed`` - being final
+is *not* the same as having been revised, so final data is never labelled
+``revised`` just because it is final. Provisional and illustrative points are
+never collapsed into ``observed``.
 """
 
 from __future__ import annotations
@@ -47,11 +63,22 @@ from typing import Any, Iterable, Mapping, Sequence
 from otra.security.hashing import checksum_file, write_manifest
 
 SCHEMA_VERSION = "1"
-#: Published series always carry the frontend's frozen monthly cadence.
-PUBLISHED_FREQUENCY = "monthly"
+#: Points are dated on calendar month-ends so cross-series comparison has one
+#: shared grid. This is an **alignment** choice only: each series' real cadence
+#: is published in ``frequency`` (its native cadence) and ``nativeFrequency``.
+ALIGNMENT_FREQUENCY = "monthly"
+#: Kept as an alias for the published top-level field, which describes the
+#: alignment grid rather than any series' native cadence.
+PUBLISHED_FREQUENCY = ALIGNMENT_FREQUENCY
 
-_FRONTEND_REVISED = "revised"
-_FRONTEND_ILLUSTRATIVE = "illustrative"
+#: The four point statuses the frontend understands. ``observed`` is settled
+#: provider data that was never revised; ``revised`` was actually revised at
+#: least once; ``provisional`` is sourced but not yet settled or validated;
+#: ``illustrative`` is synthetic and must never read as measured.
+FRONTEND_OBSERVED = "observed"
+FRONTEND_REVISED = "revised"
+FRONTEND_PROVISIONAL = "provisional"
+FRONTEND_ILLUSTRATIVE = "illustrative"
 
 
 def month_end(d: date) -> date:
@@ -83,22 +110,107 @@ def align_to_month_ends(
     if how != "period_end":
         raise ValueError(f"unsupported alignment: {how!r}")
 
-    collapsed: dict[date, float | None] = {}
-    for period, value in sorted(pairs):
+    triples = [(period, value, None) for period, value in pairs]
+    return [(anchor, value) for anchor, value, _payload in _align(triples)]
+
+
+def _sort_key(triple: tuple[date, float | None, Any]) -> tuple[date, int, float]:
+    """Oldest period first; within a period a value ranks above a gap.
+
+    Written as an explicit key so a ``None`` value is never compared with a
+    ``float`` (which would raise) and the order never depends on the input
+    order of equal rows.
+    """
+    period, value, _payload = triple
+    return (period, 0 if value is None else 1, 0.0 if value is None else value)
+
+
+def _align(
+    triples: Sequence[tuple[date, float | None, Any]],
+) -> list[tuple[date, float | None, Any]]:
+    """Collapse ``(period, value, payload)`` onto month-ends, **keeping the
+    payload of the winning row**.
+
+    The winner is the observation whose value the published point carries, so a
+    caller can take ``availableAt``/``sourceId``/``status``/``revision`` from
+    exactly the same row as the value. Rules, identical to
+    :func:`align_to_month_ends`:
+
+    * a real value replaces whatever is stored for that month;
+    * a gap never regresses an existing real value (the earlier real
+      observation, and its metadata, survive);
+    * a gap in a month with no real value is kept as ``None`` so the gap stays
+      visible.
+    """
+    values: dict[date, float | None] = {}
+    payload: dict[date, Any] = {}
+    for period, value, item in sorted(triples, key=_sort_key):
         anchor = month_end(period)
-        # Later periods win within a month (pairs are sorted ascending, so this
-        # assignment overwrites with the most recent observation). A real value
-        # is never regressed to None by a later gap.
-        if value is not None or anchor not in collapsed:
-            collapsed[anchor] = value
-    return sorted(collapsed.items())
+        if value is not None or anchor not in values:
+            values[anchor] = value
+            payload[anchor] = item
+    return [(anchor, values[anchor], payload[anchor]) for anchor in sorted(values)]
 
 
-def point_status(*, status: str, validation: str) -> str:
-    """Map canonical (status, validation) to the frontend's two-state status."""
-    if status == "final" and validation == "validated":
-        return _FRONTEND_REVISED
-    return _FRONTEND_ILLUSTRATIVE
+def point_status(*, status: str, validation: str, revision: int = 0) -> str:
+    """Map canonical ``(status, validation, revision)`` to a frontend point state.
+
+    The four frontend states are distinct and none of them is implied by
+    another:
+
+    * ``illustrative`` - synthetic data. Never published from a sourced
+      observation and never collapsed into ``observed``.
+    * ``provisional`` - sourced but not settled: either the provider still
+      marks it provisional, or our own validation has not accepted it.
+    * ``revised`` - settled data that has actually been revised at least once
+      (``revision > 0``).
+    * ``observed`` - settled, validated, and never revised. This is the normal
+      state of a final observation; *final does not mean revised*.
+
+    ``validation='failed'`` with a ``final`` status is reported as
+    ``provisional`` rather than ``observed``: a failed validation check is not
+    settled data and must never present as measured-and-verified.
+    """
+    if status == "illustrative":
+        return FRONTEND_ILLUSTRATIVE
+    if status == "provisional":
+        return FRONTEND_PROVISIONAL
+    if status == "final":
+        if revision > 0:
+            return FRONTEND_REVISED
+        if validation == "failed":
+            return FRONTEND_PROVISIONAL
+        return FRONTEND_OBSERVED
+    # Unknown canonical status: refuse to claim it is measured data.
+    return FRONTEND_PROVISIONAL
+
+
+#: Cadence order used to pick a mixed series' headline frequency: the finest
+#: cadence wins a tie, otherwise the most common cadence in the rows wins.
+_FREQUENCY_RANK: dict[str, int] = {
+    "daily": 0,
+    "weekly": 1,
+    "monthly": 2,
+    "quarterly": 3,
+    "annual": 4,
+    "event": 5,
+}
+
+
+def primary_frequency(counts: Mapping[str, int]) -> str:
+    """Headline native cadence for a series published at mixed cadences.
+
+    The most frequently occurring cadence wins; ties go to the finest cadence so
+    a series that is mostly annual with a few monthly prints reads ``monthly``
+    only when monthly is genuinely the most common. Returns ``"monthly"`` for an
+    empty mapping (an unpublished series has no cadence to declare).
+    """
+    if not counts:
+        return ALIGNMENT_FREQUENCY
+    return min(
+        counts,
+        key=lambda name: (-counts[name], _FREQUENCY_RANK.get(name, 99), name),
+    )
 
 
 def build_series(
@@ -114,18 +226,25 @@ def build_series(
 
     ``observations`` are :class:`~otra.observations.Observation` records (or any
     object with the same attributes) for a single ``series_id``. Genuine gaps
-    are dropped from ``points``; the series' native frequency and provenance are
-    preserved in the returned metadata even though the cadence is published as
-    monthly.
+    are dropped from ``points``. The published ``frequency`` is the cadence the
+    provider actually publishes at; ``alignment`` states the separate month-end
+    grid the point *dates* sit on, and ``nativeFrequency`` lists every native
+    cadence present when rows are mixed.
+
+    Every point's ``value`` and all of its observation-specific metadata come
+    from the one row that won that month-end slot.
     """
     rows = [o for o in observations if o.series_id == series_id]
     rows.sort(key=lambda o: o.period_end)
 
-    native_frequencies = sorted({o.frequency.value for o in rows})
-    real_source_ids = sorted({o.source_id for o in rows if o.source_id})
+    cadence_counts: dict[str, int] = {}
+    for row in rows:
+        name = row.frequency.value
+        cadence_counts[name] = cadence_counts.get(name, 0) + 1
+    native_frequencies = sorted(cadence_counts)
 
-    pairs = [(o.period_end, o.value) for o in rows]
-    aligned = align_to_month_ends(pairs)
+    pairs = [(o.period_end, o.value, o) for o in rows]
+    aligned = _align(pairs)
 
     # An unfinished calendar month has no month-end observation yet. Anchoring
     # its daily values forward would publish a point dated in the future (e.g.
@@ -134,35 +253,29 @@ def build_series(
     through = publish_through or datetime.now(timezone.utc).date()
 
     points: list[dict[str, Any]] = []
-    for anchor, value in aligned:
+    for anchor, value, source_row in aligned:
         if anchor > through:
             continue
         if value is None:
             # Genuine gap: never published as 0, never forward-filled.
             continue
-        # availableAt mirrors the source's own availability for that period.
-        source_row = next(
-            (o for o in rows if month_end(o.period_end) == anchor and o.value is not None),
-            None,
-        )
-        # Conservative visibility: a month-end anchor is treated as knowable at
-        # the later of its own month-end and the source's publication date, so
-        # collapsing a daily observation onto a month-end never produces a point
-        # that claims to be available before the date it is labelled with.
-        available_at = max(source_row.available_at, anchor) if source_row else anchor
-        status = (
-            point_status(status=source_row.status.value, validation=source_row.validation.value)
-            if source_row
-            else _FRONTEND_ILLUSTRATIVE
-        )
+        # ``source_row`` is the observation that carried this value, so every
+        # field below describes *this* row - not the first or last other row
+        # that happens to share the month.
+        available_at = max(source_row.available_at, anchor)
         points.append(
             {
                 "date": anchor.isoformat(),
                 "value": value,
                 "availableAt": available_at.isoformat(),
-                "sourceId": source_row.source_id if source_row and source_row.source_id else "unknown",
+                "sourceId": source_row.source_id or "unknown",
                 "unit": unit,
-                "status": status,
+                "status": point_status(
+                    status=source_row.status.value,
+                    validation=source_row.validation.value,
+                    revision=getattr(source_row, "revision", 0),
+                ),
+                "revision": int(getattr(source_row, "revision", 0)),
             }
         )
 
@@ -170,9 +283,12 @@ def build_series(
         "id": series_id,
         "label": label,
         "unit": unit,
-        "frequency": PUBLISHED_FREQUENCY,
+        "frequency": primary_frequency(cadence_counts),
+        "alignment": ALIGNMENT_FREQUENCY,
         "points": points,
-        "sourceIds": list(source_ids) if source_ids else real_source_ids,
+        "sourceIds": list(source_ids) if source_ids else sorted(
+            {o.source_id for o in rows if o.source_id}
+        ),
         "nativeFrequency": native_frequencies[0] if len(native_frequencies) == 1 else native_frequencies,
         "status": "available" if points else "unavailable",
     }
@@ -223,7 +339,12 @@ def build_snapshot(
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": now,
+        # ``frequency`` describes the **point-date grid** every series is
+        # anchored to (the frozen contract's shared month-end axis). It is not
+        # a claim about any series' cadence: each series publishes its own
+        # native ``frequency`` and ``alignment``.
         "frequency": PUBLISHED_FREQUENCY,
+        "alignment": ALIGNMENT_FREQUENCY,
         "series": series_payloads,
         "signals": signals_payload,
         "yieldCurve": curve_payload,

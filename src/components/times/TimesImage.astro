@@ -1,0 +1,133 @@
+---
+import type { TimesImage } from '../../data/times';
+
+interface Props {
+  image: TimesImage | null | undefined;
+  role?: 'lead' | 'feature' | 'standard' | 'thumb' | 'strip';
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+
+const { image, role = 'feature', loading = 'lazy', class: className = '' } = Astro.props;
+const allowed =
+  image && /^https:\/\/(?:upload|thumb)\.wikimedia\.org\//.test(image.thumbUrl || image.url);
+const aspect = role === 'lead' || role === 'strip' ? '16 / 9' : role === 'standard' || role === 'thumb' ? (role === 'thumb' ? '1 / 1' : '4 / 3') : '3 / 2';
+const widths = role === 'lead' ? '(min-width: 1000px) 62vw, 100vw' : role === 'strip' ? '(min-width: 1000px) 24vw, (min-width: 700px) 46vw, 100vw' : role === 'thumb' ? '96px' : '(min-width: 1000px) 31vw, (min-width: 700px) 46vw, 100vw';
+const srcset = image?.variants
+  ? Object.entries(image.variants)
+      .sort(([a], [b]) => Number(a) - Number(b))
+      .map(([width, url]) => `${url} ${width}w`)
+      .join(', ')
+  : undefined;
+const fallback = image?.thumbUrl || image?.url || '';
+const sizes = srcset ? widths : undefined;
+---
+
+{allowed && (
+  <figure class:list={['editorial-image', role, className]}>
+    <div class="image-frame" style={`--image-aspect: ${aspect}`}>
+      <img
+        src={fallback}
+        srcset={srcset}
+        sizes={sizes}
+        width={image.width || 1440}
+        height={image.height || 900}
+        alt={image.alt || image.caption}
+        loading={loading}
+        decoding="async"
+      />
+    </div>
+    <figcaption>
+      <span class="caption">{image.caption}</span>
+      <span class="credit">
+        Photograph: {image.credit} ·{' '}
+        <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+        {image.license && (
+          <>
+            {' '}·{' '}
+            {image.licenseUrl ? (
+              <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer">{image.license}</a>
+            ) : (
+              image.license
+            )}
+          </>
+        )}
+        {image.illustrative && <em> · Illustrative context, not a photograph of this event</em>}
+      </span>
+    </figcaption>
+  </figure>
+)}
+
+<style>
+  .editorial-image {
+    margin: 0;
+    min-width: 0;
+  }
+  .image-frame {
+    aspect-ratio: var(--image-aspect);
+    overflow: hidden;
+    background: #e7e4da;
+  }
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    padding: 6px 0 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.625rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .caption {
+    color: var(--ink);
+  }
+  .credit {
+    margin-left: auto;
+  }
+  .credit a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .lead figcaption {
+    font-size: 0.6875rem;
+    padding-top: 7px;
+  }
+  /* Picture-row and card captions keep the licence line but not a second
+     caption row; the lead story keeps its full caption. */
+  .strip figcaption,
+  .feature figcaption,
+  .standard figcaption {
+    padding-top: 3px;
+  }
+  .strip .caption,
+  .feature .caption,
+  .standard .caption {
+    display: none;
+  }
+  .strip .credit,
+  .feature .credit,
+  .standard .credit {
+    margin-left: 0;
+  }
+  .thumb .image-frame {
+    width: 96px;
+  }
+  .thumb figcaption {
+    display: none;
+  }
+  @media (max-width: 720px) {
+    .credit {
+      margin-left: 0;
+    }
+    .thumb .image-frame {
+      width: 76px;
+    }
+  }
+</style>

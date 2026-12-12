@@ -40,7 +40,12 @@ const edition = editions.find((e) => e.event === event.id);
     </div>
   </header>
   <div class="section-actions">
-    <ExplainThis id="history.dossier" client:load />
+    <ExplainThis
+      id="history.dossier"
+      subject={event.title}
+      details={{ period: `${event.start.slice(0, 4)}–${event.end.slice(0, 4)}`, region: event.region }}
+      client:load
+    />
   </div>
   <section class="section analysis-grid">
     <div>

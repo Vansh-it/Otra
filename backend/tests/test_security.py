@@ -304,3 +304,121 @@ class TestSecretMasking:
     def test_truncates_huge_fields(self) -> None:
         masked = mask_secrets("x" * 5000)
         assert len(masked) <= 420
+
+
+class TestLogSinksAreMasked:
+    """Masking must hold for *every* sink, not only the JSON file.
+
+    A secret written to the file but printed in full on the console still
+    leaks - to a terminal buffer, a CI log or a screen share.
+    """
+
+    def test_console_formatter_masks_the_rendered_message(self) -> None:
+        import io
+        import logging
+
+        from otra.logging_setup import MaskingFormatter
+
+        stream = io.StringIO()
+        handler = logging.StreamHandler(stream)
+        handler.setFormatter(MaskingFormatter("%(levelname)-7s %(name)s: %(message)s"))
+        logger = logging.getLogger("otra.tests.console")
+        logger.addHandler(handler)
+        logger.setLevel(logging.INFO)
+        try:
+            logger.info("fetching with fred_api_key=SUPERSECRETVALUE1234567890")
+            logger.info(
+                "header %s",
+                "Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.abc123def456",
+            )
+        finally:
+            logger.removeHandler(handler)
+            handler.close()
+
+        out = stream.getvalue()
+        assert "SUPERSECRETVALUE1234567890" not in out
+        assert "eyJhbGciOiJIUzI1NiJ9" not in out
+        assert "***" in out
+        # Ordinary text is not mangled by masking.
+        assert "fetching with" in out
+
+    def test_console_formatter_masks_tracebacks(self) -> None:
+        import io
+        import logging
+
+        from otra.logging_setup import MaskingFormatter
+
+        stream = io.StringIO()
+        handler = logging.StreamHandler(stream)
+        handler.setFormatter(MaskingFormatter("%(message)s"))
+        logger = logging.getLogger("otra.tests.console.exc")
+        logger.addHandler(handler)
+        logger.setLevel(logging.INFO)
+        try:
+            try:
+                raise RuntimeError("failed with token=SUPERSECRETVALUE1234567890")
+            except RuntimeError:
+                logger.exception("job failed")
+        finally:
+            logger.removeHandler(handler)
+            handler.close()
+
+        out = stream.getvalue()
+        assert "job failed" in out
+        assert "SUPERSECRETVALUE1234567890" not in out
+
+    def test_console_and_file_sinks_are_both_masked(
+        self, tmp_path, capsys
+    ) -> None:
+        import logging
+
+        from otra.logging_setup import configure_logging
+
+        root = logging.getLogger()
+        saved_handlers = list(root.handlers)
+        saved_level = root.level
+        try:
+            for handler in saved_handlers:
+                root.removeHandler(handler)
+            configure_logging(tmp_path, level="INFO", console=True)
+            logging.getLogger("otra.tests.sinks").info(
+                "using fred_api_key=SUPERSECRETVALUE1234567890"
+            )
+            console_out = capsys.readouterr().err
+            file_out = (tmp_path / "otra.log").read_text(encoding="utf-8")
+        finally:
+            for handler in list(root.handlers):
+                root.removeHandler(handler)
+                handler.close()
+            for handler in saved_handlers:
+                root.addHandler(handler)
+            root.setLevel(saved_level)
+
+        for sink, text in (("console", console_out), ("file", file_out)):
+            assert "SUPERSECRETVALUE1234567890" not in text, sink
+            assert "***" in text, sink
+
+    def test_log_file_rotation_is_bounded(self, tmp_path) -> None:
+        """The log must rotate instead of growing without limit."""
+        import logging
+
+        from otra.logging_setup import LOG_BACKUP_COUNT, MAX_LOG_BYTES, configure_logging
+
+        root = logging.getLogger()
+        saved_handlers = list(root.handlers)
+        saved_level = root.level
+        try:
+            for handler in saved_handlers:
+                root.removeHandler(handler)
+            configure_logging(tmp_path, level="INFO", console=False)
+            handler = root.handlers[0]
+            assert isinstance(handler, logging.handlers.RotatingFileHandler)
+            assert handler.maxBytes == MAX_LOG_BYTES
+            assert handler.backupCount == LOG_BACKUP_COUNT
+        finally:
+            for handler in list(root.handlers):
+                root.removeHandler(handler)
+                handler.close()
+            for handler in saved_handlers:
+                root.addHandler(handler)
+            root.setLevel(saved_level)

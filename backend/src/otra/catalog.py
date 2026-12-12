@@ -41,17 +41,24 @@ _TODAY = date.today()
 
 
 def _treasury_jobs() -> list[JobSpec]:
-    # One request returns every published maturity for the current year.
+    # One request returns every published maturity for one calendar year.
+    # The provider's CSV is per-year, so history comes from one job per year:
+    # ten years of daily curve data, all from the official Treasury endpoint.
+    # Every job writes the same canonical series ids (``yc.us.<tenor>`` and
+    # ``mkt.us10y``); the store upserts by period, so the years simply stack.
+    years = range(_TODAY.year - 9, _TODAY.year + 1)
     return [
         JobSpec(
-            job_id="us_treasury_yield_curve",
+            job_id=f"us_treasury_yield_curve_{year}",
             source_id="us_treasury",
             url=f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
-            f"daily-treasury-rates.csv/{_TODAY.year}/all"
-            f"?type=daily_treasury_yield_curve&field_tdr_date_value={_TODAY.year}&page&_format=csv",
+            f"daily-treasury-rates.csv/{year}/all"
+            f"?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv",
             adapter_factory=TreasuryYieldCurveAdapter,
-            note="All published maturities, daily, current calendar year.",
+            content_types=("text/csv", "application/csv", "text/plain"),
+            note=f"All published maturities, daily, calendar year {year}.",
         )
+        for year in years
     ]
 
 
@@ -101,6 +108,7 @@ def _world_bank_jobs() -> list[JobSpec]:
             source_id="world_bank",
             url=wb_url(country, indicator),
             adapter_factory=WorldBankAdapter,
+            content_types=("application/json", "text/json"),
             parse_kwargs={
                 "entity": country,
                 "series_id": series_id,
@@ -113,7 +121,12 @@ def _world_bank_jobs() -> list[JobSpec]:
 
 
 def _bls_jobs() -> list[JobSpec]:
-    start = _TODAY.year - 4
+    # The keyless public BLS API returns at most **10 years** per series per
+    # request, so the window is the widest range public access allows without
+    # a registration key: the current calendar year plus the nine before it.
+    # (A key would allow 20 years, but no credential is required for this job
+    # and adding one is an owner decision - see OWNER_ACTION_CHECKLIST.)
+    start = _TODAY.year - 9
     end = _TODAY.year
     return [
         JobSpec(
@@ -121,6 +134,7 @@ def _bls_jobs() -> list[JobSpec]:
             source_id="bls",
             url=bls_url("LNS14000000", start, end),
             adapter_factory=BlsApiAdapter,
+            content_types=("application/json",),
             parse_kwargs={
                 "entity": "US",
                 "series_id": "us.unemployment",
@@ -142,6 +156,7 @@ def _ecb_jobs() -> list[JobSpec]:
             source_id="ecb",
             url=build_reference_rate_url("USD"),
             adapter_factory=EcbSdmxAdapter,
+            content_types=("text/csv", "application/csv", "text/plain", "application/vnd.sdmx.data+csv"),
             parse_kwargs={
                 "entity": "EA",
                 "series_id": "ea.usd_per_eur",
@@ -161,6 +176,7 @@ def _eurostat_jobs() -> list[JobSpec]:
             source_id="eurostat",
             url=build_hicp_url(geo, coicop, unit),
             adapter_factory=EurostatJsonStatAdapter,
+            content_types=("application/json",),
             parse_kwargs={
                 "entity": geo,
                 "series_id": "ea20.hicp_inflation",
@@ -183,6 +199,7 @@ def _coingecko_jobs() -> list[JobSpec]:
             source_id="coingecko",
             url=build_market_chart_url("bitcoin", "usd", 365, "daily"),
             adapter_factory=CoinGeckoMarketChartAdapter,
+            content_types=("application/json",),
             parse_kwargs={
                 "coin_id": "bitcoin",
                 "series_id": "crypto.bitcoin",
@@ -283,6 +300,7 @@ def keyed_jobs(settings: Mapping[str, Any] | None = None) -> list[JobSpec]:
                 url=fred_url(code, api_key=key, units=spec.get("units")),
                 adapter_factory=FredObservationsAdapter,
                 auth_env_var="FRED_API_KEY",
+                content_types=("application/json",),
                 parse_kwargs=parse_kwargs,
                 note=f"{spec['name']} ({spec['unit']}, {spec['frequency']})",
             )

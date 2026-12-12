@@ -32,13 +32,25 @@ const { economy } = Astro.props;
   <section class="section">
     <div class="section-head">
       <h2 style="margin-top:0">Country DNA</h2>
-      <ExplainThis id="economies.dna" client:load />
+      <ExplainThis
+        id="economies.dna"
+        subject={`${economy.name} — Country DNA`}
+        series={Object.values(economy.indicators).map((indicator) => indicator.id)}
+        details={{ economy: economy.name, region: economy.region }}
+        client:load
+      />
     </div>
     <CountryDNA economyId={economy.id} client:load />
     <SourceNote series={Object.values(economy.indicators)} />
   </section>
   <div class="section-actions">
-    <ExplainThis id="economies.macro-groups" client:load />
+    <ExplainThis
+      id="economies.macro-groups"
+      subject={`${economy.name} — growth, inflation, policy and credit`}
+      series={Object.values(economy.indicators).map((indicator) => indicator.id)}
+      details={{ economy: economy.name, region: economy.region }}
+      client:load
+    />
   </div>
   <section class="section analysis-grid">
     <MacroTrends economyId={economy.id} client:visible />

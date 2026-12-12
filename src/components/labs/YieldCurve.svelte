@@ -1,11 +1,11 @@
 <script lang="ts">
   import { economies } from '../../data/economies';
-  import { yieldCurve } from '../../data/snapshot';
+  import { yieldCurve } from '../../data/snapshot-meta';
   import { context } from '../../services/context';
-  import { available, fmt } from '../../calculations';
+  import { available, fmt, AS_OF } from '../../calculations';
   import Chart from '../charts/Chart.svelte';
   let country = 'united-states',
-    date = '2025-06-30',
+    date = AS_OF,
     compare = '2022-06-30';
   const tenors = ['3M', '6M', '1Y', '2Y', '5Y', '10Y', '30Y'];
   $: economy = economies.find((e) => e.id === country)!;
@@ -67,13 +67,13 @@
     >Economy<select bind:value={country}
       >{#each economies as e (e.id)}<option value={e.id}>{e.name}</option>{/each}</select
     ></label
-  ><label>Curve date<input type="date" min="2015-01-31" max="2025-06-30" bind:value={date} /></label><label
-    >Comparison date<input type="date" min="2015-01-31" max="2025-06-30" bind:value={compare} /></label
+  ><label>Curve date<input type="date" min="2015-01-31" max={AS_OF} bind:value={date} /></label><label
+    >Comparison date<input type="date" min="2015-01-31" max={AS_OF} bind:value={compare} /></label
   ><button
     class="button"
     onclick={() => {
       country = 'united-states';
-      date = '2025-06-30';
+      date = AS_OF;
       compare = '2022-06-30';
     }}>Reset</button
   >

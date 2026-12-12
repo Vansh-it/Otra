@@ -1,32 +1,17 @@
 <script lang="ts">
   import { context } from '../../services/context';
-  import { available, classify, percentile, fmt } from '../../calculations';
+  import { fmt } from '../../calculations';
   import { signals } from '../../data/editorial';
   import { signalReading } from '../../services/signals';
   // The three featured conditions are a fixed editorial selection, so the
   // component derives them on the client rather than receiving every point
-  // of their input series inline.
+  // of their input series inline. The scalars come from `signalReading`, which
+  // adopts the published pipeline reading when the snapshot carries one, so
+  // this preview can never disagree with the signal desk it links to.
   const FEATURED = ['restrictive-rates', 'credit-expansion', 'housing-contraction'];
-  $: entries = signals
+  $: rows = signals
     .filter((s) => FEATURED.includes(s.id))
-    .map((signal) => ({ signal, points: signalReading(signal, $context).points }));
-  $: rows = entries.map(({ signal, points }) => {
-    const p = available(points, $context),
-      v = p.map((p) => p.value),
-      last = v.at(-1);
-    const rank = last === undefined ? 0 : percentile(v, last);
-    let duration = 0;
-    for (let i = v.length - 1; i >= 0 && classify(v[i], signal.threshold, signal.operator) === 'Active'; i--)
-      duration++;
-    return {
-      signal,
-      last,
-      duration,
-      status: last === undefined ? 'Unavailable' : classify(last, signal.threshold, signal.operator),
-      strength: signal.operator === 'below' ? 100 - rank : rank,
-      direction: v.length < 2 ? '—' : v.at(-1)! > v.at(-2)! ? 'Rising' : 'Falling',
-    };
-  });
+    .map((signal) => ({ signal, reading: signalReading(signal, $context) }));
 </script>
 
 <section class="signal-band" aria-label="Selected macro conditions">
@@ -39,11 +24,12 @@
   {#each rows as r (r.signal.id)}
     <div>
       <a href={'/signals/' + r.signal.id}><strong>{r.signal.name} ↗</strong></a>
-      <p>{fmt(r.last, 1)} {r.signal.unit} · {r.status}</p>
+      <p>{fmt(r.reading.value, 1)} {r.signal.unit} · {r.reading.status}</p>
       <p class="note">
-        {r.direction} · {r.duration} active months<br />{r.last === undefined
-          ? 'No available history'
-          : fmt(r.strength, 0) + '/100 directional percentile'}
+        {r.reading.direction === 'Unavailable' ? '—' : r.reading.direction} · {r.reading.duration}
+        active {r.reading.periodUnit}<br />{r.reading.value === undefined
+          ? 'No published observation'
+          : fmt(r.reading.strength, 0) + '/100 directional percentile'}
       </p>
       <div class="signal-links">
         <a href={'/economies/' + r.signal.economy}>{r.signal.economy.replaceAll('-', ' ')}</a><a

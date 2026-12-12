@@ -1,14 +1,37 @@
 <script lang="ts">
-  import { openExplanationId } from '../../services/explanations';
-  import { SpeechService } from '../../services/speech';
+  import { onMount } from 'svelte';
+  import { openExplanation, EXPLAIN_CLOSE_EVENT } from '../../services/explanations';
   export let id: string = '';
   export let compact: boolean = false;
   export let link: boolean = false;
-  $: expanded = $openExplanationId === id;
-  function open() {
-    // Stop any playing utterance before switching explanations.
-    SpeechService.stop();
-    openExplanationId.set(expanded ? null : id);
+  /** Human-readable name of the chart, metric or event currently on screen. */
+  export let subject: string = '';
+  /** Canonical OTRA series IDs only; values are resolved by the AI runtime. */
+  export let series: string[] = [];
+  /** Short labels such as region, selected range or observation window. */
+  export let details: Record<string, string> = {};
+  let expanded = false;
+
+  onMount(() => {
+    const close = () => (expanded = false);
+    window.addEventListener(EXPLAIN_CLOSE_EVENT, close);
+    return () => window.removeEventListener(EXPLAIN_CLOSE_EVENT, close);
+  });
+
+  function open(event: MouseEvent) {
+    let label = subject.trim();
+    if (!label) {
+      const target = event.currentTarget as Element;
+      const region = target.closest('section') || target.closest('div');
+      const heading = region?.querySelector('h2, h3')?.textContent?.trim();
+      label = heading || document.title.replace(/\s*[—–-]\s*OTRA\s*$/, '').trim();
+    }
+    expanded = true;
+    openExplanation(id, {
+      subject: label,
+      series,
+      details: { view: document.title, ...details },
+    });
   }
 </script>
 
@@ -18,8 +41,8 @@
   class:link
   aria-haspopup="dialog"
   aria-expanded={expanded}
-  aria-label="Explain this section"
-  onclick={open}
+  aria-label={subject ? `Explain ${subject}` : 'Explain this section'}
+  onclick={(event) => open(event)}
 >
   Explain this <span aria-hidden="true">✦</span>
 </button>

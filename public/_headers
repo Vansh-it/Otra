@@ -4,12 +4,12 @@
   these must be applied by the host or a TLS-terminating reverse proxy; see
   SECURITY.md for the equivalent nginx/Caddy configuration.
 
-  CSP is deliberately NOT set here. Astro emits a per-page
+  CSP is deliberately NOT set here.  Astro emits a per-page
   <meta http-equiv="content-security-policy"> that includes SHA-256 hashes for
   its inline hydration bootstrap. A second, static CSP header without those
   hashes would block hydration, so it must not be duplicated at the host.
-  `frame-ancestors` is ignored inside a meta CSP, which is why
-  X-Frame-Options below remains the clickjacking control.
+  A meta CSP cannot express `frame-ancestors`, which is why X-Frame-Options
+  below is the clickjacking control.
 */
 /*
   X-Content-Type-Options: nosniff

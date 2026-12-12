@@ -4,6 +4,8 @@ import Chronoscape from '../components/history/Chronoscape.svelte';
 import ExplainThis from '../components/explain/ExplainThis.svelte';
 import PlainEnglishSummary from '../components/explain/PlainEnglishSummary.astro';
 import { events } from '../data/history';
+
+const firstEventYear = Math.min(...events.map((event) => Number(event.start.slice(0, 4))));
 ---
 
 <Layout title="Chronoscape" section="World">
@@ -14,7 +16,8 @@ import { events } from '../data/history';
       <p class="hero-subline">Where the world changed. How the shock travelled.</p>
     </div>
     <p class="heading-aside">
-      A connected atlas of 13 financial and economic episodes, from 1929 to the recent rate cycle.
+      A connected atlas of {events.length} financial and economic episodes, from {firstEventYear} to the
+      recent rate cycle.
     </p>
   </header>
   <PlainEnglishSummary

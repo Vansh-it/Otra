@@ -71,6 +71,30 @@ jobs:
       - name: Verify snapshot checksum
         run: otra-pipeline verify
 
+      - name: Refresh the current OTRA Times edition
+        # Repository variable OTRA_TIMES_ENABLED=false turns the news refresh
+        # off without editing this workflow. A failed fetch keeps the last good
+        # edition, so it is a warning rather than a reason to withhold the site.
+        if: vars.OTRA_TIMES_ENABLED != 'false'
+        env:
+          OTRA_TIMES_MIN_WORDS: ${{ vars.OTRA_TIMES_MIN_WORDS }}
+        run: |
+          set +e
+          otra-news refresh --min-words "${OTRA_TIMES_MIN_WORDS:-1200}"
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            echo "::warning::OTRA Times refresh failed; the last good edition was kept"
+          fi
+
+      - name: Rebuild the year-wise archive
+        if: vars.OTRA_TIMES_ENABLED != 'false'
+        run: otra-news history
+
+      - name: Validate the published OTRA Times edition
+        if: vars.OTRA_TIMES_ENABLED != 'false'
+        run: otra-news validate
+
       - name: Build static site (verifies checksum again, then syncs)
         run: npm run build
 

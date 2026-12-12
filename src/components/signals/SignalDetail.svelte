@@ -28,9 +28,15 @@
   <div><small>Current reading</small><strong>{fmt(reading.value, 2)} {signal.unit}</strong></div>
   <div><small>State</small><strong>{reading.status}</strong></div>
   <div><small>Direction</small><strong>{reading.direction}</strong></div>
-  <div><small>Duration</small><strong>{reading.duration} months</strong></div>
+  <div><small>Duration</small><strong>{reading.duration} {reading.periodUnit}</strong></div>
   <div><small>Own-history percentile</small><strong>{fmt(reading.percentile, 0)}th</strong></div>
 </div>
+{#if reading.value === undefined}
+  <p class="note" style="margin:0 0 16px">
+    No published observation backs this condition, so the reading is reported as unavailable rather
+    than estimated from reference data.
+  </p>
+{/if}
 <div class="two-col section">
   <div>
     <h2>The observed condition</h2>
@@ -59,18 +65,19 @@
       datetime={false}
       type="column"
       height={320}
-      unit="months"
+      unit={reading.periodUnit}
       categories={bins.map((_, i) => fmt(min + i * step, 1))}
-      series={[{ name: 'Monthly observations', data: reading.values.length ? bins : [], color: '#547a70' }]}
-      summary="Frequency distribution of the same indicator’s monthly reference readings, in eight equal-width bins."
+      series={[{ name: reading.cadence + ' observations', data: reading.values.length ? bins : [], color: '#547a70' }]}
+      summary={`Frequency distribution of the same indicator's ${reading.cadence} readings, in eight equal-width bins.`}
     />
   </div>
 </div>
 <details open>
   <summary>Definition, trigger & methodology</summary>
   <p>
-    {signal.definition} Current state is computed from the canonical series, not assigned manually. Strength uses
-    the directional empirical percentile over available history. Source: {attribution}, through {$context.date}.
+    {signal.definition} The state is computed from the canonical series - the pipeline evaluates it and the
+    browser applies the same chronological algorithm - never assigned manually. Strength uses the directional
+    empirical percentile over available history. Source: {attribution}, through {$context.date}.
     {#if isIllustrative}That series is illustrative reference data, not a provider observation.{/if}
   </p>
 </details>

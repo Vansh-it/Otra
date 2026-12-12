@@ -5,6 +5,8 @@ import ExplainThis from '../../components/explain/ExplainThis.svelte';
 import PlainEnglishSummary from '../../components/explain/PlainEnglishSummary.astro';
 import SourceNote from '../../components/shared/SourceNote.astro';
 import { markets } from '../../data/markets';
+import { snapshotMeta } from '../../data/snapshot-summary';
+import { dateLabel } from '../../calculations';
 ---
 
 <Layout title="Cross-asset markets" section="Markets">
@@ -15,8 +17,10 @@ import { markets } from '../../data/markets';
       <p class="hero-subline">Prices tell one story. Their relationships tell another.</p>
     </div>
     <p class="heading-aside">
-      Compare performance, risk and macro transmission on a common scale. Monthly reference observations
-      through June 2025.
+      Compare performance, risk and macro transmission on a common scale.
+      {snapshotMeta.available && snapshotMeta.asOf
+        ? `Sourced instruments carry observations through ${dateLabel(snapshotMeta.asOf)} at their native cadence; illustrative reference series end June 2025.`
+        : 'Monthly reference observations through June 2025.'}
     </p>
   </header>
   <PlainEnglishSummary

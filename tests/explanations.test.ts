@@ -11,7 +11,6 @@ import {
   LocalExplanationProvider,
   plainTextForDepth,
 } from '../src/services/explanations';
-import { SpeechService, stopAllSpeech } from '../src/services/speech';
 import type { SectionExplanation } from '../src/types/explanations';
 
 test('registry supports a local explanation for every id', () => {
@@ -24,6 +23,15 @@ test('registry supports a local explanation for every id', () => {
     assert.equal(exp!.simple.length > 0, true, `${id} needs a simple body`);
     assert.equal(exp!.student.length > 0, true, `${id} needs a student body`);
     assert.equal(exp!.analyst.length > 0, true, `${id} needs an analyst body`);
+  }
+});
+
+test('Times entry points resolve the content the panel needs', () => {
+  for (const id of ['times.story', 'times.archive-year', 'times.archive-event']) {
+    const exp = LocalExplanationProvider.get(id);
+    assert.ok(exp, `missing ${id}`);
+    assert.ok(exp!.simple.length > 0, `${id} needs fallback content`);
+    assert.ok(exp!.sourceContext?.length, `${id} needs a source context`);
   }
 });
 
@@ -115,56 +123,3 @@ test('openExplanation and closeExplanation drive the global panel store', () => 
   openExplanationId.subscribe((v) => (open = v))();
   assert.equal(open, null);
 });
-
-test('browser speech cancels before speaking and sets en-US at rate 1', () => {
-  class FakeUtterance {
-    text: string;
-    lang = '';
-    rate = 1;
-    pitch = 1;
-    onend: (() => void) | null = null;
-    constructor(text: string) {
-      this.text = text;
-    }
-  }
-  const calls: string[] = [];
-  const synth = {
-    get speaking() {
-      return false;
-    },
-    get paused() {
-      return false;
-    },
-    cancel: () => calls.push('cancel'),
-    speak: (u: FakeUtterance) => {
-      calls.push('speak');
-      assert.equal(u.text, 'hello');
-      assert.equal(u.lang, 'en-US');
-      assert.equal(u.rate, 1);
-    },
-    pause: () => calls.push('pause'),
-    resume: () => calls.push('resume'),
-  };
-  (globalThis as Record<string, unknown>).SpeechSynthesisUtterance = FakeUtterance;
-  (globalThis as Record<string, unknown>).window = { speechSynthesis: synth };
-  try {
-    SpeechService.speak('hello');
-  } finally {
-    delete (globalThis as Record<string, unknown>).window;
-    delete (globalThis as Record<string, unknown>).SpeechSynthesisUtterance;
-  }
-  assertedeep(calls);
-});
-
-test('browser speech reports unsupported without a window', () => {
-  assert.equal(SpeechService.supported(), false);
-  SpeechService.stop();
-});
-
-test('stopAllSpeech is safe without a window', () => {
-  assert.doesNotThrow(() => stopAllSpeech());
-});
-
-function assertedeep(calls: string[]) {
-  assert.deepEqual(calls, ['cancel', 'speak']);
-}

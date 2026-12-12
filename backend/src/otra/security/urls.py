@@ -8,8 +8,17 @@ network must:
 * not resolve to a loopback, private, link-local, CGNAT or other internal address,
 * be within an optional host allowlist.
 
-DNS is re-resolved and every resolved address is checked, which defeats
-DNS-rebinding where the first resolution differs from the connection's.
+DNS is enumerated on every check: `getaddrinfo` returns *all* addresses for the
+name and each one is tested, so a host is rejected if it resolves to an
+internal address on any of them, not merely on the first.
+
+Scope of the guarantee (reviewed 2026-11-03): the addresses returned here are
+recorded on the result but are **not** pinned into the connection — httpx
+resolves the name again when it dials. A name whose answer flips between the
+check and the connection can therefore still reach an internal address. That
+residual window is accepted and recorded in SECURITY.md §12: outbound hosts
+come from a fixed, code-reviewed provider allowlist, no request URL is derived
+from user input, and pinning would require replacing httpx's transport.
 """
 
 from __future__ import annotations

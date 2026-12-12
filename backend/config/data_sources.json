@@ -1,7 +1,7 @@
 {
   "$schema_note": "OTRA source registry. JSON (not YAML) so both the Python backend and the Node/Svelte frontend test suite can read it with zero extra dependencies.",
   "schema_version": 1,
-  "generated": "2026-10-29",
+  "generated": "2026-11-03",
   "evidence_tiers": {
     "V": "Verified live: HTTP 200 with a real payload or series page observed on 2026-10-29.",
     "G": "Verified gate: reachable, returned a documented auth error. Adapter untested against real observations.",

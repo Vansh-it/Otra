@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "notes": "Editorial overrides keyed by the imageKey on a Times story. action may be auto, remove, illustrative or select. A select entry carries a complete Wikimedia Commons candidate object. These entries survive refresh because they are applied before the cache.",
+  "articles": {
+    "e589a1e1c99ea10e": {
+      "action": "remove",
+      "note": "Jacksonville building is not the Federal Reserve Board",
+      "updatedAt": "2026-11-17T15:57:39.056549+00:00"
+    },
+    "1ee6867cdbb6f3c3": {
+      "action": "remove",
+      "note": "Historic construction photo is not documentary context for the pricing notice",
+      "updatedAt": "2026-11-17T15:57:39.899591+00:00"
+    },
+    "d99b47952cb8473b": {
+      "action": "select",
+      "note": "Modern photograph preferred for a current Bank of England story",
+      "updatedAt": "2026-11-17T16:25:06.897761+00:00",
+      "candidate": {
+        "provider": "Wikimedia Commons",
+        "imageKey": "d99b47952cb8473b",
+        "title": "File:Bank of England Building, London, UK - Diliff.jpg",
+        "description": "The Bank of England building viewed Lombard Street.",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Bank_of_England_Building%2C_London%2C_UK_-_Diliff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bank_of_England_Building%2C_London%2C_UK_-_Diliff.jpg/1920px-Bank_of_England_Building%2C_London%2C_UK_-_Diliff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "variants": {},
+        "width": 10000,
+        "height": 5886,
+        "mime": "image/jpeg",
+        "alt": "The Bank of England building viewed Lombard Street.",
+        "caption": "The Bank of England building viewed Lombard Street.",
+        "credit": "Diliff",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bank_of_England_Building,_London,_UK_-_Diliff.jpg",
+        "illustrative": false,
+        "confidence": 54,
+        "reasons": [
+          "named entity",
+          "partial title overlap",
+          "high resolution",
+          "editorial aspect"
+        ],
+        "widthRequested": 1440
+      }
+    },
+    "aa6255a33ae29b60": {
+      "action": "remove",
+      "note": "Historical Bank of England photograph is not a current photograph of this event",
+      "updatedAt": "2026-11-17T16:51:11.649410+00:00"
+    }
+  }
+}

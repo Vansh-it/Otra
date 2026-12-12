@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-02T14:19:34.736513+00:00",
+  "ok": true,
+  "reason": null,
+  "editionId": "2026-12-02T141735Z",
+  "itemsFetched": 707,
+  "clusters": 430,
+  "feeds": [
+    {
+      "id": "federalreserve",
+      "name": "Federal Reserve Board",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "ok": true,
+      "items": 20,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:35.602823+00:00"
+    },
+    {
+      "id": "ecb",
+      "name": "European Central Bank",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "ok": true,
+      "items": 15,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:36.152731+00:00"
+    },
+    {
+      "id": "bankofengland",
+      "name": "Bank of England",
+      "url": "https://www.bankofengland.co.uk/rss/news",
+      "ok": true,
+      "items": 50,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:36.969735+00:00"
+    },
+    {
+      "id": "bankofcanada",
+      "name": "Bank of Canada",
+      "url": "https://www.bankofcanada.ca/content_type/press-releases/feed/",
+      "ok": true,
+      "items": 10,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:38.000792+00:00"
+    },
+    {
+      "id": "boj",
+      "name": "Bank of Japan",
+      "url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+      "ok": true,
+      "items": 47,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:38.919197+00:00"
+    },
+    {
+      "id": "rbi",
+      "name": "Reserve Bank of India",
+      "url": "https://www.rbi.org.in/pressreleases_rss.xml",
+      "ok": true,
+      "items": 10,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:42.094568+00:00"
+    },
+    {
+      "id": "sec",
+      "name": "US Securities and Exchange Commission",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "ok": true,
+      "items": 25,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:42.510140+00:00"
+    },
+    {
+      "id": "eia",
+      "name": "US Energy Information Administration",
+      "url": "https://www.eia.gov/rss/todayinenergy.xml",
+      "ok": true,
+      "items": 13,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:43.217035+00:00"
+    },
+    {
+      "id": "bbc-business",
+      "name": "BBC Business",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "ok": true,
+      "items": 55,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:44.243193+00:00"
+    },
+    {
+      "id": "cnbc",
+      "name": "CNBC",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+      "ok": true,
+      "items": 30,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:44.839293+00:00"
+    },
+    {
+      "id": "ft",
+      "name": "Financial Times",
+      "url": "https://www.ft.com/news-feed?format=rss",
+      "ok": true,
+      "items": 25,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:46.186332+00:00"
+    },
+    {
+      "id": "marketwatch",
+      "name": "MarketWatch",
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "ok": true,
+      "items": 10,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:47.589637+00:00"
+    },
+    {
+      "id": "nyt-business",
+      "name": "The New York Times — Business",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+      "ok": true,
+      "items": 48,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:48.707376+00:00"
+    },
+    {
+      "id": "guardian-business",
+      "name": "The Guardian — Business",
+      "url": "https://www.theguardian.com/uk/business/rss",
+      "ok": true,
+      "items": 40,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:17:49.368765+00:00"
+    },
+    {
+      "id": "cbc-business",
+      "name": "CBC Business",
+      "url": "https://www.cbc.ca/webfeed/rss/rss-business",
+      "ok": false,
+      "items": 0,
+      "error": "fetch failed for https://www.cbc.ca/webfeed/rss/rss-business after 4 attempts: transport error: ReadError",
+      "fetchedAt": "2026-12-02T14:17:49.783344+00:00"
+    },
+    {
+      "id": "economic-times",
+      "name": "The Economic Times — Markets",
+      "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+      "ok": true,
+      "items": 50,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:19:14.771297+00:00"
+    },
+    {
+      "id": "hindu-businessline",
+      "name": "The Hindu BusinessLine — Markets",
+      "url": "https://www.thehindubusinessline.com/markets/feeder/default.rss",
+      "ok": true,
+      "items": 60,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:19:15.287207+00:00"
+    },
+    {
+      "id": "japan-times",
+      "name": "The Japan Times",
+      "url": "https://www.japantimes.co.jp/feed/",
+      "ok": true,
+      "items": 30,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:19:15.688389+00:00"
+    },
+    {
+      "id": "straits-times",
+      "name": "The Straits Times — Business",
+      "url": "https://www.straitstimes.com/news/business/rss.xml",
+      "ok": true,
+      "items": 34,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:19:16.709739+00:00"
+    },
+    {
+      "id": "bangkok-post",
+      "name": "Bangkok Post — Business",
+      "url": "https://www.bangkokpost.com/rss/data/business.xml",
+      "ok": true,
+      "items": 10,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:19:17.324243+00:00"
+    },
+    {
+      "id": "al-jazeera",
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "ok": true,
+      "items": 25,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:19:19.675755+00:00"
+    },
+    {
+      "id": "moneyweb",
+      "name": "Moneyweb",
+      "url": "https://www.moneyweb.co.za/feed/",
+      "ok": true,
+      "items": 10,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:19:20.196326+00:00"
+    },
+    {
+      "id": "africa-report",
+      "name": "The Africa Report",
+      "url": "https://www.theafricareport.com/feed/",
+      "ok": true,
+      "items": 10,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:19:21.621293+00:00"
+    },
+    {
+      "id": "buenos-aires-times",
+      "name": "Buenos Aires Times",
+      "url": "https://batimes.com.ar/feed",
+      "ok": true,
+      "items": 100,
+      "error": null,
+      "fetchedAt": "2026-12-02T14:19:22.341831+00:00"
+    }
+  ]
+}

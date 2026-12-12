@@ -1,0 +1,1036 @@
+{
+  "signals": [
+    {
+      "available": true,
+      "caveat": "An ex-post real rate is not a measure of the neutral rate.",
+      "direction": "Falling",
+      "duration": 0,
+      "economy": "united-states",
+      "id": "restrictive-rates",
+      "indicator": "real",
+      "name": "Restrictive real rates",
+      "observedAt": "2026-09-30",
+      "operator": "above",
+      "percentile": 33.25635103926097,
+      "series": [
+        "us.policy_rate_monthly",
+        "us.cpi_yoy"
+      ],
+      "sources": [
+        "fred"
+      ],
+      "status": "Inactive",
+      "strength": 33.25635103926097,
+      "threshold": 1,
+      "unit": "pp",
+      "value": 0.03275000000000006
+    },
+    {
+      "available": true,
+      "caveat": "A low level does not by itself establish a falling trend.",
+      "direction": "Falling",
+      "duration": 11,
+      "economy": "eurozone",
+      "id": "disinflation",
+      "indicator": "inflation",
+      "name": "Disinflation pressure",
+      "observedAt": "2025-12-31",
+      "operator": "below",
+      "percentile": 51.16279069767442,
+      "series": [
+        "ea20.hicp_inflation"
+      ],
+      "sources": [
+        "eurostat"
+      ],
+      "status": "Active",
+      "strength": 48.83720930232558,
+      "threshold": 2.5,
+      "unit": "% YoY",
+      "value": 2
+    },
+    {
+      "available": true,
+      "caveat": "Participation and structural unemployment affect interpretation.",
+      "direction": "Rising",
+      "duration": 20,
+      "economy": "united-states",
+      "id": "labour-softening",
+      "indicator": "labour",
+      "name": "Labour softening",
+      "observedAt": "2026-09-30",
+      "operator": "above",
+      "percentile": 54.966887417218544,
+      "series": [
+        "us.unemployment"
+      ],
+      "sources": [
+        "bls",
+        "world_bank"
+      ],
+      "status": "Active",
+      "strength": 54.966887417218544,
+      "threshold": 4,
+      "unit": "%",
+      "value": 4.2
+    },
+    {
+      "available": false,
+      "caveat": "Credit quality and lending distribution are not captured.",
+      "direction": "Unavailable",
+      "duration": 0,
+      "economy": "india",
+      "id": "credit-expansion",
+      "indicator": "credit",
+      "name": "Credit expansion",
+      "observedAt": null,
+      "operator": "above",
+      "percentile": 0,
+      "series": [],
+      "sources": [],
+      "status": "Unavailable",
+      "strength": 0,
+      "threshold": 8,
+      "unit": "% YoY",
+      "value": null
+    },
+    {
+      "available": false,
+      "caveat": "Requires a verified house-price series (Q5); unavailable until then.",
+      "direction": "Unavailable",
+      "duration": 0,
+      "economy": "china",
+      "id": "housing-contraction",
+      "indicator": "housing",
+      "name": "Housing contraction",
+      "observedAt": null,
+      "operator": "below",
+      "percentile": 0,
+      "series": [],
+      "sources": [],
+      "status": "Unavailable",
+      "strength": 0,
+      "threshold": 0,
+      "unit": "% YoY",
+      "value": null
+    },
+    {
+      "available": false,
+      "caveat": "China M2 has no verified source (Q6).",
+      "direction": "Unavailable",
+      "duration": 0,
+      "economy": "china",
+      "id": "liquidity-expansion",
+      "indicator": "liquidity",
+      "name": "Liquidity expansion",
+      "observedAt": null,
+      "operator": "above",
+      "percentile": 0,
+      "series": [],
+      "sources": [],
+      "status": "Unavailable",
+      "strength": 0,
+      "threshold": 6,
+      "unit": "% YoY",
+      "value": null
+    },
+    {
+      "available": true,
+      "caveat": "Base effects can move annual inflation without a change in underlying pressure.",
+      "direction": "Rising",
+      "duration": 4,
+      "economy": "united-kingdom",
+      "id": "inflation-persistence",
+      "indicator": "inflation",
+      "name": "Inflation persistence",
+      "observedAt": "2025-12-31",
+      "operator": "above",
+      "percentile": 56.06060606060606,
+      "series": [
+        "gb.inflation"
+      ],
+      "sources": [
+        "world_bank"
+      ],
+      "status": "Active",
+      "strength": 56.06060606060606,
+      "threshold": 3,
+      "unit": "% YoY",
+      "value": 3.88306881625999
+    },
+    {
+      "available": true,
+      "caveat": "Reserve-currency status and capital-flow composition change the risk.",
+      "direction": "Rising",
+      "duration": 5,
+      "economy": "united-states",
+      "id": "external-deficit",
+      "indicator": "trade",
+      "name": "External funding need",
+      "observedAt": "2025-12-31",
+      "operator": "below",
+      "percentile": 16.071428571428573,
+      "series": [
+        "us.current_account"
+      ],
+      "sources": [
+        "world_bank"
+      ],
+      "status": "Active",
+      "strength": 83.92857142857143,
+      "threshold": -3,
+      "unit": "% GDP",
+      "value": -3.8254126624569
+    }
+  ],
+  "yieldCurve": {
+    "asOf": "2026-11-02",
+    "available": true,
+    "classification": "Upward sloping",
+    "source": "us_treasury",
+    "spread10y2y": 0.32,
+    "spread10y3m": 0.7,
+    "tenors": [
+      {
+        "id": "3m",
+        "label": "3M",
+        "value": 4.21,
+        "years": 0.25
+      },
+      {
+        "id": "6m",
+        "label": "6M",
+        "value": 4.25,
+        "years": 0.5
+      },
+      {
+        "id": "1y",
+        "label": "1Y",
+        "value": 4.38,
+        "years": 1
+      },
+      {
+        "id": "2y",
+        "label": "2Y",
+        "value": 4.59,
+        "years": 2
+      },
+      {
+        "id": "5y",
+        "label": "5Y",
+        "value": 4.7,
+        "years": 5
+      },
+      {
+        "id": "7y",
+        "label": "7Y",
+        "value": 4.79,
+        "years": 7
+      },
+      {
+        "id": "10y",
+        "label": "10Y",
+        "value": 4.91,
+        "years": 10
+      },
+      {
+        "id": "20y",
+        "label": "20Y",
+        "value": 5.31,
+        "years": 20
+      },
+      {
+        "id": "30y",
+        "label": "30Y",
+        "value": 5.28,
+        "years": 30
+      }
+    ]
+  },
+  "freshness": {
+    "available": true,
+    "series": [
+      {
+        "id": "cn.credit_to_gdp",
+        "label": "Domestic credit to private sector (% of GDP)",
+        "latestPeriod": "2024-12-31",
+        "nativeFrequency": "annual",
+        "observations": 48,
+        "retrievedAt": "2026-11-03T07:44:44.096819+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "cn.current_account",
+        "label": "Current account balance (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 44,
+        "retrievedAt": "2026-11-03T07:44:45.326137+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "cn.fiscal_balance",
+        "label": "Net lending / net borrowing (% of GDP)",
+        "latestPeriod": null,
+        "nativeFrequency": "annual",
+        "observations": 0,
+        "retrievedAt": "2026-11-03T07:44:46.554444+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "unavailable",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "cn.gdp_growth",
+        "label": "GDP growth (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 65,
+        "retrievedAt": "2026-11-03T07:44:41.033403+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "cn.inflation",
+        "label": "Inflation, consumer prices (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 39,
+        "retrievedAt": "2026-11-03T07:43:39.586934+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "cn.unemployment",
+        "label": "Unemployment, total (% of labour force)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 35,
+        "retrievedAt": "2026-11-03T07:44:42.355766+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "crypto.bitcoin",
+        "label": "Bitcoin (USD)",
+        "latestPeriod": "2026-11-03",
+        "nativeFrequency": "daily",
+        "observations": 369,
+        "retrievedAt": "2026-11-03T07:49:14.587119+00:00",
+        "sources": [
+          "coingecko"
+        ],
+        "status": "available",
+        "unit": "USD"
+      },
+      {
+        "id": "de.credit_to_gdp",
+        "label": "Domestic credit to private sector (% of GDP)",
+        "latestPeriod": "2023-12-31",
+        "nativeFrequency": "annual",
+        "observations": 23,
+        "retrievedAt": "2026-11-03T07:44:52.391044+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "de.current_account",
+        "label": "Current account balance (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 55,
+        "retrievedAt": "2026-11-03T07:44:53.619850+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "de.fiscal_balance",
+        "label": "Net lending / net borrowing (% of GDP)",
+        "latestPeriod": "2024-12-31",
+        "nativeFrequency": "annual",
+        "observations": 53,
+        "retrievedAt": "2026-11-03T07:44:54.828596+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "de.gdp_growth",
+        "label": "GDP growth (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 65,
+        "retrievedAt": "2026-11-03T07:44:49.933383+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "de.inflation",
+        "label": "Inflation, consumer prices (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 66,
+        "retrievedAt": "2026-11-03T07:44:47.885598+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "de.unemployment",
+        "label": "Unemployment, total (% of labour force)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 35,
+        "retrievedAt": "2026-11-03T07:44:51.131569+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "ea.usd_per_eur",
+        "label": "USD per EUR reference rate",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 7127,
+        "retrievedAt": "2026-11-03T07:46:12.937333+00:00",
+        "sources": [
+          "ecb"
+        ],
+        "status": "available",
+        "unit": "USD_per_EUR"
+      },
+      {
+        "id": "ea20.hicp_inflation",
+        "label": "HICP inflation, all items (annual rate of change)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "monthly",
+        "observations": 301,
+        "retrievedAt": "2026-11-03T07:48:14.552130+00:00",
+        "sources": [
+          "eurostat"
+        ],
+        "status": "available",
+        "unit": "percent"
+      },
+      {
+        "id": "gb.credit_to_gdp",
+        "label": "Domestic credit to private sector (% of GDP)",
+        "latestPeriod": "2024-12-31",
+        "nativeFrequency": "annual",
+        "observations": 65,
+        "retrievedAt": "2026-11-03T07:43:28.630273+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "gb.current_account",
+        "label": "Current account balance (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 56,
+        "retrievedAt": "2026-11-03T07:43:29.858660+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "gb.fiscal_balance",
+        "label": "Net lending / net borrowing (% of GDP)",
+        "latestPeriod": "2024-12-31",
+        "nativeFrequency": "annual",
+        "observations": 53,
+        "retrievedAt": "2026-11-03T07:43:31.087942+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "gb.gdp_growth",
+        "label": "GDP growth (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 65,
+        "retrievedAt": "2026-11-03T07:43:26.377264+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "gb.inflation",
+        "label": "Inflation, consumer prices (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 66,
+        "retrievedAt": "2026-11-03T07:43:25.250738+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "gb.unemployment",
+        "label": "Unemployment, total (% of labour force)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 35,
+        "retrievedAt": "2026-11-03T07:43:27.503120+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "in.credit_to_gdp",
+        "label": "Domestic credit to private sector (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 66,
+        "retrievedAt": "2026-11-03T07:44:59.661323+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "in.current_account",
+        "label": "Current account balance (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 51,
+        "retrievedAt": "2026-11-03T07:45:01.760260+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "in.fiscal_balance",
+        "label": "Net lending / net borrowing (% of GDP)",
+        "latestPeriod": "2022-12-31",
+        "nativeFrequency": "annual",
+        "observations": 46,
+        "retrievedAt": "2026-11-03T07:45:02.938057+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "in.gdp_growth",
+        "label": "GDP growth (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 65,
+        "retrievedAt": "2026-11-03T07:44:57.222889+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "in.inflation",
+        "label": "Inflation, consumer prices (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 66,
+        "retrievedAt": "2026-11-03T07:44:56.057214+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "in.unemployment",
+        "label": "Unemployment, total (% of labour force)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 35,
+        "retrievedAt": "2026-11-03T07:44:58.432702+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "jp.credit_to_gdp",
+        "label": "Domestic credit to private sector (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 56,
+        "retrievedAt": "2026-11-03T07:43:35.695818+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "jp.current_account",
+        "label": "Current account balance (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 30,
+        "retrievedAt": "2026-11-03T07:43:37.231046+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "jp.fiscal_balance",
+        "label": "Net lending / net borrowing (% of GDP)",
+        "latestPeriod": null,
+        "nativeFrequency": "annual",
+        "observations": 0,
+        "retrievedAt": "2026-11-03T07:43:38.459861+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "unavailable",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "jp.gdp_growth",
+        "label": "GDP growth (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 65,
+        "retrievedAt": "2026-11-03T07:43:33.442526+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "jp.inflation",
+        "label": "Inflation, consumer prices (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 66,
+        "retrievedAt": "2026-11-03T07:43:32.316516+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "jp.unemployment",
+        "label": "Unemployment, total (% of labour force)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 35,
+        "retrievedAt": "2026-11-03T07:43:34.569055+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "mkt.dxy",
+        "label": "DTWEXBGS",
+        "latestPeriod": "2026-10-30",
+        "nativeFrequency": "daily",
+        "observations": 5222,
+        "retrievedAt": "2026-11-03T07:57:28.976553+00:00",
+        "sources": [
+          "fred"
+        ],
+        "status": "available",
+        "unit": "index"
+      },
+      {
+        "id": "mkt.us10y",
+        "label": "US Treasury 10-year par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2459,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "mkt.wti",
+        "label": "DCOILWTICO",
+        "latestPeriod": "2026-10-27",
+        "nativeFrequency": "daily",
+        "observations": 9532,
+        "retrievedAt": "2026-11-03T07:55:08.276075+00:00",
+        "sources": [
+          "fred"
+        ],
+        "status": "available",
+        "unit": "USD/bbl"
+      },
+      {
+        "id": "us.cpi_yoy",
+        "label": "CPI-U all items, percent change from a year ago (FRED pc1)",
+        "latestPeriod": "2026-09-30",
+        "nativeFrequency": "monthly",
+        "observations": 944,
+        "retrievedAt": "2026-11-03T07:59:51.762575+00:00",
+        "sources": [
+          "fred"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "us.credit_to_gdp",
+        "label": "Domestic credit to private sector (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 66,
+        "retrievedAt": "2026-11-03T07:42:20.433289+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "us.current_account",
+        "label": "Current account balance (% of GDP)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 56,
+        "retrievedAt": "2026-11-03T07:43:22.692421+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "us.fiscal_balance",
+        "label": "Net lending / net borrowing (% of GDP)",
+        "latestPeriod": "2024-12-31",
+        "nativeFrequency": "annual",
+        "observations": 53,
+        "retrievedAt": "2026-11-03T07:43:23.919767+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% of GDP"
+      },
+      {
+        "id": "us.gdp_growth",
+        "label": "GDP growth (annual %)",
+        "latestPeriod": "2025-12-31",
+        "nativeFrequency": "annual",
+        "observations": 65,
+        "retrievedAt": "2026-11-03T07:42:17.779618+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "% YoY"
+      },
+      {
+        "id": "us.inflation",
+        "label": "Inflation, consumer prices (annual %)",
+        "latestPeriod": "2024-12-31",
+        "nativeFrequency": "annual",
+        "observations": 65,
+        "retrievedAt": "2026-11-03T07:42:16.648049+00:00",
+        "sources": [
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "us.m2_level",
+        "label": "M2SL",
+        "latestPeriod": "2026-09-30",
+        "nativeFrequency": "monthly",
+        "observations": 813,
+        "retrievedAt": "2026-11-03T07:58:51.128165+00:00",
+        "sources": [
+          "fred"
+        ],
+        "status": "available",
+        "unit": "USD billions"
+      },
+      {
+        "id": "us.policy_rate",
+        "label": "DFF",
+        "latestPeriod": "2026-10-30",
+        "nativeFrequency": "daily",
+        "observations": 26420,
+        "retrievedAt": "2026-11-03T07:49:40.357038+00:00",
+        "sources": [
+          "fred"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "us.policy_rate_monthly",
+        "label": "FEDFUNDS",
+        "latestPeriod": "2026-10-31",
+        "nativeFrequency": "monthly",
+        "observations": 868,
+        "retrievedAt": "2026-11-03T07:59:21.351734+00:00",
+        "sources": [
+          "fred"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "us.unemployment",
+        "label": "Unemployment rate",
+        "latestPeriod": "2026-09-30",
+        "nativeFrequency": "monthly",
+        "observations": 151,
+        "retrievedAt": "2026-11-03T07:45:44.921137+00:00",
+        "sources": [
+          "bls",
+          "world_bank"
+        ],
+        "status": "available",
+        "unit": "percent"
+      },
+      {
+        "id": "yc.us.10y",
+        "label": "US Treasury 10-year par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2459,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.1_5m",
+        "label": "US Treasury 1.5-month par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 428,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.1m",
+        "label": "US Treasury 1-month par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2459,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.1y",
+        "label": "US Treasury 1-year par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2459,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.20y",
+        "label": "US Treasury 20-year par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2459,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.2m",
+        "label": "US Treasury 2-month par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2011,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.2y",
+        "label": "US Treasury 2-year par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2459,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.30y",
+        "label": "US Treasury 30-year par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2459,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.3m",
+        "label": "US Treasury 3-month par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2459,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.3y",
+        "label": "US Treasury 3-year par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2459,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.4m",
+        "label": "US Treasury 4-month par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 1009,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.5y",
+        "label": "US Treasury 5-year par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2459,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.6m",
+        "label": "US Treasury 6-month par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2459,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      },
+      {
+        "id": "yc.us.7y",
+        "label": "US Treasury 7-year par yield",
+        "latestPeriod": "2026-11-02",
+        "nativeFrequency": "daily",
+        "observations": 2459,
+        "retrievedAt": "2026-11-03T07:41:10.406579+00:00",
+        "sources": [
+          "us_treasury"
+        ],
+        "status": "available",
+        "unit": "%"
+      }
+    ]
+  }
+}

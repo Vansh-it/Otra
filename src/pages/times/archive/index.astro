@@ -1,0 +1,429 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import {
+  coverageSummary,
+  formatDate,
+  history,
+  liveArchive,
+  liveEdition,
+} from '../../../data/times';
+
+const years = history.years;
+const latestYear = years[years.length - 1]?.year ?? history.coverage.lastYear;
+const liveYears = new Map(liveArchive.years.map((item) => [item.year, item]));
+const severityRank: Record<string, number> = { systemic: 0, severe: 1, high: 2, moderate: 3 };
+const events = [...history.events].sort(
+  (a, b) => (severityRank[a.severity] ?? 9) - (severityRank[b.severity] ?? 9) || a.start.localeCompare(b.start),
+);
+const coverageCounts = years.reduce<Record<string, number>>((counts, year) => {
+  counts[year.coverage] = (counts[year.coverage] ?? 0) + 1;
+  return counts;
+}, {});
+const crisisTypes = [...new Set(history.events.map((event) => event.type))].sort();
+---
+
+<Layout
+  title="The OTRA Times — year archive"
+  section="Times"
+  description="A retrospective, year-by-year record of the global financial system from 1900, with sourced indicators and crisis dossiers."
+>
+  <div class="archive-hero">
+    <span class="eyebrow">The long record / retrospective reconstruction</span>
+    <h1>The year archive.</h1>
+    <p class="deck">
+      One hundred and twenty-seven years of the financial record, reconstructed from dated annual
+      observations and curated crisis dossiers. This is not a newspaper published in those years, and
+      it is kept separate from today's live edition.
+    </p>
+    <div class="hero-stats">
+      <div><strong>{coverageSummary.years}</strong><span>years covered</span></div>
+      <div><strong>{coverageSummary.events}</strong><span>event dossiers</span></div>
+      <div><strong>{coverageSummary.earliestAnnualData}</strong><span>first annual observation</span></div>
+      <div><strong>{coverageSummary.earliestCuratedEvent}</strong><span>first curated event</span></div>
+    </div>
+    <div class="hero-links">
+      <a class="button primary" href="/times">Read today's live edition →</a>
+      <a class="button" href={`/times/archive/${latestYear}`}>Open {latestYear} →</a>
+    </div>
+  </div>
+
+  <section class="disclosure" aria-labelledby="disclosure-title">
+    <h2 id="disclosure-title">How to read this archive</h2>
+    <div>
+      <p>
+        Every year page separates three things: <strong>dated observations</strong> (annual GDP,
+        inflation, policy rates and oil, each with its source), <strong>curated event dossiers</strong>{' '}
+        written retrospectively, and <strong>interpretation</strong>, which is labelled as such. No
+        number is interpolated, filled forward or invented to make a year look complete.
+      </p>
+      <p>
+        Coverage is uneven by design. {coverageCounts['data-and-events'] ?? 0} years have both annual
+        data and at least one curated event; {coverageCounts['events-only'] ?? 0} have an event but no
+        annual series; {coverageCounts['chronology-only'] ?? 0} early years contain chronology only.
+        The archive never presents a reconstruction as original period reporting.
+      </p>
+    </div>
+  </section>
+
+  {liveYears.size > 0 && (
+    <section class="live-block" aria-labelledby="live-title">
+      <div class="block-head">
+        <span class="eyebrow">Current world</span>
+        <h2 id="live-title">Live editions in this archive</h2>
+        <p>Immutable current-world editions published by the automated newsroom.</p>
+      </div>
+      <div class="live-list">
+        {liveArchive.years.map((year) => (
+          <article>
+            <h3>{year.year}</h3>
+            <p>{year.editions.length} edition{year.editions.length === 1 ? '' : 's'} · {year.editions.reduce((sum, e) => sum + e.stories, 0)} reports</p>
+            <ul>
+              {year.editions.slice(0, 4).map((edition) => (
+                <li>
+                  <a href={`/times/edition/${edition.id}`}>
+                    {formatDate(edition.coverageDate)} · {edition.stories} reports
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <a class="text-link" href={`/times/archive/${year.year}`}>Open the year →</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="event-block" aria-labelledby="events-title">
+    <div class="block-head">
+      <span class="eyebrow">Dossiers</span>
+      <h2 id="events-title">Crises, emergencies and turning points</h2>
+      <p>
+        Each dossier reconstructs background, timeline, market reaction, economic impact, policy
+        response and aftermath. Health emergencies are included where they reshaped the financial
+        system.
+      </p>
+    </div>
+    <div class="event-grid">
+      {events.map((event) => (
+        <a class="event-card" href={`/times/archive/event/${event.id}`}>
+          <span class="event-type">{event.type}{event.healthCrisis ? ' · health emergency' : ''}</span>
+          <h3>{event.title}</h3>
+          <p>{event.summary}</p>
+          <span class="event-meta">
+            {event.start.slice(0, 4)}–{event.end.slice(0, 4)} · {event.severity} ·{' '}
+            {event.region.replace(/-/g, ' ')}
+          </span>
+        </a>
+      ))}
+    </div>
+    <p class="type-note">Dossier types: {crisisTypes.join(' · ')}.</p>
+  </section>
+
+  <section class="year-block" aria-labelledby="years-title">
+    <div class="block-head">
+      <span class="eyebrow">Chronology</span>
+      <h2 id="years-title">Every year</h2>
+      <p>Select a year for its record, indicators, events and coverage notes.</p>
+    </div>
+    <div class="legend">
+      <span><i class="swatch data"></i> Data and events</span>
+      <span><i class="swatch events"></i> Events only</span>
+      <span><i class="swatch chrono"></i> Chronology only</span>
+    </div>
+    <ol class="year-grid">
+      {years.map((year) => (
+        <li>
+          <a class:list={['year-cell', year.coverage]} href={`/times/archive/${year.year}`}>
+            <span class="year-number">{year.year}</span>
+            <span class="year-headline">{year.headline}</span>
+            {liveYears.has(year.year) && <span class="live-chip">live edition</span>}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <footer class="archive-foot">
+    <p>
+      Generated {formatDate(history.generatedAt)} from OTRA's published snapshot and curated dossiers.
+      Annual series run from {history.coverage.earliestAnnualData ?? 'unavailable'} where the underlying
+      publisher provides them. Snapshot digest {history.snapshotDigest.slice(0, 12)}…
+    </p>
+    <p>
+      Current edition: <a href="/times">{formatDate(liveEdition.coverageDate)}</a>. Authored reference
+      editions remain at <a href="/times/current">/times/current</a> and are labelled separately.
+    </p>
+  </footer>
+</Layout>
+
+<style>
+  .archive-hero {
+    padding: 34px 0 30px;
+    border-bottom: 3px double var(--ink);
+  }
+  .archive-hero h1 {
+    font-size: clamp(3rem, 6.5vw, 6rem);
+    letter-spacing: -0.05em;
+    line-height: 0.98;
+    margin: 14px 0 18px;
+  }
+  .deck {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    line-height: 1.5;
+    max-width: 720px;
+    margin: 0;
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin: 28px 0 22px;
+    border-block: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  .hero-stats strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .hero-stats span {
+    display: block;
+    font-size: 0.6875rem;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+  .hero-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .disclosure {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.8fr);
+    gap: 34px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .disclosure h2 {
+    font-size: 1.8rem;
+    margin: 0;
+  }
+  .disclosure p {
+    font-family: var(--serif);
+    font-size: 1.03rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+  }
+  .block-head {
+    margin-bottom: 18px;
+  }
+  .block-head h2 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin: 8px 0 6px;
+  }
+  .block-head p {
+    color: var(--muted);
+    font-family: var(--serif);
+    font-size: 1.03rem;
+    max-width: 680px;
+    margin: 0;
+  }
+  .live-block,
+  .event-block,
+  .year-block {
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .live-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .live-list article {
+    border-top: 2px solid var(--ink);
+    padding-top: 12px;
+  }
+  .live-list h3 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    margin: 0;
+  }
+  .live-list p {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin: 4px 0 10px;
+  }
+  .live-list ul {
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+  }
+  .live-list li {
+    border-top: 1px solid var(--line);
+    padding: 7px 0;
+  }
+  .live-list li a {
+    color: var(--ink);
+    font-size: 0.8125rem;
+  }
+  .text-link {
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+  .event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 28px;
+  }
+  .event-card {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .event-card:hover h3 {
+    color: var(--accent);
+  }
+  .event-type {
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .event-card h3 {
+    font-size: 1.3rem;
+    margin: 6px 0;
+  }
+  .event-card p {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  .event-meta {
+    font-size: 0.6875rem;
+    color: var(--muted);
+  }
+  .type-note {
+    font-size: 0.6875rem;
+    color: var(--muted);
+    margin: 14px 0 0;
+  }
+  .legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 0.6875rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .swatch {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 5px;
+    background: var(--line);
+  }
+  .swatch.data {
+    background: #2f6b4f;
+  }
+  .swatch.events {
+    background: #9a6a2f;
+  }
+  .swatch.chrono {
+    background: var(--muted);
+    opacity: 0.45;
+  }
+  .year-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .year-grid li {
+    background: var(--surface);
+  }
+  .year-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 84px;
+    padding: 9px 10px;
+    color: var(--ink);
+    text-decoration: none;
+    border-left: 2px solid transparent;
+  }
+  .year-cell.data {
+    border-left-color: #2f6b4f;
+  }
+  .year-cell.events {
+    border-left-color: #9a6a2f;
+  }
+  .year-cell:hover {
+    background: var(--warm, #f6f1e7);
+  }
+  .year-number {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .year-headline {
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .live-chip {
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: auto;
+  }
+  .archive-foot {
+    padding: 24px 0;
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .archive-foot a {
+    color: var(--accent);
+  }
+  @media (max-width: 1000px) {
+    .hero-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .year-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .event-grid,
+    .live-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 700px) {
+    .disclosure {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .year-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .event-grid,
+    .live-list {
+      grid-template-columns: 1fr;
+    }
+    .deck {
+      font-size: 1.15rem;
+    }
+  }
+</style>

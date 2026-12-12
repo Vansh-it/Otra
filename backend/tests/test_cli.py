@@ -18,6 +18,7 @@ from otra.cli import (
     EXIT_LOCKED,
     EXIT_OK,
     EXIT_PARTIAL,
+    EXIT_PREFLIGHT,
     EXIT_USAGE,
     build_parser,
     main,
@@ -45,6 +46,7 @@ def make_settings(tmp_path: Path) -> Settings:
         otra_snapshot_dir=tmp_path / "snapshots",
         otra_raw_dir=tmp_path / "data" / "raw",
         otra_log_dir=tmp_path / "logs",
+        otra_backup_dir=tmp_path / "backups",
         http_timeout_seconds=5.0,
         http_retries=0,
         http_backoff_seconds=0.0,
@@ -75,7 +77,16 @@ def serve_fixture(name: str):
 def test_parser_exposes_every_subcommand() -> None:
     parser = build_parser()
     actions = next(a for a in parser._actions if a.dest == "command")
-    assert set(actions.choices) == {"list-jobs", "ingest", "publish", "run", "verify"}
+    assert set(actions.choices) == {
+        "list-jobs",
+        "ingest",
+        "publish",
+        "run",
+        "verify",
+        "backup",
+        "restore",
+        "doctor",
+    }
 
 
 def test_unknown_command_is_usage_error() -> None:
@@ -152,9 +163,12 @@ def test_publish_writes_verifiable_snapshot(tmp_path: Path, capsys, monkeypatch)
     payload = json.loads(snapshot_path.read_text(encoding="utf-8"))
     series = {s["id"]: s for s in payload["series"]}
     assert series["us.inflation"]["points"][0]["value"] == 3.2
-    # Annual source, month-end aligned, never re-labelled as its source cadence.
+    # The cadence is the provider's own; month-end alignment is declared
+    # separately so a monthly grid never re-labels an annual series.
     assert series["us.inflation"]["nativeFrequency"] == "annual"
-    assert series["us.inflation"]["frequency"] == "monthly"
+    assert series["us.inflation"]["frequency"] == "annual"
+    assert series["us.inflation"]["alignment"] == "monthly"
+    assert payload["alignment"] == "monthly"
 
     rc2 = main(["verify"])
     assert rc2 == EXIT_OK
@@ -244,6 +258,32 @@ def test_run_skips_when_lock_held(tmp_path: Path, monkeypatch) -> None:
         assert rc == EXIT_LOCKED
     finally:
         holder.release()
+
+
+def test_publish_is_protected_by_the_same_lock(tmp_path: Path, monkeypatch) -> None:
+    """Standalone publishing must not race a running ingest.
+
+    ``run`` holds the lock around ingest + publish and calls publish with the
+    lock already held, so the nested path must not try to re-acquire (that would
+    exclude this very process). A *different* holder must make ``publish`` skip.
+    """
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+    Path(settings.otra_data_dir).mkdir(parents=True, exist_ok=True)
+    lock_path = Path(settings.otra_data_dir) / "otra.lock"
+
+    holder = FileLock(lock_path).acquire()
+    try:
+        assert main(["publish"]) == EXIT_LOCKED
+    finally:
+        holder.release()
+
+    # Once released, publishing works and takes the lock itself.
+    _seed_store(settings)
+    assert main(["publish"]) == EXIT_OK
+    assert (Path(settings.otra_snapshot_dir) / "snapshot.json").is_file()
+    # The lock is released again after a successful publish.
+    assert not lock_path.exists()
 
 
 class FakeOutcome:
@@ -386,3 +426,99 @@ def test_filelock_double_release_is_safe(tmp_path: Path) -> None:
     lock.release()
     lock.release()  # no-op, must not raise
     assert not lock.held
+
+
+# --------------------------------------------------------------------------
+# backup / restore / doctor / disk preflight
+# --------------------------------------------------------------------------
+
+
+def test_backup_creates_a_verified_archive(tmp_path: Path, monkeypatch, capsys) -> None:
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+    _seed_store(settings)
+
+    rc = main(["backup"])
+    out = capsys.readouterr().out
+
+    assert rc == EXIT_OK
+    assert "verified" in out
+    archives = list(Path(settings.otra_backup_dir).glob("otra-*.zip"))
+    assert len(archives) == 1, archives
+
+
+def test_backup_refuses_while_a_run_holds_the_lock(tmp_path: Path, monkeypatch, capsys) -> None:
+    """A copy taken mid-write can be torn, so the lock is not optional."""
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+    Path(settings.otra_data_dir).mkdir(parents=True, exist_ok=True)
+
+    holder = FileLock(Path(settings.otra_data_dir) / "otra.lock").acquire()
+    try:
+        assert main(["backup"]) == EXIT_LOCKED
+    finally:
+        holder.release()
+    assert "backup skipped" in capsys.readouterr().err
+
+
+def test_restore_round_trip_from_a_backup(tmp_path: Path, monkeypatch, capsys) -> None:
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+    _seed_store(settings)
+    Path(settings.otra_snapshot_dir).mkdir(parents=True, exist_ok=True)
+    (Path(settings.otra_snapshot_dir) / "snapshot.json").write_text(
+        '{"schema_version": 1}', encoding="utf-8"
+    )
+    assert main(["backup"]) == EXIT_OK
+    capsys.readouterr()
+
+    archive = next(Path(settings.otra_backup_dir).glob("otra-*.zip"))
+    target = tmp_path / "restored"
+    rc = main(["restore", str(archive), "--into", str(target)])
+    out = capsys.readouterr().out
+
+    assert rc == EXIT_OK
+    assert "nothing existing was replaced" in out
+    assert (target / "data" / "otra.duckdb").is_file()
+    assert (target / "snapshots" / "snapshot.json").is_file()
+
+
+def test_restore_of_a_missing_archive_is_a_failure(tmp_path: Path, monkeypatch, capsys) -> None:
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+
+    rc = main(["restore", str(tmp_path / "absent.zip"), "--into", str(tmp_path / "x")])
+    err = capsys.readouterr().err
+
+    assert rc == EXIT_PARTIAL
+    assert "restore refused" in err
+
+
+def test_doctor_reports_every_check(tmp_path: Path, monkeypatch, capsys) -> None:
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+
+    rc = main(["doctor"])
+    out = capsys.readouterr().out
+
+    assert rc == EXIT_OK
+    for name in ("disk:data", "logs:writable", "store:schema", "lock:free", "snapshot:verified"):
+        assert f" {name}:" in out
+    assert "checks passed" in out
+
+
+def test_ingest_refuses_when_the_disk_is_full(
+    tmp_path: Path, monkeypatch, capsys
+) -> None:
+    from otra.maintenance import DiskSpaceError
+
+    settings = make_settings(tmp_path)
+    monkeypatch.setattr("otra.cli.get_settings", lambda: settings)
+
+    def deny(path, *, minimum: int = 0, what: str = "") -> int:
+        raise DiskSpaceError("simulated full disk")
+
+    monkeypatch.setattr("otra.maintenance.require_free_space", deny)
+
+    assert main(["ingest"]) == EXIT_PREFLIGHT
+    assert "simulated full disk" in capsys.readouterr().err

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02T14:19:34.722413+00:00",
+  "editions": 3,
+  "years": [
+    {
+      "year": 2026,
+      "editions": [
+        {
+          "id": "2026-12-02T141735Z",
+          "coverageDate": "2026-12-02",
+          "publishedAt": "2026-12-02T14:17:35.558823+00:00",
+          "status": "current",
+          "stories": 36,
+          "words": 6654,
+          "editorBriefing": "This edition leads with “Rupee retreats to near 93/USD on outflows, partial return of oil refiners' dollar demand” (The Economic Times — Markets); “‘It’s humiliating’: Common Iranians bear the brunt of US siege” (Al Jazeera); “Xi’s robot curbs show Trump that China has cards to play” (The Japan Times). The dated OTRA record used for context: CPI-U all items, percent change from a year ago (FRED pc1) at 3.72 % YoY (2026-09-30); FEDFUNDS at 3.88% (2026-10-31); Unemployment rate at 4.2 percent (2026-09-30); DCOILWTICO at 103.4 USD/bbl (2026-10-31). Reporting is grouped by event, and every item keeps its publisher, publication time and link. Where a development has only one source, the edition says so."
+        },
+        {
+          "id": "2026-12-02T132351Z",
+          "coverageDate": "2026-12-02",
+          "publishedAt": "2026-12-02T13:23:51.609267+00:00",
+          "status": "superseded",
+          "stories": 36,
+          "words": 6861,
+          "editorBriefing": "This edition leads with “Rupee retreats to near 93/USD on outflows, partial return of oil refiners' dollar demand” (The Economic Times — Markets); “Developments in India’s Balance of Payments during the Second Quarter (July-September) of 2026-27” (Reserve Bank of India); “‘It’s humiliating’: Common Iranians bear the brunt of US siege” (Al Jazeera). The dated OTRA record used for context: CPI-U all items, percent change from a year ago (FRED pc1) at 3.72 % YoY (2026-09-30); FEDFUNDS at 3.88% (2026-10-31); Unemployment rate at 4.2 percent (2026-09-30); DCOILWTICO at 103.4 USD/bbl (2026-10-31). Reporting is grouped by event, and every item keeps its publisher, publication time and link. Where a development has only one source, the edition says so."
+        },
+        {
+          "id": "2026-11-15T133406Z",
+          "coverageDate": "2026-11-15",
+          "publishedAt": "2026-11-15T13:34:06.895719+00:00",
+          "status": "superseded",
+          "stories": 36,
+          "words": 7851,
+          "editorBriefing": "This edition leads with “Interest rate rises likely in coming months, Bank of England’s chief economist says” (The Guardian — Business); “Milei government wants to fast-track US trade deal before year-end” (Buenos Aires Times); “Bad jobs or benefits? Milburn should force employers to help the young | Richard Partington” (The Guardian — Business). The dated OTRA record used for context: CPI-U all items, percent change from a year ago (FRED pc1) at 3.72 % YoY (2026-09-30); FEDFUNDS at 3.88% (2026-10-31); Unemployment rate at 4.2 percent (2026-09-30); DCOILWTICO at 103.4 USD/bbl (2026-10-31). Reporting is grouped by event, and every item keeps its publisher, publication time and link. Where a development has only one source, the edition says so."
+        }
+      ]
+    }
+  ]
+}
