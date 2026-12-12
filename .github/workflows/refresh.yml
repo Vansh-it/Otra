@@ -106,7 +106,7 @@ jobs:
           echo "no credential patterns in dist/"
 
       - name: Upload built site
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: otra-dist
           path: dist
