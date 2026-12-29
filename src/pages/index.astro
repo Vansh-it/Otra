@@ -1,176 +1,1339 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import MarketChart from '../components/markets/MarketChart.svelte';
-import MarketStrip from '../components/markets/MarketStrip.svelte';
-import MacroMatrix from '../components/economies/MacroMatrix.svelte';
-import Quadrant from '../components/economies/Quadrant.svelte';
-import Chart from '../components/charts/Chart.svelte';
-import SourceNote from '../components/shared/SourceNote.astro';
-import { markets, marketById } from '../data/markets';
-import { economies } from '../data/economies';
-import { events } from '../data/history';
-import { drawdowns, dateLabel } from '../calculations';
-import { snapshotMeta } from '../data/snapshot-summary';
-import SignalPreview from '../components/signals/SignalPreview.svelte';
-import PlainEnglishSummary from '../components/explain/PlainEnglishSummary.astro';
-import ExplainThis from '../components/explain/ExplainThis.svelte';
-const sp = marketById('sp-500').series.points;
-const dd = drawdowns(sp.map((p) => p.value));
+import LandingLayout from '../layouts/LandingLayout.astro';
+import HeroSphere from '../components/landing/HeroSphere.svelte';
+import MetricRibbon from '../components/landing/MetricRibbon.svelte';
+import FeatureCards from '../components/landing/FeatureCards.svelte';
+import ProvenancePanel from '../components/landing/ProvenancePanel.svelte';
+import LensTabs from '../components/landing/LensTabs.svelte';
+import { landingData } from '../data/landing';
+
+const d = landingData;
+
+function fmtDate(iso: string | null) {
+  if (!iso) return '';
+  const date = new Date(iso.length === 10 ? iso + 'T12:00:00Z' : iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+const asOfLabel = fmtDate(d.snapshot.asOf);
+const generatedLabel = fmtDate(d.snapshot.generatedAt);
+
+const metrics = [
+  {
+    value: d.metrics.providers,
+    label: 'Connected data providers',
+    note: d.metrics.providerNames.join(' · '),
+  },
+  { value: d.metrics.series, label: 'Published data series', note: 'Including unavailable series, never zero-filled' },
+  { value: d.metrics.points, label: 'Published data points', note: 'Native frequencies preserved' },
+  { value: d.metrics.economies, label: 'Economy dossiers', note: 'Growth, prices, policy and more' },
+  { value: d.metrics.events, label: 'Historical event dossiers', note: `${d.metrics.replays} include an interactive replay` },
+  { value: d.metrics.labs, label: 'Analytical laboratories', note: 'Explicit assumptions, reproducible results' },
+  {
+    value: d.metrics.conditions,
+    label: 'Macroeconomic conditions',
+    note: `${d.metrics.conditionsAvailable} available · ${d.metrics.conditionsUnavailable} unavailable`,
+  },
+];
+
+const stages = [
+  {
+    no: '01',
+    title: 'Data sources',
+    body: 'Official providers are integrated through the backend pipeline. Each observation keeps its source, unit and native cadence.',
+    items: d.metrics.providerNames,
+  },
+  {
+    no: '02',
+    title: 'Data pipeline',
+    body: 'Ingestion and validation produce canonical observations in DuckDB. Derived analytics are deterministic and shared across every surface.',
+    items: ['Data ingestion', 'Validation', 'Canonical observations', 'DuckDB', 'Deterministic analytics'],
+  },
+  {
+    no: '03',
+    title: 'Verified publication',
+    body: 'The published JSON snapshot carries a SHA-256 manifest, provenance metadata and freshness records for every series.',
+    items: ['JSON snapshot', 'SHA-256 manifest', 'Data integrity', 'Provenance', 'Native frequency'],
+  },
+  {
+    no: '04',
+    title: 'Financial intelligence',
+    body: 'One shared snapshot powers the Observatory, market dossiers, economies, signals, history, research and AI explanations.',
+    items: ['Observatory', 'Markets', 'Economies', 'Signals', 'Chronoscape', 'Research', 'AI explanations'],
+  },
+];
+
+const askFeatures = [
+  ['Ask OTRA streaming chat', 'A research chat grounded in the published snapshot, with citations to evidence.'],
+  ['Research workbench', 'Structured briefs built around events, transmission and historical context.'],
+  ['Explain This', 'Explanations at Student, Teacher and Professional depth, with optional speech and narration.'],
+  ['Clear boundaries', 'No unrestricted web browsing. Explain responses pass numeric-integrity checks against the snapshot.'],
+];
 ---
 
-<Layout title="The Global Observatory">
-  <MarketStrip
-    ids={[markets[0], markets[2], markets[5], markets[6], markets[7], markets[9]].map((m) => m.id)}
-    client:load
-  />
-  <header class="page-heading">
-    <div>
-      <span class="eyebrow">The Observatory / Reference edition No. 001</span>
-      <h1>
-        <span class="current-only">
-          A resilient expansion.
+<LandingLayout>
+  <!-- HERO -->
+  <section class="hero" aria-label="OTRA introduction">
+    <div class="hero-light" aria-hidden="true"></div>
+    <div class="landing-wrap hero-grid">
+      <div class="hero-copy">
+        <span class="hero-kicker">GLOBAL FINANCIAL INTELLIGENCE</span>
+        <h1>
+          The world moves
           <br />
-          <em>An uneven world.</em>
-        </span>
-        <span class="historical-only">The world, in context.</span>
-      </h1>
-      <p class="hero-subline current-only">
-        Growth holds. Price pressures diverge. Follow the forces connecting them.
-      </p>
-      <p class="hero-subline historical-only">
-        Inspect the observations available in your selected time window.
-      </p>
+          through numbers.
+          <br />
+          <em>OTRA connects the meaning.</em>
+        </h1>
+        <p class="hero-support">
+          Explore the forces shaping global markets through connected financial data, macroeconomic
+          intelligence, policy signals and historical analysis. One research environment. A wider view of
+          the global economy.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/observatory">EXPLORE OTRA <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#platform">DISCOVER THE PLATFORM</a>
+        </div>
+        <p class="hero-meta">
+          {d.snapshot.available && asOfLabel
+            ? `Published snapshot · ${d.metrics.series} series · ${new Intl.NumberFormat('en-US').format(d.metrics.points)} observations · data through ${asOfLabel}`
+            : 'Reference dataset · illustrative, not live'}
+        </p>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <HeroSphere client:load />
+        <span class="hero-label label-a">GLOBAL MACRO</span>
+        <span class="hero-label label-b">CROSS-ASSET MARKETS</span>
+        <span class="hero-label label-c">ECONOMIC CONDITIONS</span>
+        <span class="hero-label label-d">FINANCIAL SIGNALS</span>
+        <div class="hero-visual-foot">
+          <span>OTRA INTELLIGENCE NETWORK</span>
+          <span>{d.metrics.providers} PROVIDERS · {d.metrics.series} SERIES</span>
+        </div>
+      </div>
     </div>
-    <div class="heading-aside">
-      <span class="eyebrow"
-        >{snapshotMeta.available && snapshotMeta.asOf
-          ? `Data through: ${dateLabel(snapshotMeta.asOf)}`
-          : 'Reference: 30 June 2025'}</span
-      >
-      <p>
-        Markets, economies and history,
-        <br />
-        read as one connected system.
-      </p>
-      <a class="text-link" href="/methodology" style="display:inline-block;margin-top:12px">
-        About this reference dataset ↗
-      </a>
-    </div>
-  </header>
-  <PlainEnglishSummary
-    text="OTRA reads markets, economies and history as one connected system. This page gives the current answer in one place, with links into the evidence."
+  </section>
+
+  <MetricRibbon metrics={metrics} asOf={asOfLabel} generatedAt={generatedLabel} client:visible />
+
+  <!-- ONE PLATFORM -->
+  <FeatureCards
+    markets={d.markets}
+    illustrative={d.illustrativeInstruments}
+    economies={d.economies}
+    signals={d.signals}
+    signalSummary={d.signalSummary}
+    client:visible
   />
-  <section class="section analysis-grid">
-    <div>
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">01 / Cross-asset perspective</span>
-          <h2>The paths of global capital</h2>
+
+  <!-- PROVENANCE -->
+  <section class="evidence-section" id="evidence" aria-label="Evidence and provenance">
+    <div class="landing-wrap">
+      <div class="evidence-intro" data-reveal>
+        <span class="kicker">03 / Evidence and provenance</span>
+        <h2>Financial intelligence built on <em>evidence, not assumptions.</em></h2>
+        <p>
+          Every observation has a source. Every figure carries its frequency. Missing information remains
+          missing. OTRA keeps measured data and illustrative references distinct.
+        </p>
+      </div>
+
+      <div data-reveal>
+        <ProvenancePanel series={d.provenance} client:visible />
+      </div>
+
+      <div class="principle-band" data-reveal>
+        <span class="principle-kicker">THE OTRA STANDARD</span>
+        <p class="principle-statement">
+          No silent substitution. No zero-filled gaps. <em>No fabricated observations.</em>
+        </p>
+        <div class="principle-status">
+          <span>OBSERVED</span>
+          <span>REVISED</span>
+          <span>PROVISIONAL</span>
+          <span>ILLUSTRATIVE</span>
+          <span>UNAVAILABLE</span>
         </div>
-        <div class="section-actions">
-          <ExplainThis id="observatory.cross-asset" client:load />
-          <a href="/markets">All markets ↗</a>
+        <div class="principle-links">
+          <a href="/sources">Source catalog <span aria-hidden="true">↗</span></a>
+          <a href="/methodology">Methodology <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <MarketChart
-        ids={[markets[0], markets[2], markets[5], markets[7]].map((m) => m.id)}
-        client:load
-        height={325}
-      />
-      <SourceNote unit="Rebased index" series={[markets[0], markets[2], markets[5], markets[7]].map((m) => m.series)} />
-    </div>
-    <MacroMatrix explainId="observatory.macro" client:load />
-  </section>
-  <SignalPreview client:visible />
-  <div class="section-actions section">
-    <ExplainThis id="observatory.signals" client:load />
-  </div>
-  <section class="section two-col">
-    <div>
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">02 / Economic divergence</span>
-          <h2>Growth is not the whole story</h2>
-        </div>
-        <a href="/economies">Dossiers ↗</a>
-      </div>
-      <Quadrant client:visible />
-      <SourceNote
-        series={economies.flatMap((e) => [e.indicators.growth, e.indicators.inflation])}
-      />
-    </div>
-    <div class="rule-left">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">03 / Beneath the index</span>
-          <h2>The distance from a peak</h2>
-        </div>
-        <a href="/labs/drawdowns">Drawdown Lab ↗</a>
-      </div>
-      <Chart
-        client:visible
-        type="area"
-        unit="%"
-        series={[
-          { name: 'S&P 500 drawdown', data: sp.map((p, i) => [Date.parse(p.date), dd[i]]), color: '#8b3147' },
-        ]}
-        summary="Monthly peak-to-trough distance in the illustrative S&P 500 path. Losses can persist even when the latest return is positive."
-        height={290}
-      />
-      <SourceNote />
     </div>
   </section>
-  <section class="section analysis-grid">
-    <div>
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">04 / The historical lens</span>
-          <h2>Markets have a memory.</h2>
-        </div>
-        <a href="/world">Enter Chronoscape ↗</a>
+
+  <!-- LENSES -->
+  <LensTabs
+    markets={d.markets}
+    economies={d.economies}
+    events={d.events}
+    research={d.research}
+    replayCount={d.metrics.replays}
+    client:visible
+  />
+
+  <!-- HISTORY -->
+  <section class="history-section" id="history" aria-label="Historical market intelligence">
+    <div class="landing-wrap">
+      <div class="section-intro" data-reveal>
+        <span class="kicker">04 / Historical intelligence</span>
+        <h2>Understand what moves markets.<br /><em>Understand what has moved them before.</em></h2>
+        <p>
+          OTRA is not limited to current observations. Its historical environment holds {d.metrics.events}{' '}
+          crisis dossiers from the Great Depression to the recent rate cycle, with causal transmission,
+          comparisons and {d.metrics.replays} interactive crisis replays.
+        </p>
       </div>
-      <p class="muted" style="max-width:610px">
-        Different triggers. Familiar channels. Trace how a shock becomes a market move, an economic
-        consequence and a policy response.
-      </p>
-      <div class="timeline-mini">
-        {events
-          .filter((e) => ['global-financial-crisis', 'covid-crash', 'inflation-cycle'].includes(e.id))
-          .map((e) => (
-            <a href={`/history/${e.id}`} data-known-date={e.start}>
-              <span class="year">{e.start.slice(0, 4)}</span>
-              <strong>{e.title} ↗</strong>
-              <p data-hindsight>{e.summary}</p>
+
+      <div class="timeline-head" data-reveal>
+        <span>{d.metrics.events} event dossiers · 1929 to the recent rate cycle</span>
+        <a href="/world">Open Chronoscape <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="event-rail" data-reveal>
+        {d.events.map((e) => (
+          <article class="event-card">
+            <a class="event-main" href={`/history/${e.id}`}>
+              <span class="event-year">{e.year}</span>
+              <span class="event-type">{e.type} · {e.severity} · {e.region}</span>
+              <h3>{e.title}</h3>
+              <p>{e.summary}</p>
+              <span class="event-open">Open dossier <b aria-hidden="true">↗</b></span>
             </a>
-          ))}
+            {e.replay && (
+              <a class="event-replay" href={`/history/${e.id}/replay`}>Crisis replay <span aria-hidden="true">→</span></a>
+            )}
+          </article>
+        ))}
       </div>
-      <p class="note" style="margin-top:22px">
-        Historical similarities organize questions. They do not predict outcomes.
+
+      <p class="history-disclosure" data-reveal>
+        Replay paths are reconstructed, coherent illustrations built from authored phases. They are not
+        observed historical market prices and must not be read as a point-in-time data release.
       </p>
-      <div class="section-actions">
-        <ExplainThis id="observatory.analogue" client:load />
-      </div>
-    </div>
-    <div class="rule-left" data-hindsight>
-      <div class="eyebrow accent">OTRA Times / The reference edition</div>
-      <article class="story-teaser" style="margin-top:16px">
-        <h3>
-          <a href="/times/article/the-price-of-resilience">
-            The price
-            <br />
-            of resilience.
-          </a>
-        </h3>
-        <p>Why the persistence of an expansion can obscure the changing distribution of risk.</p>
-        <a class="text-link" href="/times">
-          Read the edition →
-        </a>
-      </article>
     </div>
   </section>
-  <div class="continue">
-    <h3>What turns a shock into a crisis?</h3>
-    <a href="/research?topic=global-financial-crisis">Open the research report →</a>
-    <a href="/compare">Compare historical episodes ↗</a>
-  </div>
-</Layout>
+
+  <!-- ASK OTRA -->
+  <section class="ask-section" id="research" aria-label="Ask OTRA">
+    <div class="landing-wrap ask-grid">
+      <div class="ask-copy" data-reveal>
+        <span class="kicker kicker-gold">05 / Research intelligence</span>
+        <h2>Ask better questions.<br /><em>Explore the evidence behind the answer.</em></h2>
+        <p>
+          OTRA's AI research exists to help you interpret its financial evidence, not invent it. Ask
+          questions in natural language, inspect the answer, then open the source and historical context.
+        </p>
+        <ul class="ask-list">
+          {askFeatures.map((item) => (
+            <li>
+              <strong>{item[0]}</strong>
+              <span>{item[1]}</span>
+            </li>
+          ))}
+        </ul>
+        <a class="btn btn-gold" href="/research">EXPLORE RESEARCH <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="ask-workstation" data-reveal aria-label="Research workstation preview">
+        <div class="ws-top">
+          <span class="ws-dot"></span>
+          <span>OTRA RESEARCH WORKBENCH</span>
+          <span class="ws-badge">Grounding: published snapshot</span>
+        </div>
+        <div class="ws-body">
+          <div class="ws-question">
+            <span>QUESTION</span>
+            <p>{d.research.question}</p>
+          </div>
+          <div class="ws-answer">
+            <span class="ws-label">STRUCTURED ANSWER · {d.research.eventTitle.toUpperCase()}</span>
+            {d.research.answer.map((line) => <p>{line}</p>)}
+            <div class="ws-sources">
+              <a href={d.research.eventHref}>
+                <span>Evidence</span>
+                <strong>{d.research.eventTitle} dossier ↗</strong>
+              </a>
+              <a href={d.research.sourceHref}>
+                <span>Source</span>
+                <strong>{d.research.source} ↗</strong>
+              </a>
+            </div>
+          </div>
+          <div class="ws-footer">
+            <span>EXPLAIN DEPTH</span>
+            <div class="ws-depths">
+              <span>Student</span>
+              <span class="active">Teacher</span>
+              <span>Professional</span>
+            </div>
+          </div>
+        </div>
+        <p class="ws-note">
+          Ask OTRA is grounded in OTRA's published snapshot, not open internet browsing. Explain responses
+          carry numeric-integrity checks against that snapshot; streamed chat cites its evidence and keeps
+          its limits visible.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW OTRA WORKS -->
+  <section class="how-section" id="architecture" aria-label="How OTRA works">
+    <div class="landing-wrap">
+      <div class="section-intro" data-reveal>
+        <span class="kicker">06 / Architecture</span>
+        <h2>How OTRA works.</h2>
+        <p>
+          Four stages connect official data to a research environment. Verification is built into
+          publication, so every surface reads the same evidence.
+        </p>
+      </div>
+
+      <div class="stages" data-reveal>
+        {stages.map((stage, i) => (
+          <article class="stage">
+            <div class="stage-head">
+              <span class="stage-no">{stage.no}</span>
+              {i < stages.length - 1 && <span class="stage-connector" aria-hidden="true"></span>}
+            </div>
+            <h3>{stage.title}</h3>
+            <p>{stage.body}</p>
+            <ul>
+              {stage.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="how-foot" data-reveal>
+        <span>
+          {d.metrics.providers} provider integrations · {d.metrics.series} series · {new Intl.NumberFormat('en-US').format(d.metrics.points)} points ·
+          {d.snapshot.schemaVersion ? `snapshot schema v${d.snapshot.schemaVersion}` : 'published snapshot'}
+        </span>
+        <a href="/methodology">Read the methodology <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-section" aria-label="Open OTRA">
+    <div class="cta-rings" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="landing-wrap cta-inner" data-reveal>
+      <span class="kicker">GLOBAL FINANCIAL INTELLIGENCE</span>
+      <h2>See the bigger picture<br /><em>behind the numbers.</em></h2>
+      <p>
+        Explore a connected view of global financial markets, macroeconomic conditions and historical
+        intelligence.
+      </p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="/observatory">OPEN OTRA OBSERVATORY <span aria-hidden="true">→</span></a>
+        <a class="btn btn-outline" href="/showcase">EXPLORE THE PLATFORM</a>
+      </div>
+      <p class="cta-meta">
+        {d.snapshot.available && asOfLabel
+          ? `Published snapshot through ${asOfLabel}${generatedLabel ? ` · generated ${generatedLabel}` : ''}`
+          : 'Illustrative reference data · not live'}
+      </p>
+    </div>
+  </section>
+</LandingLayout>
+
+<style>
+  /* Shared landing tokens */
+  .hero,
+  .evidence-section,
+  .history-section,
+  .ask-section,
+  .how-section,
+  .cta-section {
+    position: relative;
+  }
+  .kicker {
+    display: block;
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+    color: #7f2d43;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .kicker-gold {
+    color: #d8bd8a;
+  }
+  h2 {
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-size: clamp(2.1rem, 3.4vw, 3.3rem);
+    font-weight: 450;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+  }
+  h2 em {
+    font-style: italic;
+  }
+  .section-intro {
+    max-width: 720px;
+    margin-bottom: 48px;
+  }
+  .section-intro p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #5a615e;
+    max-width: 620px;
+    margin: 0;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 12px 22px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: #7f2d43;
+    color: #fff;
+    border-color: #7f2d43;
+  }
+  .btn-primary:hover {
+    background: #97394f;
+    color: #fff;
+  }
+  .btn-ghost {
+    border-color: rgba(231, 231, 223, 0.4);
+    color: #e7e7df;
+    background: transparent;
+  }
+  .btn-ghost:hover {
+    border-color: #d8bd8a;
+    color: #d8bd8a;
+  }
+  .btn-gold {
+    background: #d8bd8a;
+    color: #17272e;
+    border-color: #d8bd8a;
+  }
+  .btn-gold:hover {
+    background: #e6cfa2;
+    color: #17272e;
+  }
+  .btn-outline {
+    border-color: #263337;
+    color: #263337;
+  }
+  .btn-outline:hover {
+    background: #263337;
+    color: #f4f1e9;
+  }
+
+  /* HERO */
+  .hero {
+    background: #17272e;
+    color: #e7e7df;
+    padding: 148px 0 86px;
+    overflow: hidden;
+    min-height: 760px;
+    display: flex;
+    align-items: center;
+  }
+  .hero-light {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 46% 62% at 76% 46%, rgba(172, 141, 81, 0.16), transparent 62%),
+      radial-gradient(ellipse 36% 50% at 18% 12%, rgba(127, 45, 67, 0.22), transparent 65%),
+      linear-gradient(180deg, #14232a 0%, #17272e 62%, #1b2d34 100%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: 34px;
+    align-items: center;
+  }
+  .hero-grid > * {
+    min-width: 0;
+  }
+  .hero-copy {
+    max-width: 660px;
+  }
+  .hero-kicker {
+    display: block;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    color: #d8bd8a;
+    font-weight: 600;
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-size: clamp(2.75rem, 5.2vw, 5.1rem);
+    font-weight: 400;
+    line-height: 0.99;
+    letter-spacing: -0.035em;
+    margin: 0 0 28px;
+    color: #f4f1e7;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #d8bd8a;
+  }
+  .hero-support {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: #b9c3c1;
+    max-width: 545px;
+    margin: 0 0 34px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 34px;
+  }
+  .hero-meta {
+    font-size: 0.6875rem;
+    line-height: 1.6;
+    color: #8fa0a0;
+    letter-spacing: 0.02em;
+    margin: 0;
+  }
+  .hero-visual {
+    position: relative;
+    height: 560px;
+    min-width: 0;
+  }
+  .hero-label {
+    position: absolute;
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+    color: #b9c3c1;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+  }
+  .hero-label::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #d8bd8a;
+    box-shadow: 0 0 0 3px rgba(216, 189, 138, 0.15);
+  }
+  .label-a {
+    top: 12%;
+    left: 6%;
+  }
+  .label-b {
+    top: 34%;
+    right: 0;
+  }
+  .label-b::before {
+    background: #c4546e;
+    box-shadow: 0 0 0 3px rgba(196, 84, 110, 0.16);
+  }
+  .label-c {
+    bottom: 24%;
+    left: 0;
+  }
+  .label-d {
+    bottom: 9%;
+    right: 4%;
+  }
+  .label-d::before {
+    background: #c4546e;
+    box-shadow: 0 0 0 3px rgba(196, 84, 110, 0.16);
+  }
+  .hero-visual-foot {
+    position: absolute;
+    inset-inline: 8%;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+    color: #7f9192;
+  }
+
+  /* PROVENANCE */
+  .evidence-section {
+    background: #17272e;
+    color: #e7e7df;
+    padding: 104px 0 108px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .evidence-intro {
+    max-width: 780px;
+    margin-bottom: 46px;
+  }
+  .evidence-section .kicker {
+    color: #d8bd8a;
+  }
+  .evidence-section h2 {
+    color: #f4f1e7;
+  }
+  .evidence-section h2 em {
+    color: #d8bd8a;
+  }
+  .evidence-intro p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #b3c0be;
+    max-width: 650px;
+    margin: 0;
+  }
+  .principle-band {
+    margin-top: 28px;
+    padding: 38px 38px 32px;
+    background:
+      radial-gradient(ellipse 60% 130% at 100% 0%, rgba(172, 141, 81, 0.16), transparent 60%),
+      #1e3038;
+    border: 1px solid rgba(216, 189, 138, 0.28);
+  }
+  .principle-kicker {
+    display: block;
+    font-size: 0.625rem;
+    letter-spacing: 0.18em;
+    color: #d8bd8a;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .principle-statement {
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-size: clamp(1.7rem, 3.1vw, 2.85rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: #f4f1e7;
+    margin: 0 0 26px;
+    max-width: 1000px;
+  }
+  .principle-statement em {
+    font-style: italic;
+    color: #d8bd8a;
+  }
+  .principle-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+  .principle-status span {
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    padding: 4px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #a9b6b5;
+  }
+  .principle-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+  .principle-links a {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #d8bd8a;
+    border-bottom: 1px solid rgba(216, 189, 138, 0.4);
+    padding-bottom: 3px;
+  }
+  .principle-links a:hover {
+    color: #fff;
+  }
+
+  /* HISTORY */
+  .history-section {
+    background: #f4f1e9;
+    color: #263337;
+    padding: 104px 0 100px;
+    border-bottom: 1px solid #d5d3c9;
+  }
+  .history-section h2 em {
+    color: #7f2d43;
+  }
+  .timeline-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 14px 0;
+    border-top: 1px solid #d5d3c9;
+    border-bottom: 1px solid #d5d3c9;
+    margin-bottom: 0;
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6c726e;
+  }
+  .timeline-head a {
+    color: #7f2d43;
+    font-weight: 600;
+  }
+  .event-rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    border-bottom: 1px solid #d5d3c9;
+    scrollbar-width: thin;
+    scrollbar-color: #c9c5ba transparent;
+  }
+  .event-card {
+    min-width: 264px;
+    width: 264px;
+    flex: 1 0 264px;
+    border-right: 1px solid #d5d3c9;
+    display: flex;
+    flex-direction: column;
+    scroll-snap-align: start;
+    transition: background-color 0.3s ease;
+  }
+  .event-card:hover {
+    background: #fcfaf5;
+  }
+  .event-main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px 20px 16px;
+    color: inherit;
+  }
+  .event-year {
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-size: 2.1rem;
+    line-height: 1;
+    color: #7f2d43;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+  }
+  .event-type {
+    font-size: 0.5625rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #7b817d;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .event-card h3 {
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 450;
+    line-height: 1.16;
+    margin: 0 0 10px;
+    color: #263337;
+  }
+  .event-card p {
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: #6c726e;
+    margin: 0 0 16px;
+  }
+  .event-open {
+    margin-top: auto;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #7f2d43;
+  }
+  .event-replay {
+    display: block;
+    padding: 11px 20px;
+    border-top: 1px solid #e2ded3;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #7f2d43;
+    background: rgba(127, 45, 67, 0.04);
+  }
+  .event-replay:hover {
+    background: #7f2d43;
+    color: #fff;
+  }
+  .history-disclosure {
+    margin: 20px 0 0;
+    max-width: 760px;
+    font-size: 0.75rem;
+    line-height: 1.65;
+    color: #6c726e;
+  }
+
+  /* ASK OTRA */
+  .ask-section {
+    background: #17272e;
+    color: #e7e7df;
+    padding: 104px 0 108px;
+  }
+  .ask-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 58px;
+    align-items: center;
+  }
+  .ask-copy h2 {
+    color: #f4f1e7;
+  }
+  .ask-copy h2 em {
+    color: #d8bd8a;
+  }
+  .ask-copy > p {
+    color: #b3c0be;
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 520px;
+    margin: 0 0 26px;
+  }
+  .ask-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px;
+    max-width: 540px;
+  }
+  .ask-list li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 13px 0 13px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.11);
+    position: relative;
+  }
+  .ask-list li:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  }
+  .ask-list li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 20px;
+    width: 5px;
+    height: 5px;
+    background: #d8bd8a;
+    transform: rotate(45deg);
+  }
+  .ask-list strong {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #eef0e9;
+  }
+  .ask-list span {
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: #93a4a3;
+  }
+  .ask-workstation {
+    border: 1px solid rgba(216, 189, 138, 0.32);
+    background: #1b2d35;
+    min-width: 0;
+  }
+  .ws-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: #9fb0ae;
+  }
+  .ws-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #d8bd8a;
+  }
+  .ws-badge {
+    margin-left: auto;
+    color: #d8bd8a;
+    text-align: right;
+  }
+  .ws-body {
+    padding: 20px 20px 18px;
+  }
+  .ws-question {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: 2px solid #d8bd8a;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    background: rgba(255, 255, 255, 0.025);
+  }
+  .ws-question span,
+  .ws-label {
+    display: block;
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: #c9b185;
+    margin-bottom: 8px;
+  }
+  .ws-question p {
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    color: #f4f1e7;
+    margin: 0;
+  }
+  .ws-answer p {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: #c3cecc;
+    margin: 0 0 10px;
+    padding-left: 13px;
+    border-left: 1px solid rgba(216, 189, 138, 0.32);
+  }
+  .ws-sources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .ws-sources a {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ws-sources a span {
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8fa0a0;
+  }
+  .ws-sources a strong {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: #e0c089;
+  }
+  .ws-sources a:hover {
+    border-color: #d8bd8a;
+  }
+  .ws-footer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .ws-footer > span {
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    color: #8fa0a0;
+  }
+  .ws-depths {
+    display: flex;
+    gap: 6px;
+  }
+  .ws-depths span {
+    font-size: 0.625rem;
+    padding: 4px 9px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #a9b6b5;
+  }
+  .ws-depths span.active {
+    background: #d8bd8a;
+    color: #17272e;
+    border-color: #d8bd8a;
+    font-weight: 600;
+  }
+  .ws-note {
+    margin: 0;
+    padding: 13px 20px 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.6875rem;
+    line-height: 1.6;
+    color: #8fa0a0;
+  }
+
+  /* HOW IT WORKS */
+  .how-section {
+    background: #ece8de;
+    color: #263337;
+    padding: 104px 0 100px;
+    border-bottom: 1px solid #d5d3c9;
+  }
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid #c9c5ba;
+    border-bottom: 1px solid #c9c5ba;
+  }
+  .stage {
+    padding: 28px 24px 30px;
+    border-right: 1px solid #c9c5ba;
+    min-width: 0;
+  }
+  .stage:first-child {
+    padding-left: 0;
+  }
+  .stage:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+  .stage-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .stage-no {
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-size: 1.5rem;
+    color: #7f2d43;
+    line-height: 1;
+  }
+  .stage-connector {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(172, 141, 81, 0.75), rgba(172, 141, 81, 0.12));
+    overflow: hidden;
+  }
+  .stage-connector::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 26px;
+    height: 3px;
+    background: #ac8d51;
+    border-radius: 2px;
+    animation: flow 3.4s ease-in-out infinite;
+  }
+  @keyframes flow {
+    0% {
+      transform: translateX(-30px);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(180px);
+      opacity: 0;
+    }
+  }
+  .stage h3 {
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 450;
+    line-height: 1.15;
+    margin: 0 0 12px;
+  }
+  .stage p {
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: #5a615e;
+    margin: 0 0 18px;
+    min-height: 88px;
+  }
+  .stage ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .stage li {
+    font-size: 0.625rem;
+    letter-spacing: 0.03em;
+    border: 1px solid #c9c5ba;
+    padding: 4px 7px;
+    color: #4c5451;
+    background: rgba(252, 250, 245, 0.6);
+  }
+  .how-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    font-size: 0.6875rem;
+    color: #6c726e;
+  }
+  .how-foot a {
+    color: #7f2d43;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(127, 45, 67, 0.35);
+    padding-bottom: 2px;
+  }
+
+  /* FINAL CTA */
+  .cta-section {
+    background:
+      radial-gradient(ellipse 55% 75% at 50% 42%, rgba(172, 141, 81, 0.2), transparent 65%),
+      radial-gradient(ellipse 34% 50% at 76% 78%, rgba(127, 45, 67, 0.14), transparent 70%),
+      #f4f1e9;
+    color: #263337;
+    padding: 126px 0 132px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .cta-rings {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 820px;
+    height: 820px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .cta-rings span {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    border: 1px solid rgba(172, 141, 81, 0.28);
+    border-radius: 50%;
+    animation: breathe 9s ease-in-out infinite;
+  }
+  .cta-rings span:nth-child(1) {
+    width: 100%;
+    height: 100%;
+  }
+  .cta-rings span:nth-child(2) {
+    width: 76%;
+    height: 76%;
+    border-color: rgba(127, 45, 67, 0.22);
+    animation-delay: -2s;
+  }
+  .cta-rings span:nth-child(3) {
+    width: 52%;
+    height: 52%;
+    animation-delay: -4s;
+  }
+  .cta-rings span:nth-child(4) {
+    width: 28%;
+    height: 28%;
+    border-color: rgba(127, 45, 67, 0.26);
+    animation-delay: -6s;
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1.035);
+      opacity: 1;
+    }
+  }
+  .cta-inner {
+    position: relative;
+    max-width: 780px;
+    margin-inline: auto;
+  }
+  .cta-inner h2 {
+    font-size: clamp(2.4rem, 4.6vw, 4.3rem);
+    margin-bottom: 20px;
+  }
+  .cta-inner h2 em {
+    color: #7f2d43;
+  }
+  .cta-inner > p {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: #545c59;
+    max-width: 560px;
+    margin: 0 auto 32px;
+  }
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+  .cta-meta {
+    font-size: 0.6875rem !important;
+    color: #7b817d !important;
+    margin: 0 !important;
+    line-height: 1.6 !important;
+  }
+
+  @media (max-width: 1120px) {
+    .hero-grid {
+      grid-template-columns: 1fr 0.86fr;
+    }
+    .hero-visual {
+      height: 470px;
+    }
+    .stages {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stage:nth-child(2) {
+      border-right: 0;
+    }
+    .stage:nth-child(3) {
+      border-top: 1px solid #c9c5ba;
+      padding-left: 0;
+    }
+    .stage:nth-child(4) {
+      border-top: 1px solid #c9c5ba;
+    }
+    .stage p {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 900px) {
+    .hero {
+      padding: 118px 0 64px;
+      min-height: 0;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .hero-copy {
+      max-width: none;
+    }
+    .hero-visual {
+      height: 420px;
+      max-width: 560px;
+      width: 100%;
+      margin-inline: auto;
+    }
+    .ask-grid {
+      grid-template-columns: 1fr;
+      gap: 38px;
+    }
+  }
+  @media (max-width: 720px) {
+    .hero {
+      padding: 104px 0 48px;
+    }
+    .hero h1 {
+      font-size: clamp(2.15rem, 10.8vw, 3.2rem);
+      overflow-wrap: break-word;
+    }
+    .hero-support {
+      font-size: 0.9375rem;
+    }
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .hero-actions .btn {
+      width: 100%;
+    }
+    .hero-visual {
+      height: 350px;
+    }
+    .hero-label {
+      font-size: 0.5rem;
+    }
+    .label-a {
+      left: 2%;
+      top: 6%;
+    }
+    .label-c {
+      bottom: 21%;
+    }
+    .label-b {
+      right: 0;
+      top: 30%;
+    }
+    .hero-visual-foot {
+      inset-inline: 0;
+      font-size: 0.5rem;
+    }
+    .evidence-section,
+    .history-section,
+    .ask-section,
+    .how-section {
+      padding: 70px 0 76px;
+    }
+    .evidence-intro,
+    .section-intro {
+      margin-bottom: 32px;
+    }
+    .principle-band {
+      padding: 26px 20px 24px;
+    }
+    .event-card {
+      min-width: 232px;
+      width: 232px;
+      flex-basis: 232px;
+    }
+    .event-main {
+      padding: 18px 16px 14px;
+    }
+    .ask-grid {
+      gap: 30px;
+    }
+    .ws-body {
+      padding: 16px 14px;
+    }
+    .ws-sources {
+      grid-template-columns: 1fr;
+    }
+    .stages {
+      grid-template-columns: 1fr;
+    }
+    .stage,
+    .stage:first-child,
+    .stage:nth-child(3) {
+      padding: 22px 0 24px;
+      border-right: 0;
+      border-top: 1px solid #c9c5ba;
+    }
+    .stage:first-child {
+      border-top: 0;
+    }
+    .stage:nth-child(4) {
+      border-top: 1px solid #c9c5ba;
+    }
+    .cta-section {
+      padding: 88px 0 92px;
+    }
+    .cta-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .cta-actions .btn {
+      width: 100%;
+    }
+    .cta-rings {
+      width: 560px;
+      height: 560px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage-connector::after,
+    .cta-rings span {
+      animation: none;
+    }
+    .btn:hover {
+      transform: none;
+    }
+  }
+</style>

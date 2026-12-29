@@ -12,7 +12,8 @@ const WIDTHS = [1920, 1600, 1440, 1366, 1280, 1024];
 
 // ---------- route matrix ----------
 const ROUTES = [
-  { path: '/', name: 'Observatory' },
+  { path: '/', name: 'Landing' },
+  { path: '/observatory', name: 'Observatory' },
   { path: '/markets', name: 'Markets' },
   { path: '/markets/sp-500', name: 'Market: S&P 500' },
   { path: '/markets/us-10y', name: 'Market: US 10Y' },

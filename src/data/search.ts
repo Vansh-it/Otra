@@ -83,6 +83,7 @@ export const searchIndex: SearchEntry[] = [
     href: '/sources#' + s.id,
     meta: s.publisher,
   })),
+  { name: 'The Observatory', group: 'Observatory', href: '/observatory', meta: 'Global intelligence overview' },
   { name: 'The OTRA Times archive', group: 'Times', href: '/times/archive', meta: '1900–2026 year archive' },
   { name: 'Research workbench', group: 'Research', href: '/research', meta: 'Structured reports' },
 ];

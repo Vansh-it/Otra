@@ -1,0 +1,541 @@
+---
+/**
+ * Public landing layout.
+ *
+ * Separate from the application Layout on purpose: the landing page has its
+ * own masthead and footer, and it must not load the Observatory controls or
+ * the desktop gate. It still reuses the shared design tokens, fonts and the
+ * canonical Logo component.
+ */
+import '../styles/global.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource-variable/newsreader';
+import Logo from '../components/shared/Logo.astro';
+import { snapshotMeta } from '../data/snapshot-summary';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'OTRA — Global Financial Intelligence',
+  description = 'OTRA connects global financial markets, macroeconomic conditions, economic regimes, historical events and analytical research in one integrated intelligence environment.',
+} = Astro.props;
+
+const navLinks = [
+  { label: 'Platform', href: '/#platform' },
+  { label: 'Markets', href: '/markets' },
+  { label: 'Economies', href: '/economies' },
+  { label: 'Research', href: '/research' },
+  { label: 'Chronoscape', href: '/world' },
+  { label: 'Methodology', href: '/methodology' },
+];
+const footerPlatform = [
+  ['Observatory', '/observatory'],
+  ['Markets', '/markets'],
+  ['Economies', '/economies'],
+  ['Signals', '/signals'],
+  ['Chronoscape', '/world'],
+];
+const footerResearch = [
+  ['Research workbench', '/research'],
+  ['Analytical laboratories', '/labs'],
+  ['Compare', '/compare'],
+  ['OTRA Times', '/times'],
+];
+const footerInfo = [
+  ['Sources', '/sources'],
+  ['Methodology', '/methodology'],
+  ['Product index', '/showcase'],
+  ['Open Observatory', '/observatory'],
+];
+const asOf = snapshotMeta.asOf ?? '';
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+  </head>
+  <body class="landing-body">
+    <a class="landing-skip" href="#main">Skip to content</a>
+
+    <header class="landing-header" id="landing-header">
+      <div class="landing-wrap header-row">
+        <a class="landing-brand" href="/" aria-label="OTRA home">
+          <Logo height={40} />
+          <span class="brand-descriptor">
+            GLOBAL FINANCIAL
+            <br />
+            INTELLIGENCE
+          </span>
+        </a>
+        <nav class="landing-nav" aria-label="Primary">
+          {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+        </nav>
+        <div class="header-actions">
+          <a class="open-observatory" href="/observatory">
+            Open Observatory <span aria-hidden="true">→</span>
+          </a>
+          <button
+            class="landing-menu"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="landing-mobile-nav"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <div class="landing-mobile-nav" id="landing-mobile-nav">
+        <nav aria-label="Mobile primary">
+          {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+          <a class="mobile-observatory" href="/observatory">Open Observatory →</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="landing-footer">
+      <div class="landing-wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="/" aria-label="OTRA home"><Logo height={42} /></a>
+            <p class="footer-descriptor">GLOBAL FINANCIAL INTELLIGENCE</p>
+            <p class="footer-statement">Financial intelligence, grounded in evidence.</p>
+          </div>
+          <div class="footer-cols">
+            <div>
+              <span class="footer-head">Platform</span>
+              {footerPlatform.map(([label, href]) => <a href={href}>{label}</a>)}
+            </div>
+            <div>
+              <span class="footer-head">Research</span>
+              {footerResearch.map(([label, href]) => <a href={href}>{label}</a>)}
+            </div>
+            <div>
+              <span class="footer-head">Sources & more</span>
+              {footerInfo.map(([label, href]) => <a href={href}>{label}</a>)}
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>
+            {snapshotMeta.available
+              ? `Published snapshot · ${snapshotMeta.seriesCount} series with observations · latest period ${asOf || snapshotMeta.asOf} · unmapped metrics illustrative`
+              : 'Reference dataset · 30 Jun 2025 · Illustrative, not live'}
+          </span>
+          <span>© {year} OTRA · Global Financial Intelligence</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById('landing-header');
+      const menu = document.querySelector<HTMLButtonElement>('.landing-menu');
+      const mobileNav = document.getElementById('landing-mobile-nav');
+
+      const onScroll = () => {
+        header?.classList.toggle('is-scrolled', window.scrollY > 48);
+      };
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const setMenu = (open: boolean) => {
+        menu?.setAttribute('aria-expanded', String(open));
+        menu?.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        mobileNav?.classList.toggle('open', open);
+      };
+      menu?.addEventListener('click', () => {
+        setMenu(menu.getAttribute('aria-expanded') !== 'true');
+      });
+      mobileNav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          setMenu(false);
+          menu?.focus();
+        }
+      });
+
+      // Scroll reveals: short, calm and disabled for reduced motion.
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (reduced.matches || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+        );
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
+
+    <style is:global>
+      .landing-body {
+        background: #f4f1e9;
+        color: #263337;
+        overflow-x: hidden;
+      }
+      .landing-wrap {
+        max-width: 1320px;
+        width: calc(100% - 64px);
+        margin-inline: auto;
+      }
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+
+    <style>
+      .landing-skip {
+        position: absolute;
+        left: 20px;
+        top: -80px;
+        z-index: 200;
+        background: #7f2d43;
+        color: #fff;
+        padding: 12px 16px;
+        font-size: 0.8125rem;
+      }
+      .landing-skip:focus {
+        top: 12px;
+      }
+      .landing-header {
+        position: fixed;
+        inset-inline: 0;
+        top: 0;
+        z-index: 100;
+        --logo-from: #d8bd8a;
+        --logo-to: #e0c089;
+        --logo-rule: #e8dcc2;
+        color: #f1ede3;
+        border-bottom: 1px solid transparent;
+        transition:
+          background-color 0.35s ease,
+          border-color 0.35s ease,
+          color 0.35s ease,
+          backdrop-filter 0.35s ease;
+      }
+      .landing-header.is-scrolled {
+        background: rgba(244, 241, 233, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom-color: #d5d3c9;
+        color: #263337;
+        --logo-from: #7f2d43;
+        --logo-to: #770020;
+        --logo-rule: #000;
+      }
+      .header-row {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        min-height: 78px;
+      }
+      .landing-brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex: none;
+      }
+      .landing-brand :global(svg) {
+        display: block;
+        height: 40px;
+        width: auto;
+        aspect-ratio: 114 / 49;
+        transition: opacity 0.2s ease;
+      }
+      .landing-brand:hover :global(svg) {
+        opacity: 0.75;
+      }
+      .brand-descriptor {
+        font-size: 0.5625rem;
+        line-height: 1.5;
+        letter-spacing: 0.16em;
+        padding-left: 16px;
+        border-left: 1px solid currentColor;
+        opacity: 0.68;
+      }
+      .landing-nav {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        margin-left: auto;
+      }
+      .landing-nav a {
+        position: relative;
+        font-size: 0.8125rem;
+        letter-spacing: 0.01em;
+        color: inherit;
+        padding: 6px 0;
+        transition: opacity 0.2s ease;
+      }
+      .landing-nav a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+      .landing-nav a:hover::after {
+        transform: scaleX(1);
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: none;
+      }
+      .open-observatory {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        padding: 10px 16px;
+        border: 1px solid currentColor;
+        color: inherit;
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease,
+          border-color 0.25s ease;
+      }
+      .landing-header:not(.is-scrolled) .open-observatory:hover {
+        background: #e0c089;
+        color: #17272e;
+        border-color: #e0c089;
+      }
+      .landing-header.is-scrolled .open-observatory {
+        background: #7f2d43;
+        border-color: #7f2d43;
+        color: #fff;
+      }
+      .landing-header.is-scrolled .open-observatory:hover {
+        background: #662337;
+        border-color: #662337;
+        color: #fff;
+      }
+      .landing-menu {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+        border: 1px solid currentColor;
+        background: none;
+        color: inherit;
+      }
+      .landing-menu span {
+        display: block;
+        height: 1px;
+        width: 20px;
+        background: currentColor;
+      }
+      .landing-mobile-nav {
+        display: none;
+        background: #f4f1e9;
+        color: #263337;
+        border-bottom: 1px solid #d5d3c9;
+      }
+      .landing-mobile-nav.open {
+        display: block;
+      }
+      .landing-mobile-nav nav {
+        max-width: 1320px;
+        width: calc(100% - 36px);
+        margin-inline: auto;
+        padding: 10px 0 18px;
+        display: flex;
+        flex-direction: column;
+      }
+      .landing-mobile-nav a {
+        padding: 13px 2px;
+        border-bottom: 1px solid #d5d3c9;
+        font-size: 0.9375rem;
+        color: #263337;
+      }
+      .landing-mobile-nav .mobile-observatory {
+        margin-top: 12px;
+        border: 0;
+        background: #7f2d43;
+        color: #fff;
+        text-align: center;
+        padding: 13px 16px;
+      }
+      .landing-footer {
+        background: #17272e;
+        color: #d9deda;
+        padding: 62px 0 28px;
+        --logo-from: #d8bd8a;
+        --logo-to: #e0c089;
+        --logo-rule: #e8dcc2;
+      }
+      .footer-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 50px;
+        padding-bottom: 42px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .footer-brand {
+        max-width: 320px;
+      }
+      .footer-brand a {
+        display: inline-block;
+        margin-bottom: 18px;
+      }
+      .footer-brand :global(svg) {
+        display: block;
+        height: 42px;
+        width: auto;
+        aspect-ratio: 114 / 49;
+      }
+      .footer-descriptor {
+        font-size: 0.5625rem;
+        letter-spacing: 0.16em;
+        color: #c9b185;
+        margin: 0 0 20px;
+      }
+      .footer-statement {
+        font-family: 'Newsreader Variable', Georgia, serif;
+        font-size: 1.4rem;
+        line-height: 1.25;
+        color: #f1ede3;
+        margin: 0;
+      }
+      .footer-cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(120px, 1fr));
+        gap: 42px;
+      }
+      .footer-cols > div {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-head {
+        font-size: 0.625rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #c9b185;
+        margin-bottom: 6px;
+      }
+      .footer-cols a {
+        font-size: 0.8125rem;
+        color: #c7d0cd;
+        transition: color 0.2s ease;
+      }
+      .footer-cols a:hover {
+        color: #e0c089;
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding-top: 22px;
+        font-size: 0.6875rem;
+        line-height: 1.6;
+        color: #94a2a1;
+      }
+      @media (max-width: 1080px) {
+        .landing-nav {
+          display: none;
+        }
+        .landing-menu {
+          display: flex;
+        }
+        .header-row {
+          justify-content: space-between;
+        }
+        .header-actions {
+          margin-left: auto;
+        }
+      }
+      @media (max-width: 720px) {
+        .landing-wrap {
+          width: calc(100% - 36px);
+        }
+        .brand-descriptor {
+          display: none;
+        }
+        .landing-brand :global(svg) {
+          height: 32px;
+        }
+        .open-observatory {
+          display: none;
+        }
+        .header-row {
+          min-height: 66px;
+        }
+        .landing-header.is-scrolled {
+          background: rgba(244, 241, 233, 0.97);
+        }
+        .footer-top {
+          flex-direction: column;
+          gap: 34px;
+        }
+        .footer-cols {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 28px;
+        }
+        .landing-footer {
+          padding: 46px 0 24px;
+        }
+      }
+      @media (max-width: 420px) {
+        .footer-cols {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </body>
+</html>
